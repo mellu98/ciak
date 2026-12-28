@@ -1,0 +1,25 @@
+{
+ "titolo": "Il pesce nei secoli",
+ "marchio": "officina",
+ "servizio": "siti web",
+ "messaggio": "Prima lo vedi, poi decidi",
+ "candidati": [
+  "Un'insegna di pescheria attraversa i secoli e finisce sul telefono",
+  "Un sito che si costruisce da solo mentre il negoziante lavora",
+  "Un cliente che cerca una pescheria e trova solo quella accanto"
+ ],
+ "concetto": "metafora di un oggetto",
+ "perche": "Chi ha un negozio capisce un'insegna in mezzo secondo: il sito è solo l'insegna di oggi",
+ "scene": 6,
+ "oggetti": ["pesce rupestre", "pesce in mosaico", "manifesto della pescheria", "pescheria in VHS", "telefono con il sito"],
+ "apertura": "occhio dipinto vicinissimo, poi si allarga la grotta",
+ "finale": "telefono inclinato con il sito, frase e indirizzo",
+ "passaggi": ["tessere che partono dall'occhio", "manifesto incollato sopra", "nastro rovinato", "il quadro si rimpicciolisce e diventa un telefono"],
+ "stile": "quattro quadri dipinti: cave, mosaic, letterpress, vhs",
+ "sfondo": "ogni epoca con la sua materia e la sua luce",
+ "gesto": "lo stesso pesce nuota sempre nello stesso punto mentre cambia il mondo",
+ "colori": ["#8a3a1c", "#4f8fc4", "#c0392b", "#7a4fb0", "#adff00", "#061d33"],
+ "caratteri": ["Geist", "Bricolage"],
+ "momento": "il quadro VHS si rimpicciolisce e si scopre che era lo schermo di un telefono",
+ "copertina": 0.95
+}

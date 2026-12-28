@@ -1,0 +1,6 @@
+.hyperframes/
+__pycache__/
+provini/
+consegna/
+.DS_Store
+Thumbs.db

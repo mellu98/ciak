@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it" data-composition-variables='[
+  {"id":"gancio","type":"string","label":"Frase di apertura","default":"DA FARE"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{L}}, height={{A}}" />
+    <title>{{TITOLO}}</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Questo file è solo l'impalcatura: qui non c'è nessuno stile da tenere.
+         Colori, caratteri, sfondo e movimento nascono da idea.json. */
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{L}}px; height: {{A}}px; overflow: hidden; background: #999; }
+      #root { position: relative; width: {{L}}px; height: {{A}}px; overflow: hidden; font-family: "Geist"; }
+      #gancio { position: absolute; left: 122px; top: 316px; font: 750 120px/1 "Geist"; letter-spacing: -0.05em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{SECONDI}}" data-width="{{L}}" data-height="{{A}}">
+      <!-- Verticale: parole e prodotto stanno fra 288 e 1248 px in altezza e fra 120 e 888 px in larghezza
+           (780 px sotto quota 840). Fuori di lì TikTok, Reels e Shorts mettono i loro bottoni. -->
+      <h1 id="gancio" class="clip" data-start="0" data-duration="{{SECONDI}}" data-track-index="1" data-var-text="gancio">DA FARE</h1>
+      <!-- Dopo «ciak.py suoni», togli il commento:
+      <audio id="suoni" class="clip" src="assets/suoni.wav" data-start="0" data-duration="{{SECONDI}}" data-track-index="9" data-volume="1"></audio> -->
+    </div>
+    <script>
+      (function () {
+        /* Quello che si disegna su canvas dipende solo dal secondo: niente Math.random, orologi o timer. */
+        const disegna = (t) => {};
+        window.addEventListener("hf-seek", (e) => disegna(e.detail.time));
+
+        const pronto = Promise.all(['750 120px "Geist"'].map((f) => document.fonts.load(f))).then(() => {
+          const tl = gsap.timeline({ paused: true });
+          /* tl.fromTo("#cosa", { ... }, { ..., duration: 0.4, ease: "expo.out" }, 1.2);   il numero in fondo è il secondo */
+          window.__timelines = window.__timelines || {};
+          window.__timelines["main"] = tl;                    // sempre per ultima
+          disegna(0);
+        });
+        window.__hf = window.__hf || {};
+        (window.__hf.buildReady = window.__hf.buildReady || {})["scena"] = pronto;
+      })();
+    </script>
+  </body>
+</html>

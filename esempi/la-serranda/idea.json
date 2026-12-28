@@ -1,0 +1,25 @@
+{
+ "titolo": "La serranda",
+ "marchio": "officina",
+ "servizio": "siti web",
+ "messaggio": "Il negozio chiude. Il sito no.",
+ "candidati": [
+  "Una serranda che si chiude, e il sito che resta acceso dentro",
+  "La notte di un ristorante raccontata solo dalle notifiche",
+  "Due vetrine vicine alle tre di notte: una spenta, una accesa"
+ ],
+ "concetto": "prima e dopo",
+ "perche": "Ogni negoziante abbassa la serranda ogni sera: il problema ce l'ha già davanti agli occhi",
+ "scene": 5,
+ "oggetti": ["scritta APERTO", "serranda di metallo", "sportello a forma di telefono", "prenotazioni della notte"],
+ "apertura": "APERTO enorme, poi la serranda cade con un tonfo",
+ "finale": "la serranda sale e dietro c'era già il telefono con la frase",
+ "passaggi": ["la serranda cade", "le lamelle girano e cambiano scritta", "si apre uno sportello", "la serranda risale"],
+ "stile": "metallo vero con luce che cambia ora",
+ "sfondo": "una sola parete di lamelle, dal giorno alla notte all'alba",
+ "gesto": "lamelle che girano una dopo l'altra lasciando passare la luce",
+ "colori": ["#0d3459", "#c8371f", "#fbf3e6", "#adff00", "#061d33"],
+ "caratteri": ["Geist nero tirato in altezza", "Bricolage"],
+ "momento": "la luce del negozio che passa fra le lamelle mentre cambia la scritta",
+ "copertina": 1.2
+}

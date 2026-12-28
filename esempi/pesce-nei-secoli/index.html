@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it" data-composition-variables='[
+  {"id":"frase1","type":"string","label":"Targa 1","default":"Farsi trovare"},
+  {"id":"frase2","type":"string","label":"Targa 2","default":"è un mestiere"},
+  {"id":"frase3","type":"string","label":"Targa 3","default":"antico."},
+  {"id":"negozio","type":"string","label":"Nome del negozio nel sito","default":"Pescheria di esempio"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Il pesce nei secoli</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/quadri-vivi.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; }
+      :root { --blu: #061d33; --lime: #adff00; --carta: #fcfaf8; --mare: #2379ad; --corallo: #ff6a4a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--lime); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Geist"; color: var(--blu); }
+      #terra { position: absolute; inset: 0; background: var(--lime); }
+
+      /* il quadro occupa tutto, poi si rimpicciolisce e si scopre che era lo schermo di un telefono */
+      #telefono { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 5; }
+      #scocca { position: absolute; inset: -50px; border-radius: 172px; background: #0a0f15; }
+      #schermo { position: absolute; inset: 0; overflow: hidden; background: var(--carta); }
+      #quadri { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      #isola { position: absolute; left: 390px; top: 34px; width: 300px; height: 78px; border-radius: 39px; background: #0a0f15; }
+
+      #sito { position: absolute; inset: 0; font-family: "Bricolage"; color: #0b2f4c; }
+      #insegna { position: absolute; left: 72px; top: 150px; font: 700 50px/1 "Bricolage"; }
+      #menu { position: absolute; right: 72px; top: 156px; width: 62px; height: 38px; border-top: 8px solid #0b2f4c; border-bottom: 8px solid #0b2f4c; }
+      #offerta { position: absolute; left: 72px; top: 244px; width: 940px; font: 800 126px/0.93 "Bricolage"; letter-spacing: -0.045em; }
+      #offerta span { display: block; }
+      #ordina { position: absolute; left: 72px; top: 508px; width: 430px; height: 118px; border-radius: 59px; background: var(--corallo); color: #fff; font: 700 60px/114px "Bricolage"; text-align: center; }
+      #ordina b { position: absolute; inset: 0; font-weight: 700; }
+      .banco { position: absolute; top: 1386px; width: 456px; height: 440px; border-radius: 44px; background: #fff; border: 4px solid #d3edf3; padding: 40px; font: 700 54px/1.1 "Bricolage"; }
+      .banco i { display: block; margin-top: 16px; font: 500 42px/1 "Bricolage"; color: #4b6b80; font-style: normal; }
+      .banco svg { display: block; width: 370px; margin-top: 34px; }
+      #banco1 { left: 72px; } #banco2 { left: 552px; }
+      #dito { position: absolute; left: 402px; top: 516px; width: 128px; height: 128px; border-radius: 64px; background: rgba(6, 29, 51, .30); border: 6px solid rgba(255, 255, 255, .85); }
+      #avviso { position: absolute; left: 34px; top: 134px; width: 1012px; height: 224px; border-radius: 62px; background: #fff; box-shadow: 0 26px 60px rgba(0, 0, 0, .2); font-family: "Geist"; color: var(--blu); }
+      #avviso svg { position: absolute; left: 44px; top: 44px; width: 136px; height: 136px; }
+      #avviso strong { position: absolute; left: 216px; top: 42px; font: 700 66px/1 "Geist"; letter-spacing: -0.03em; }
+      #avviso em { position: absolute; left: 216px; top: 126px; font: 500 50px/1 "Geist"; font-style: normal; color: #475569; letter-spacing: -0.02em; }
+
+      /* la targa: un blocco solo che dice una frase intera mentre intorno cambia il secolo */
+      #targa { position: absolute; left: 92px; top: 446px; width: 800px; height: 158px; z-index: 8; }
+      #lastra { position: absolute; inset: 0; background: var(--lime); overflow: hidden; }
+      .voce { position: absolute; left: 28px; top: 0; font: 750 116px/152px "Geist"; letter-spacing: -0.055em; white-space: nowrap; }
+
+      .titolo { position: absolute; left: 122px; top: 316px; width: 760px; font: 750 122px/0.96 "Geist"; letter-spacing: -0.058em; z-index: 2; }
+      .titolo span { display: inline-block; white-space: pre; }
+      #oggi { font-size: 150px; top: 340px; }
+      #invito { position: absolute; left: 122px; top: 588px; z-index: 9; }
+      #invito p { display: inline-block; background: var(--blu); color: var(--lime); font: 650 46px/88px "Geist"; letter-spacing: -0.035em; padding: 0 26px; }
+      #firma { position: absolute; left: 122px; top: 706px; height: 76px; z-index: 9; font: 650 54px/76px "Geist"; letter-spacing: -0.04em; }
+      #firma svg { position: absolute; left: 0; top: 0; width: 76px; height: 76px; }
+      #firma span { margin-left: 98px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+      <div id="terra" data-layout-ignore></div>
+
+      <h2 id="cambia" class="titolo clip" data-start="5.4" data-duration="2.05" data-track-index="2"><span>Cambia solo</span><br /><span>il posto.</span></h2>
+      <h2 id="oggi" class="titolo clip" data-start="7.45" data-duration="3.6" data-track-index="2"><span>Oggi è qui.</span></h2>
+      <h2 id="prima" class="titolo clip" data-start="11.05" data-duration="2.95" data-track-index="2"><span>Prima lo vedi,</span><br /><span>poi decidi.</span></h2>
+
+      <div id="telefono" data-layout-allow-overflow>
+        <div id="scocca" data-layout-ignore></div>
+        <div id="schermo" data-layout-allow-overflow>
+          <canvas id="quadri" width="1080" height="1920"></canvas>
+          <div id="sito" class="clip" data-start="7.4" data-duration="6.6" data-track-index="3" data-layout-allow-overlap data-layout-allow-overflow>
+            <div id="insegna" data-var-text="negozio">Pescheria di esempio</div>
+            <div id="menu"></div>
+            <div id="offerta"><span>Pesce fresco,</span><span>ogni giorno.</span></div>
+            <div id="ordina"><b id="ordina1">Ordina</b><b id="ordina2">Ordinato</b></div>
+            <div id="banco1" class="banco">Orata<i>al banco oggi</i>
+              <svg viewBox="0 0 200 110"><path d="M32 55 8 24q9 31 0 62z" fill="#8ba6b6" /><path d="M56 32C84 2 128 4 154 30z" fill="#8ba6b6" /><path d="M26 55C62 4 134 8 190 54 134 102 62 106 26 55z" fill="#bccfd9" /><path d="M150 25q10 13 4 30" fill="none" stroke="#f2b632" stroke-width="8" stroke-linecap="round" /><circle cx="166" cy="47" r="5.5" fill="#0b2f4c" /></svg></div>
+            <div id="banco2" class="banco">Alici<i>al banco oggi</i>
+              <svg viewBox="0 0 200 110"><g id="alice"><path d="M20 20 4 8l5 12-5 12z" fill="#2379ad" /><path d="M16 20C56 4 140 4 188 20 140 36 56 36 16 20z" fill="#5fabd2" /><path d="M16 20C56 26 140 26 188 20 140 36 56 36 16 20z" fill="#eaf6f8" /><circle cx="170" cy="18" r="4" fill="#0b2f4c" /></g><use href="#alice" x="8" y="35" /><use href="#alice" x="-2" y="70" /></svg></div>
+            <div id="dito" data-layout-ignore></div>
+            <div id="avviso" data-layout-allow-overlap data-layout-allow-occlusion>
+              <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#2379ad" /><path d="M10 24c5 2 8 5 10 8-2 3-5 6-10 8 3-5 3-11 0-16Z" fill="#ff6a4a" /><path d="M18 32c6-10 24-13 37-1-13 12-31 11-37 1Z" fill="#fff" /><circle cx="46" cy="30" r="2.6" fill="#0b2f4c" /></svg>
+              <strong>Nuovo ordine</strong><em>2 orate, ritiro alle 18</em>
+            </div>
+          </div>
+          <div id="isola" data-layout-ignore></div>
+        </div>
+      </div>
+
+      <div id="targa" class="clip" data-start="0.45" data-duration="4.1" data-track-index="2">
+        <div id="lastra" data-layout-allow-overflow data-layout-allow-overlap>
+          <span class="voce" id="v1" data-var-text="frase1">Farsi trovare</span>
+          <span class="voce" id="v2" data-var-text="frase2">è un mestiere</span>
+          <span class="voce" id="v3" data-var-text="frase3">antico.</span>
+        </div>
+      </div>
+
+      <div id="invito" class="clip" data-start="11.55" data-duration="2.45" data-track-index="4"><p>Anteprima gratuita del tuo sito</p></div>
+      <div id="firma" class="clip" data-start="11.75" data-duration="2.25" data-track-index="5">
+        <svg viewBox="0 0 32 32"><rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="#061d33" /><path d="M23.73 13.93A8 8 0 1 1 18.07 8.27" fill="none" stroke="#fefffa" stroke-width="2.6" stroke-linecap="round" /><circle cx="21.66" cy="10.34" r="2" fill="#adff00" /><circle cx="16" cy="16" r="1.7" fill="#adff00" /></svg>
+        <span>officina-ai.com</span>
+      </div>
+
+      <audio id="suoni" class="clip" src="assets/suoni.wav" data-start="0" data-duration="14" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const q = QuadriVivi(document.getElementById("quadri"), {
+          L: 1080, A: 1920,
+          quadri: [
+            { opera: "assets/1_grotta.jpg", fondo: "assets/1_grotta_fondo.jpg", luce: "fuoco", punto: [300, 1836] },
+            { opera: "assets/2_mosaico.jpg", fondo: "assets/2_mosaico_fondo.jpg", luce: "riflesso" },
+            { opera: "assets/3_manifesto.jpg", fondo: "assets/3_manifesto_fondo.jpg", luce: "stampa" },
+            { opera: "assets/4_vhs.jpg", fondo: "assets/4_vhs_fondo.jpg", luce: "nastro" },
+            { opera: "assets/5_sito.jpg", fondo: "assets/5_sito_fondo.jpg", luce: "niente" },
+          ],
+          maschera: "assets/soggetto.png",
+          asse: { x: 535, y: 930, gradi: 12, lungo: 900 },
+        });
+        q.copione({
+          atti: [
+            { quadro: 0, da: 0 },
+            { quadro: 1, da: 1.75, dura: 0.46, passaggio: "tessere", origine: [858, 825] },
+            { quadro: 2, da: 3.16, dura: 0.24, passaggio: "rullo" },
+            { quadro: 3, da: 4.4, dura: 0.3, passaggio: "nastro" },
+            { quadro: 4, da: 7.38, dura: 0.26, passaggio: "nastro" },
+          ],
+          camera: [
+            { t: 0, zoom: 3.3, centro: [842, 830] },
+            { t: 0.95, zoom: 1, passo: "expo.out" },
+            { t: 1.75, zoom: 1 },
+            { t: 2.05, zoom: 1.1, centro: [560, 940], passo: "power2.in" },
+            { t: 2.65, zoom: 1, passo: "power3.out" },
+            { t: 3.36, zoom: 1 },
+            { t: 3.37, zoom: 1.12, centro: [540, 930], passo: "taglio" },
+            { t: 3.95, zoom: 1, passo: "expo.out" },
+          ],
+          scosse: [{ t: 3.37, forza: 20 }],
+        });
+
+        const disegna = (t) => q.al(t);
+        window.addEventListener("hf-seek", (e) => disegna(e.detail.time));
+
+        const caratteri = ['750 116px "Geist"', '500 50px "Geist"', '800 126px "Bricolage"', '500 42px "Bricolage"'].map((f) => document.fonts.load(f));
+        const pronto = Promise.all([q.pronto, ...caratteri]).then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const largo = (id) => document.getElementById(id).offsetWidth + 56;      // quanto è larga la targa per ogni voce
+          const taglio = (w) => `inset(0px ${800 - w}px 0px 0px)`;
+          const [w1, w2, w3] = ["v1", "v2", "v3"].map(largo);
+
+          /* 1 · la frase: la targa resta ferma, le parole girano come un rullo quando cambia il secolo */
+          tl.set("#v2", { yPercent: 110 }, 0).set("#v3", { yPercent: 110 }, 0);
+          tl.fromTo("#lastra", { clipPath: "inset(0px 800px 0px 0px)" }, { clipPath: taglio(w1), duration: 0.34, ease: "expo.out" }, 0.48);
+          tl.fromTo("#v1", { yPercent: 0 }, { yPercent: -110, duration: 0.24, ease: "power3.inOut" }, 1.98);
+          tl.fromTo("#v2", { yPercent: 110 }, { yPercent: 0, duration: 0.24, ease: "power3.inOut", immediateRender: false }, 1.98);
+          tl.to("#lastra", { clipPath: taglio(w2), duration: 0.24, ease: "power3.inOut" }, 1.98);
+          tl.to("#v2", { yPercent: -110, duration: 0.2, ease: "power3.inOut" }, 3.38);
+          tl.fromTo("#v3", { yPercent: 110 }, { yPercent: 0, duration: 0.2, ease: "power3.inOut", immediateRender: false }, 3.38);
+          tl.to("#lastra", { clipPath: taglio(w3), duration: 0.2, ease: "power3.inOut" }, 3.38);
+          tl.to("#lastra", { clipPath: `inset(0px ${800 - w3}px 0px ${w3}px)`, duration: 0.18, ease: "power3.in" }, 4.36);
+
+          /* 2 · il quadro arretra e diventa un telefono: il titolo era già lì dietro */
+          tl.fromTo("#telefono", { scale: 1, x: 0, y: 0, rotation: 0 }, { scale: 0.74, x: 0, y: 352, duration: 0.78, ease: "power3.inOut" }, 5.4);
+          tl.fromTo("#schermo", { borderRadius: "0px" }, { borderRadius: "124px", duration: 0.5, ease: "power2.in" }, 5.4);
+          tl.fromTo("#isola", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.86);
+
+          /* 3 · il nastro si rompe e sotto c'è il sito */
+          tl.fromTo("#oggi span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, 7.45);
+          tl.fromTo("#insegna, #menu", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 7.56);
+          tl.fromTo("#offerta span", { clipPath: "inset(0% 100% -12% 0%)" }, { clipPath: "inset(0% -4% -12% 0%)", duration: 0.42, ease: "expo.out", stagger: 0.09 }, 7.64);
+          tl.fromTo("#ordina", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 7.94);
+          tl.fromTo(".banco", { y: 460 }, { y: 0, duration: 0.5, ease: "expo.out", stagger: 0.08 }, 7.86);
+          tl.fromTo("#dito", { x: 420, y: 760, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 8.42);
+          tl.to("#dito", { scale: 0.78, duration: 0.07, ease: "power2.out" }, 8.88).to("#dito", { scale: 1, opacity: 0, duration: 0.2 }, 9.0);
+          tl.fromTo("#ordina2", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 8.95).fromTo("#ordina1", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 8.95);
+          tl.to("#ordina", { scale: 0.94, backgroundColor: "#1f8a5b", duration: 0.07 }, 8.88).to("#ordina", { scale: 1, duration: 0.22, ease: "power3.out" }, 8.97);
+          tl.fromTo("#avviso", { y: -420 }, { y: 0, duration: 0.46, ease: "expo.out" }, 9.2);
+
+          tl.to("#avviso", { y: -420, duration: 0.3, ease: "power3.in" }, 10.8);
+
+          /* 4 · il telefono si fa da parte: prima lo vedi, poi decidi */
+          tl.to("#telefono", { scale: 0.8, x: 56, y: 762, rotation: -7, duration: 0.66, ease: "power3.inOut" }, 10.84);
+          tl.to("#oggi span", { opacity: 0, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 10.88);
+          tl.fromTo("#prima span", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.24 }, 11.1);
+          tl.fromTo("#invito p", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "expo.out" }, 11.6);
+          tl.fromTo("#firma span, #firma svg", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 11.8);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["main"] = tl;
+          disegna(tl.time());
+        });
+        window.__hf = window.__hf || {};
+        (window.__hf.buildReady = window.__hf.buildReady || {})["quadri"] = pronto;
+      })();
+    </script>
+  </body>
+</html>

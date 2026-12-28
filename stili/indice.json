@@ -1,0 +1,1252 @@
+[
+ {
+  "modulo": "inkpaint",
+  "nome": "Inchiostro cinese",
+  "famiglia": "antico",
+  "si_vede": "montagne nella nebbia, tanto vuoto, un sigillo rosso",
+  "usalo_per": "frasi sole, eleganza, benessere",
+  "classe": "Painting",
+  "formato": "Painting(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "bawansiqian",
+   "moon_river"
+  ],
+  "secondi": 4,
+  "inglese": "Ink wash (水墨)",
+  "originale": "水墨"
+ },
+ {
+  "modulo": "watercolor",
+  "nome": "Acquerello",
+  "famiglia": "pittura",
+  "si_vede": "velature trasparenti, riflessi, bordi bagnati",
+  "usalo_per": "agriturismi, matrimoni, sfondi delicati per testo",
+  "classe": "Watercolor",
+  "formato": "Watercolor(W=1920, H=1080, seed=0, paper_tone='#fbf8f1')",
+  "esempi": [
+   "watercolor_autumn",
+   "watercolor_washes"
+  ],
+  "secondi": 15,
+  "inglese": "Watercolour",
+  "originale": "水彩"
+ },
+ {
+  "modulo": "papercut",
+  "nome": "Carta ritagliata",
+  "famiglia": "materia",
+  "si_vede": "strati di carta strappata con ombra",
+  "usalo_per": "mondi allegri, eventi, stagioni",
+  "classe": "Collage",
+  "formato": "Collage(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "papercut_balloons"
+  ],
+  "secondi": 30,
+  "inglese": "Paper collage",
+  "originale": "剪纸拼贴"
+ },
+ {
+  "modulo": "colorpencil",
+  "nome": "Matite colorate",
+  "famiglia": "matita",
+  "si_vede": "tratti corti e morbidi, sfondo chiaro",
+  "usalo_per": "dolci, pasticcerie, prodotti delicati",
+  "classe": "ColorPencil",
+  "formato": "ColorPencil(W=1920, H=1080, seed=0, paper_tone='#fcf8f0')",
+  "esempi": [
+   "colorpencil_dessert"
+  ],
+  "secondi": 17,
+  "inglese": "Coloured pencil (Korean style)",
+  "originale": "韩国彩铅"
+ },
+ {
+  "modulo": "anime",
+  "nome": "Anime",
+  "famiglia": "cartoni",
+  "si_vede": "cieli enormi, nuvole, strada d'estate",
+  "usalo_per": "aspirazione, partenza, libertà",
+  "classe": "Anime",
+  "formato": "Anime(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "anime_summer"
+  ],
+  "secondi": 30,
+  "inglese": "Anime (Japanese)",
+  "originale": "日本动漫"
+ },
+ {
+  "modulo": "editorial",
+  "nome": "Illustrazione da rivista",
+  "famiglia": "stampa",
+  "si_vede": "pochi inchiostri piatti, grana, un'idea sola",
+  "usalo_per": "metafore: l'idea che cresce, il tempo che scappa",
+  "classe": "Editorial",
+  "formato": "Editorial(W=1920, H=1080, seed=0, stock='#f4eee3', misreg=3.0)",
+  "esempi": [
+   "editorial_ideas"
+  ],
+  "secondi": 11,
+  "inglese": "Editorial (risograph)",
+  "originale": "编辑风手绘"
+ },
+ {
+  "modulo": "oilpaint",
+  "nome": "Olio alla Van Gogh",
+  "famiglia": "pittura",
+  "si_vede": "pennellate spesse che scorrono come vento",
+  "usalo_per": "emozione, notte, paesaggi, momenti grandi",
+  "classe": "OilPainting",
+  "formato": "OilPainting(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "oil_wheatfield"
+  ],
+  "secondi": 2,
+  "inglese": "Impasto oil",
+  "originale": "油画厚涂"
+ },
+ {
+  "modulo": "ukiyoe",
+  "nome": "Stampa giapponese",
+  "famiglia": "antico",
+  "si_vede": "onde, monti, colori sfumati a mano",
+  "usalo_per": "viaggio, calma, sushi e cucina asiatica",
+  "classe": "Ukiyoe",
+  "formato": "Ukiyoe(W=1920, H=1080, seed=0, washi='#efe2c4')",
+  "esempi": [
+   "ukiyoe_fuji"
+  ],
+  "secondi": 7,
+  "inglese": "Ukiyo-e woodblock",
+  "originale": "浮世绘木版画"
+ },
+ {
+  "modulo": "pixelart",
+  "nome": "Pixel",
+  "famiglia": "retro",
+  "si_vede": "pixel grossi, notte di pioggia, insegne",
+  "usalo_per": "videogioco, missioni, locale aperto di notte",
+  "classe": "PixelArt",
+  "formato": "PixelArt(w=320, h=180, scale=6, seed=0, bg='#000000')",
+  "esempi": [
+   "pixel_rainy_cafe"
+  ],
+  "secondi": 0,
+  "inglese": "Pixel art",
+  "originale": "像素风"
+ },
+ {
+  "modulo": "clay",
+  "nome": "Plastilina",
+  "famiglia": "materia",
+  "si_vede": "pezzi modellati a mano, impronte, luce da set",
+  "usalo_per": "spiegare in modo buffo, prodotti per bambini",
+  "classe": "Clay",
+  "formato": "Clay(W=1920, H=1080, seed=0, light=(-0.5, -0.62, 0.6), backdrop='#d9dccb')",
+  "esempi": [
+   "clay_lighthouse"
+  ],
+  "secondi": 6,
+  "inglese": "Stop-motion clay",
+  "originale": "黏土定格"
+ },
+ {
+  "modulo": "cyanotype",
+  "nome": "Cianotipia",
+  "famiglia": "materia",
+  "si_vede": "foglie bianche su blu, stampa al sole",
+  "usalo_per": "fioristi, erboristerie, cosmetica naturale",
+  "classe": "Cyanotype",
+  "formato": "Cyanotype(W=1920, H=1080, seed=0, paper='#f4f1e7', ramp=None, strength=3.0)",
+  "esempi": [
+   "cyanotype_botanicals"
+  ],
+  "secondi": 6,
+  "inglese": "Cyanotype (sun print)",
+  "originale": "蓝晒"
+ },
+ {
+  "modulo": "stitch",
+  "nome": "Punto croce",
+  "famiglia": "materia",
+  "si_vede": "ricamo su tela, casetta e cornice",
+  "usalo_per": "artigianato, casa, sartorie, ironia della nonna",
+  "classe": "Stitch",
+  "formato": "Stitch(W=1920, H=1080, cell=12, seed=0, cloth='#efe7d4', light=(-0.5, -0.62, 0.6))",
+  "esempi": [
+   "stitch_sampler"
+  ],
+  "secondi": 20,
+  "inglese": "Cross-stitch embroidery",
+  "originale": "十字绣"
+ },
+ {
+  "modulo": "panel",
+  "nome": "Radio d'epoca",
+  "famiglia": "materia",
+  "si_vede": "legno, manopole, scala luminosa",
+  "usalo_per": "regolare, scegliere, «trova la frequenza giusta»",
+  "classe": "Panel",
+  "formato": "Panel(W=1920, H=1080, seed=0, light=(-0.5, -0.62, 0.6))",
+  "esempi": [
+   "panel_radio"
+  ],
+  "secondi": 7,
+  "inglese": "Vintage instrument panel",
+  "originale": "复古仪器面板"
+ },
+ {
+  "modulo": "sticker",
+  "nome": "Adesivi e scontrino",
+  "famiglia": "materia",
+  "si_vede": "adesivi fustellati, scontrino, etichette",
+  "usalo_per": "prezzi, offerte, e-commerce, liste della spesa",
+  "classe": "Sticker",
+  "formato": "Sticker(W=1920, H=1080, seed=0, light=(-0.5, -0.62, 0.6))",
+  "esempi": [
+   "sticker_market"
+  ],
+  "secondi": 3,
+  "inglese": "Sticker collage × receipt",
+  "originale": "贴纸拼贴 · 小票"
+ },
+ {
+  "modulo": "notebook",
+  "nome": "Quaderno degli esperimenti",
+  "famiglia": "materia",
+  "si_vede": "quadretti, tabelle, evidenziatore, post-it",
+  "usalo_per": "prove, numeri, «abbiamo testato»",
+  "classe": "Notebook",
+  "formato": "Notebook(W=1920, H=1080, seed=0, light=(-0.45, -0.6, 0.66))",
+  "esempi": [
+   "notebook_brewing"
+  ],
+  "secondi": 3,
+  "inglese": "Lab notebook × stickers",
+  "originale": "实验笔记本 · 贴纸"
+ },
+ {
+  "modulo": "chalk",
+  "nome": "Lavagna",
+  "famiglia": "materia",
+  "si_vede": "gesso, frecce, formule, cancellature",
+  "usalo_per": "spiegare un concetto, tariffe del bar, menu",
+  "classe": "Chalkboard",
+  "formato": "Chalkboard(W=1920, H=1080, seed=0, light=(-0.3, -0.8, 0.52))",
+  "esempi": [
+   "chalk_lesson"
+  ],
+  "secondi": 5,
+  "inglese": "Chalkboard",
+  "originale": "黑板板书"
+ },
+ {
+  "modulo": "cyberpunk",
+  "nome": "Strada al neon",
+  "famiglia": "retro",
+  "si_vede": "pioggia, insegne, riflessi",
+  "usalo_per": "notte, tecnologia, locali, gaming",
+  "classe": "Cyberpunk",
+  "formato": "Cyberpunk(W=1920, H=1080, seed=0, focal=1150.0, vp=None, eye=1.7, fog=150.0, wall=9.5, road=6.0, ambient='#3a4266', fog_colour='#1c2140', record=True)",
+  "esempi": [
+   "cyberpunk_neon_street"
+  ],
+  "secondi": 10,
+  "inglese": "Cyberpunk",
+  "originale": "赛博朋克"
+ },
+ {
+  "modulo": "cartoon",
+  "nome": "Cartone disegnato",
+  "famiglia": "cartoni",
+  "si_vede": "linea a pennello, facce buffe, bozza blu sotto",
+  "usalo_per": "oggetti che parlano, gag, colazione",
+  "classe": "Cartoon",
+  "formato": "Cartoon(W=1920, H=1080, seed=0, boil=1.8, slop=3.5, rough=True, light=(-0.55, -0.83))",
+  "esempi": [
+   "cartoon_toaster"
+  ],
+  "secondi": 4,
+  "inglese": "Hand-drawn cartoon",
+  "originale": "卡通手绘（逐帧手绘）"
+ },
+ {
+  "modulo": "isometric",
+  "nome": "Plastico isometrico",
+  "famiglia": "cartoni",
+  "si_vede": "isola in miniatura con schede sospese",
+  "usalo_per": "la tua azienda in miniatura, automazioni, flussi",
+  "classe": "Isometric",
+  "formato": "Isometric(W=1920, H=1080, seed=0, scale=72.0, look=(5.0, 5.0, 0.0), at=(0.56, 0.52), bounds=(-3, -3, -1.6, 13, 13, 8), sun=(0.36, -0.72, 0.52), ss=2, floor=-2.4, record=True, elevation=35.264, azimuth=45.0)",
+  "esempi": [
+   "isometric_weather_island"
+  ],
+  "secondi": 5,
+  "inglese": "Isometric 2.5D",
+  "originale": "等轴 2.5D"
+ },
+ {
+  "modulo": "lineart",
+  "nome": "Una linea sola",
+  "famiglia": "matita",
+  "si_vede": "tutto il disegno senza staccare la penna",
+  "usalo_per": "logo che nasce, semplicità, dal problema alla soluzione",
+  "classe": "LineArt",
+  "formato": "LineArt(W=1920, H=1080, seed=0, ss=4)",
+  "esempi": [
+   "lineart_paper_plane"
+  ],
+  "secondi": 6,
+  "inglese": "Continuous line art",
+  "originale": "单线画"
+ },
+ {
+  "modulo": "soft3d",
+  "nome": "3D morbido",
+  "famiglia": "cartoni",
+  "si_vede": "palline e lettere gonfie, luce tenue",
+  "usalo_per": "una parola sola, lanci, app",
+  "classe": "Soft3D",
+  "formato": "Soft3D(W=1920, H=1080, seed=0, eye=(0, 2.0, -6.0), target=(0, 0.5, 0), fov=30.0, floor=0.0, preview=0.5, record=True)",
+  "esempi": [
+   "soft3d_rise"
+  ],
+  "secondi": 46,
+  "inglese": "Soft 3D",
+  "originale": "柔光 3D"
+ },
+ {
+  "modulo": "morph",
+  "nome": "Forma che cambia",
+  "famiglia": "cartoni",
+  "si_vede": "una sagoma diventa la successiva",
+  "usalo_per": "passaggi, dal chiodo al quadro, cicli",
+  "classe": "Morph",
+  "formato": "Morph(W=1920, H=1080, seed=0, ss=4)",
+  "esempi": [
+   "morph_water_cycle"
+  ],
+  "secondi": 1,
+  "inglese": "Shape morph",
+  "originale": "形变动画"
+ },
+ {
+  "modulo": "newscollage",
+  "nome": "Collage di giornale",
+  "famiglia": "stampa",
+  "si_vede": "ritagli strappati, nastro, lettere incollate",
+  "usalo_per": "notizie, «lo sapevi che», smontare una cosa per spiegarla",
+  "classe": "NewsCollage",
+  "formato": "NewsCollage(W=1920, H=1080, seed=0, light=(-0.5, -0.7, 0.5))",
+  "esempi": [
+   "newscollage_curiosity"
+  ],
+  "secondi": 3,
+  "inglese": "Newspaper collage",
+  "originale": "报刊拼贴"
+ },
+ {
+  "modulo": "aurora",
+  "nome": "Vetro e aurora",
+  "famiglia": "cartoni",
+  "si_vede": "sfumature e pannelli di vetro smerigliato",
+  "usalo_per": "app e gestionali; attenzione: è il look più visto, usarlo di rado",
+  "classe": "Aurora",
+  "formato": "Aurora(W=1920, H=1080, seed=0, light=LIGHT)",
+  "esempi": [
+   "aurora_morning"
+  ],
+  "secondi": 2,
+  "inglese": "Aurora glassmorphism",
+  "originale": "弥散玻璃"
+ },
+ {
+  "modulo": "bauhaus",
+  "nome": "Bauhaus",
+  "famiglia": "stampa",
+  "si_vede": "cerchio, quadrato, triangolo, tre colori",
+  "usalo_per": "metodo, passaggi, listini, prima l'idea poi il resto",
+  "classe": "Bauhaus",
+  "formato": "Bauhaus(W=1920, H=1080, seed=0, misreg=2.6, pull=90.0)",
+  "esempi": [
+   "bauhaus_form_colour"
+  ],
+  "secondi": 2,
+  "inglese": "Bauhaus geometric",
+  "originale": "包豪斯几何"
+ },
+ {
+  "modulo": "synthwave",
+  "nome": "Tramonto anni Ottanta",
+  "famiglia": "retro",
+  "si_vede": "sole a strisce, griglia al neon, palme",
+  "usalo_per": "palestre, serate, musica, lanci",
+  "classe": "Synthwave",
+  "formato": "Synthwave(W=1920, H=1080, seed=0, horizon=None, vp_x=None, focal=1100.0, eye=3.5, record=True)",
+  "esempi": [
+   "synthwave_coastline"
+  ],
+  "secondi": 4,
+  "inglese": "Retro synthwave",
+  "originale": "复古 Synthwave"
+ },
+ {
+  "modulo": "perler",
+  "nome": "Perline da stirare",
+  "famiglia": "materia",
+  "si_vede": "tubetti di plastica sulla griglia",
+  "usalo_per": "giochi, icone, nostalgia anni Novanta",
+  "classe": "Perler",
+  "formato": "Perler(W=1920, H=1080, seed=0, pitch=22.0, tilt=0.32, ss=2, light=(-350.0, -520.0, 2300.0))",
+  "esempi": [
+   "perler_strawberry_coaster"
+  ],
+  "secondi": 9,
+  "inglese": "Perler beads",
+  "originale": "拼豆"
+ },
+ {
+  "modulo": "petroglyph",
+  "nome": "Incisione nella roccia",
+  "famiglia": "antico",
+  "si_vede": "figure picchiettate nella pietra scura, sole radente",
+  "usalo_per": "storia lunga, resistenza, cose che restano",
+  "classe": "Petroglyph",
+  "formato": "Petroglyph(W=1920, H=1080, seed=0, light=(-0.62, -0.5, 0.6))",
+  "esempi": [
+   "petroglyph_migration"
+  ],
+  "secondi": 10,
+  "inglese": "Petroglyph",
+  "originale": "岩画（凿刻砂岩）"
+ },
+ {
+  "modulo": "tomb",
+  "nome": "Tomba egizia",
+  "famiglia": "antico",
+  "si_vede": "file di personaggi dipinti, geroglifici, intonaco crepato",
+  "usalo_per": "spiegare un procedimento a fasi: chi fa che cosa",
+  "classe": "TombPainting",
+  "formato": "TombPainting(W=1920, H=1080, seed=0, ss=3, light=(-0.6, -0.8))",
+  "esempi": [
+   "tomb_harvest"
+  ],
+  "secondi": 4,
+  "inglese": "Egyptian tomb painting",
+  "originale": "古埃及墓室壁画"
+ },
+ {
+  "modulo": "mosaic",
+  "nome": "Mosaico romano",
+  "famiglia": "antico",
+  "si_vede": "tessere di pietra e vetro che brillano",
+  "usalo_per": "botteghe, ristoranti, Italia, insegne",
+  "classe": "Mosaic",
+  "formato": "Mosaic(W=1920, H=1080, seed=0, tile=13, gap=1.8, ss=2, light=(-0.52, -0.66, 0.54), bed='#d8cfbb', grout='#b3a892', stones=None)",
+  "esempi": [
+   "mosaic_harbor"
+  ],
+  "secondi": 12,
+  "inglese": "Roman mosaic",
+  "originale": "罗马马赛克"
+ },
+ {
+  "modulo": "stainedglass",
+  "nome": "Vetrata",
+  "famiglia": "antico",
+  "si_vede": "vetri colorati e piombo con la luce dietro",
+  "usalo_per": "celebrare un traguardo, le stagioni, le feste",
+  "classe": "StainedGlass",
+  "formato": "StainedGlass(W=1920, H=1080, seed=0, record=True, ambient=0.05)",
+  "esempi": [
+   "stainedglass_seasons"
+  ],
+  "secondi": 4,
+  "inglese": "Stained glass",
+  "originale": "彩色玻璃花窗"
+ },
+ {
+  "modulo": "illuminated",
+  "nome": "Codice miniato",
+  "famiglia": "antico",
+  "si_vede": "pergamena, oro in foglia, iniziali decorate",
+  "usalo_per": "regole, segreti del mestiere, «c'era una volta»",
+  "classe": "Illuminated",
+  "formato": "Illuminated(W=1920, H=1080, seed=0, ss=3, nib_angle=40.0)",
+  "esempi": [
+   "illuminated_starchart"
+  ],
+  "secondi": 9,
+  "inglese": "Illuminated manuscript",
+  "originale": "泥金手抄本"
+ },
+ {
+  "modulo": "codex",
+  "nome": "Taccuino di Leonardo",
+  "famiglia": "antico",
+  "si_vede": "inchiostro seppia, schizzi di macchine, carta vecchia",
+  "usalo_per": "come funziona un'idea, progetti, invenzioni",
+  "classe": "Codex",
+  "formato": "Codex(W=1920, H=1080, seed=0, ss=3, nib=35.0)",
+  "esempi": [
+   "codex_ornithopter"
+  ],
+  "secondi": 8,
+  "inglese": "Leonardo codex",
+  "originale": "达·芬奇手稿"
+ },
+ {
+  "modulo": "silhouette",
+  "nome": "Sagome in cornice",
+  "famiglia": "antico",
+  "si_vede": "profili neri ritagliati nella carta",
+  "usalo_per": "ritratti di clienti tipo senza mostrare volti",
+  "classe": "Silhouette",
+  "formato": "Silhouette(W=1920, H=1080, seed=0, light=(-0.5, -0.65, 0.58))",
+  "esempi": [
+   "silhouette_family"
+  ],
+  "secondi": 3,
+  "inglese": "Silhouette",
+  "originale": "剪影"
+ },
+ {
+  "modulo": "letterpress",
+  "nome": "Manifesto a caratteri mobili",
+  "famiglia": "stampa",
+  "si_vede": "legno consumato, due inchiostri, carta piegata",
+  "usalo_per": "eventi, aperture, mercati, offerte chiare",
+  "classe": "Letterpress",
+  "formato": "Letterpress(W=1920, H=1080, seed=0, misreg=3.2)",
+  "esempi": [
+   "letterpress_circus"
+  ],
+  "secondi": 6,
+  "inglese": "Letterpress poster",
+  "originale": "凸版印刷海报"
+ },
+ {
+  "modulo": "constructivism",
+  "nome": "Manifesto costruttivista",
+  "famiglia": "stampa",
+  "si_vede": "rosso e nero, diagonali, retino",
+  "usalo_per": "annunci forti, chiamate all'azione",
+  "classe": "Constructivism",
+  "formato": "Constructivism(W=1920, H=1080, seed=0, misreg=2.4, red=RED, black=BLACK)",
+  "esempi": [
+   "constructivism_radio"
+  ],
+  "secondi": 6,
+  "inglese": "Soviet constructivism",
+  "originale": "苏联构成主义"
+ },
+ {
+  "modulo": "artdeco",
+  "nome": "Art Déco",
+  "famiglia": "stampa",
+  "si_vede": "aerografo, treni e palazzi, lettere eleganti",
+  "usalo_per": "lusso, hotel, cocktail bar, gioiellerie",
+  "classe": "ArtDeco",
+  "formato": "ArtDeco(W=1920, H=1080, seed=0, grain=1.0)",
+  "esempi": [
+   "artdeco_express"
+  ],
+  "secondi": 12,
+  "inglese": "Art Deco",
+  "originale": "装饰艺术（Art Deco）"
+ },
+ {
+  "modulo": "comic",
+  "nome": "Copertina di fumetto",
+  "famiglia": "stampa",
+  "si_vede": "retino, onomatopee, colori sfasati",
+  "usalo_per": "l'eroe che risolve il problema, colpi di scena",
+  "classe": "ComicCover",
+  "formato": "ComicCover(W=1920, H=1080, seed=0, screen=11.0, misreg=4.0, slop=1.6, light=LIGHT)",
+  "esempi": [
+   "comic_rocket"
+  ],
+  "secondi": 5,
+  "inglese": "Golden-age comic",
+  "originale": "黄金时代漫画"
+ },
+ {
+  "modulo": "popart",
+  "nome": "Pop art",
+  "famiglia": "stampa",
+  "si_vede": "la stessa immagine in sei colori diversi",
+  "usalo_per": "varianti di un prodotto, prove A e B, taglie e colori",
+  "classe": "PopSilkscreen",
+  "formato": "PopSilkscreen(W=1920, H=1080, seed=0, light=(-0.55, -0.8))",
+  "esempi": [
+   "popart_cat_moods"
+  ],
+  "secondi": 3,
+  "inglese": "Pop silkscreen",
+  "originale": "波普丝网"
+ },
+ {
+  "modulo": "lineprinter",
+  "nome": "Stampante ad aghi",
+  "famiglia": "retro",
+  "si_vede": "disegno fatto di lettere, carta a strisce",
+  "usalo_per": "dati, conteggi, archivi, lanci",
+  "classe": "LinePrinter",
+  "formato": "LinePrinter(W=1920, H=1080, seed=0, cols=132, top=40.0, cpi=10, lpi=6, form_in=14.875, ss=2, ink=INK, sub=(6, 10), weight='bold', ppi=None, page_in=11.0)",
+  "esempi": [
+   "lineprinter_launch"
+  ],
+  "secondi": 2,
+  "inglese": "ASCII art (line printer)",
+  "originale": "ASCII 字符画（行式打印机）"
+ },
+ {
+  "modulo": "lowpoly",
+  "nome": "3D del 1999",
+  "famiglia": "retro",
+  "si_vede": "poligoni, punteggio, anelli da prendere",
+  "usalo_per": "corse, punti, promozioni a livelli",
+  "classe": "LowPoly",
+  "formato": "LowPoly(W=1920, H=1080, scale=5, seed=0, record=True, zbuffer=False, near=0.6, far=260.0, bits=5, dither=True)",
+  "esempi": [
+   "lowpoly_canyon"
+  ],
+  "secondi": 0,
+  "inglese": "Low poly (1999 3D)",
+  "originale": "低多边形（1999 年代 3D）"
+ },
+ {
+  "modulo": "stencil",
+  "nome": "Murale a stencil",
+  "famiglia": "stampa",
+  "si_vede": "vernice spruzzata sul cemento, colature",
+  "usalo_per": "messaggi di rottura, marchi giovani, strada",
+  "classe": "Stencil",
+  "formato": "Stencil(W=1920, H=1080, seed=0, light=(-0.58, -0.62, 0.53))",
+  "esempi": [
+   "stencil_kite"
+  ],
+  "secondi": 6,
+  "inglese": "Stencil graffiti",
+  "originale": "喷漆模板涂鸦"
+ },
+ {
+  "modulo": "patch",
+  "nome": "Toppe ricamate",
+  "famiglia": "materia",
+  "si_vede": "filo lucido su tela blu",
+  "usalo_per": "traguardi, squadra, livelli da sbloccare",
+  "classe": "Patch",
+  "formato": "Patch(W=1920, H=1080, seed=0, light=(-0.5, -0.62, 0.6))",
+  "esempi": [
+   "patch_camping"
+  ],
+  "secondi": 6,
+  "inglese": "Embroidered patches",
+  "originale": "刺绣徽章"
+ },
+ {
+  "modulo": "blueprint",
+  "nome": "Progetto tecnico",
+  "famiglia": "retro",
+  "si_vede": "linee bianche su blu, quote e tavole",
+  "usalo_per": "come costruiamo un sito, impianti, edilizia",
+  "classe": "Blueprint",
+  "formato": "Blueprint(W=1920, H=1080, seed=0, ss=3, tracing=None)",
+  "esempi": [
+   "blueprint_lighthouse"
+  ],
+  "secondi": 5,
+  "inglese": "Blueprint",
+  "originale": "蓝图工程图"
+ },
+ {
+  "modulo": "crayon",
+  "nome": "Pastelli da bambino",
+  "famiglia": "matita",
+  "si_vede": "casa storta, sole, arcobaleno",
+  "usalo_per": "far sorridere, scuole, famiglie, «te lo spiega un bambino»",
+  "classe": "Crayon",
+  "formato": "Crayon(W=1920, H=1080, seed=0, paper='#f7f3e9')",
+  "esempi": [
+   "crayon_picnic"
+  ],
+  "secondi": 8,
+  "inglese": "Children's crayon",
+  "originale": "儿童蜡笔画"
+ },
+ {
+  "modulo": "crt",
+  "nome": "Terminale verde",
+  "famiglia": "retro",
+  "si_vede": "caratteri fosforescenti, schermo bombato",
+  "usalo_per": "vecchi gestionali, prima e dopo il nuovo CRM",
+  "classe": "CRTTerminal",
+  "formato": "CRTTerminal(W=1920, H=1080, seed=0, cols=120, rows=36, phosphor='green', opening=(88, 60, 1832, 958), radius=62, raster=(0.955, 0.93), curve=0.065, bezel=PUTTY)",
+  "esempi": [
+   "crt_weather"
+  ],
+  "secondi": 7,
+  "inglese": "Green-screen CRT terminal",
+  "originale": "绿屏终端 CRT（荧光字符画）"
+ },
+ {
+  "modulo": "thermal",
+  "nome": "Termocamera",
+  "famiglia": "retro",
+  "si_vede": "mappa di calore di una stanza",
+  "usalo_per": "dove guardano i clienti, dispersioni, infissi",
+  "classe": "Thermal",
+  "formato": "Thermal(W=1920, H=1080, sensor=(640, 360), ss=2, seed=0, ambient=21.0)",
+  "esempi": [
+   "thermal_kitchen"
+  ],
+  "secondi": 2,
+  "inglese": "Thermal camera",
+  "originale": "热成像"
+ },
+ {
+  "modulo": "delft",
+  "nome": "Piastrelle blu",
+  "famiglia": "antico",
+  "si_vede": "maioliche bianche e blu con la scena in mezzo",
+  "usalo_per": "cucina, case, artigiani, negozi di ceramica",
+  "classe": "DelftTile",
+  "formato": "DelftTile(W=1920, H=1080, seed=0, tile=128, joint=3.6, origin=(0, 0), ss=3, glaze=(GLAZE_COOL, GLAZE_WARM), mortar=MORTAR, light=(-0.5, -0.6, 0.63))",
+  "esempi": [
+   "delft_canal"
+  ],
+  "secondi": 6,
+  "inglese": "Delft tiles",
+  "originale": "代尔夫特蓝瓷砖"
+ },
+ {
+  "modulo": "cave",
+  "nome": "Pittura rupestre",
+  "famiglia": "antico",
+  "si_vede": "ocra su roccia, impronte di mani, luce di un fuoco vero",
+  "usalo_per": "raccontare un mestiere «da sempre», aperture che stupiscono",
+  "classe": "CavePainting",
+  "formato": "CavePainting(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "cave_hunt"
+  ],
+  "secondi": 7,
+  "inglese": "Cave painting (ochre)",
+  "originale": "洞穴壁画（赭石颜料）"
+ },
+ {
+  "modulo": "macpaint",
+  "nome": "Primo Macintosh",
+  "famiglia": "retro",
+  "si_vede": "bianco e nero puro, finestre e retini",
+  "usalo_per": "nostalgia del computer, software, ironia",
+  "classe": "MacPaint",
+  "formato": "MacPaint(seed=0, title='untitled', menus=('Paper', 'Tools', 'Brushes', 'Patterns', 'Type', 'Zoom'), screen=(640, 360), scale=3, ink='#000000', paper='#ffffff', doc=None, scroll=(0.0, 0.0))",
+  "esempi": [
+   "macpaint_garden"
+  ],
+  "secondi": 0,
+  "inglese": "1-bit paint program",
+  "originale": "1-bit 早期画图软件"
+ },
+ {
+  "modulo": "blackfigure",
+  "nome": "Vaso greco",
+  "famiglia": "antico",
+  "si_vede": "figure nere su terracotta, il vaso che gira",
+  "usalo_per": "sfide, gare, prima e dopo in due scene",
+  "classe": "BlackFigure",
+  "formato": "BlackFigure(W=1920, H=1080, seed=0)",
+  "esempi": [
+   "blackfigure_games"
+  ],
+  "secondi": 7,
+  "inglese": "Greek black-figure vase",
+  "originale": "古希腊黑绘陶瓶"
+ },
+ {
+  "modulo": "graphite",
+  "nome": "Matita",
+  "famiglia": "matita",
+  "si_vede": "grafite vera, tratteggio, carta",
+  "usalo_per": "progetti, moto e bici, «partiamo da uno schizzo»",
+  "classe": "Graphite",
+  "formato": "Graphite(W=1920, H=1080, seed=0, ss=2)",
+  "esempi": [
+   "graphite_bicycle"
+  ],
+  "secondi": 11,
+  "inglese": "Graphite pencil",
+  "originale": "铅笔素描"
+ },
+ {
+  "modulo": "xray",
+  "nome": "Radiografia",
+  "famiglia": "retro",
+  "si_vede": "oggetti visti dentro, schermo dell'aeroporto",
+  "usalo_per": "«cosa c'è dentro il tuo sito», controlli",
+  "classe": "XRay",
+  "formato": "XRay(W=1920, H=1080, px_cm=17.0, seed=0)",
+  "esempi": [
+   "xray_luggage"
+  ],
+  "secondi": 2,
+  "inglese": "X-ray",
+  "originale": "X 光片"
+ },
+ {
+  "modulo": "rubberhose",
+  "nome": "Cartone anni Trenta",
+  "famiglia": "cartoni",
+  "si_vede": "bianco e nero, braccia di gomma, pellicola",
+  "usalo_per": "gag, «l'ufficio di una volta», sveglia",
+  "classe": "RubberHose",
+  "formato": "RubberHose(W=1920, H=1080, seed=0, ss=2, ink_w=5.5)",
+  "esempi": [
+   "rubberhose_morning"
+  ],
+  "secondi": 3,
+  "inglese": "1930s rubber hose",
+  "originale": "1930 年代黑白橡皮管动画"
+ },
+ {
+  "modulo": "linocut",
+  "nome": "Linoleografia",
+  "famiglia": "stampa",
+  "si_vede": "segni di sgorbia, nero pieno, carta avorio",
+  "usalo_per": "prodotti locali, vino, notte, Natale",
+  "classe": "Linocut",
+  "formato": "Linocut(W=1920, H=1080, block=(100, 56, 1820, 918), seed=0, paper='#eee7d4', ink='#1c1a19', ss=2, rim=7)",
+  "esempi": [
+   "linocut_snowy_village"
+  ],
+  "secondi": 9,
+  "inglese": "Linocut",
+  "originale": "黑白麻胶版画（linocut）"
+ },
+ {
+  "modulo": "vhs",
+  "nome": "VHS di famiglia",
+  "famiglia": "retro",
+  "si_vede": "colori sporchi, REC, data in basso",
+  "usalo_per": "ricordi, anni Novanta, «come si faceva una volta»",
+  "classe": "VHSCamcorder",
+  "formato": "VHSCamcorder(W=1920, H=1080, seed=0, lines=480, samples=760, ss=2, keep_stages=True)",
+  "esempi": [
+   "vhs_birthday"
+  ],
+  "secondi": 6,
+  "inglese": "VHS home video",
+  "originale": "VHS 家庭录像"
+ },
+ {
+  "modulo": "flatvector",
+  "nome": "Vettoriale piatto",
+  "famiglia": "cartoni",
+  "si_vede": "forme pulite, notte con tenda e montagne",
+  "usalo_per": "spiegazioni semplici, app, viaggi",
+  "classe": "FlatVector",
+  "formato": "FlatVector(W=1920, H=1080, seed=0, light=(-0.7, -0.7))",
+  "esempi": [
+   "flatvector_night_camp"
+  ],
+  "secondi": 1,
+  "inglese": "Flat vector",
+  "originale": "扁平矢量"
+ },
+ {
+  "modulo": "storybook",
+  "nome": "Libro che si anima",
+  "famiglia": "matita",
+  "si_vede": "inchiostro e acquerello che crescono da soli (è già un'animazione)",
+  "usalo_per": "storie brevi già in movimento",
+  "classe": "Storybook",
+  "formato": "Storybook(W=1920, H=1080, seed=0, actor_size=44.0)",
+  "esempi": [
+   "storybook_acorn"
+  ],
+  "secondi": 1,
+  "inglese": "Storybook animation",
+  "originale": "绘本角色动画"
+ },
+ {
+  "modulo": "ballpoint",
+  "nome": "Scarabocchi a penna",
+  "famiglia": "matita",
+  "si_vede": "penna blu sul quaderno, giochi e freccette",
+  "usalo_per": "percorsi a tappe, giochi dell'oca, appunti",
+  "classe": "Ballpoint",
+  "formato": "Ballpoint(W=1920, H=1080, seed=0, ss=2, pen_width=2.5)",
+  "esempi": [
+   "ballpoint_board_game"
+  ],
+  "secondi": 4,
+  "inglese": "Ballpoint doodle",
+  "originale": "圆珠笔涂鸦"
+ },
+ {
+  "modulo": "overlay",
+  "nome": "Fogli lucidi",
+  "famiglia": "materia",
+  "si_vede": "strati trasparenti sulla mappa",
+  "usalo_per": "zone servite, livelli, prima questo poi quello",
+  "classe": "Overlay",
+  "formato": "Overlay(W=1920, H=1080, seed=0, keep_stages=True)",
+  "esempi": [
+   "overlay_city_map"
+  ],
+  "secondi": 7,
+  "inglese": "Overlay sheets (tracing paper on a light box)",
+  "originale": "描图纸叠层"
+ },
+ {
+  "modulo": "pastelui",
+  "nome": "Interfaccia pastello",
+  "famiglia": "schermo",
+  "si_vede": "finestre di prodotto su fondo tenue",
+  "usalo_per": "mostrare un'app in modo pulito",
+  "classe": "PastelUI",
+  "formato": "PastelUI(W=1920, H=1080, seed=0, keep_stages=True)",
+  "esempi": [
+   "pastelui_packing"
+  ],
+  "secondi": 0,
+  "inglese": "Pastel UI (product-film interface)",
+  "originale": "粉彩界面 · Pastel UI"
+ },
+ {
+  "modulo": "grading",
+  "nome": "Compito corretto",
+  "famiglia": "materia",
+  "si_vede": "penna rossa, voto, note del prof",
+  "usalo_per": "«diamo i voti al tuo sito», errori comuni",
+  "classe": "Grading",
+  "formato": "Grading(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "grading_math_quiz"
+  ],
+  "secondi": 1,
+  "inglese": "Exam grading (an answer sheet marked in red)",
+  "originale": "阅卷批改 · Exam Grading"
+ },
+ {
+  "modulo": "shadowpuppet",
+  "nome": "Teatro delle ombre",
+  "famiglia": "antico",
+  "si_vede": "pupazzi traforati su un telo illuminato",
+  "usalo_per": "dialoghi, due parti che discutono, fiabe",
+  "classe": "ShadowPuppet",
+  "formato": "ShadowPuppet(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "shadowpuppet_cuju"
+  ],
+  "secondi": 7,
+  "inglese": "Shadow puppetry (皮影戏)",
+  "originale": "皮影戏 · Shadow Puppetry"
+ },
+ {
+  "modulo": "penwash",
+  "nome": "Penna e acquerello",
+  "famiglia": "pittura",
+  "si_vede": "schizzi su cartoncini appoggiati al tavolo",
+  "usalo_per": "le persone del quartiere, botteghe, menu",
+  "classe": "PenWash",
+  "formato": "PenWash(W=1920, H=1080, seed=0, ss=2, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "penwash_neighbours"
+  ],
+  "secondi": 3,
+  "inglese": "Pen & wash (钢笔淡彩)",
+  "originale": "钢笔淡彩 · Pen & Wash"
+ },
+ {
+  "modulo": "gouache",
+  "nome": "Ritratti a tempera",
+  "famiglia": "pittura",
+  "si_vede": "personaggi buffi da libro illustrato",
+  "usalo_per": "presentare tipi di clienti o la squadra",
+  "classe": "GouachePortrait",
+  "formato": "GouachePortrait(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "gouache_rainy_day"
+  ],
+  "secondi": 7,
+  "inglese": "Retro gouache (复古水粉)",
+  "originale": "复古水粉 · Retro Gouache"
+ },
+ {
+  "modulo": "bluebook",
+  "nome": "Libro in blu",
+  "famiglia": "matita",
+  "si_vede": "blu morbido, linea libera, pioggia",
+  "usalo_per": "aiuto, amicizia, assistenza clienti",
+  "classe": "BlueBook",
+  "formato": "BlueBook(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "bluebook_shared_umbrella"
+  ],
+  "secondi": 5,
+  "inglese": "Blue picture book (蓝调绘本)",
+  "originale": "蓝调绘本 · Blue Picture Book"
+ },
+ {
+  "modulo": "jiangnan",
+  "nome": "Giardino sull'acqua",
+  "famiglia": "pittura",
+  "si_vede": "padiglioni, ninfee, primavera",
+  "usalo_per": "spa, ville, eventi all'aperto",
+  "classe": "JiangnanGarden",
+  "formato": "JiangnanGarden(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "jiangnan_spring_water"
+  ],
+  "secondi": 6,
+  "inglese": "Jiangnan garden (江南园林)",
+  "originale": "江南园林 · Jiangnan Garden"
+ },
+ {
+  "modulo": "drybrush",
+  "nome": "Pennello asciutto",
+  "famiglia": "stampa",
+  "si_vede": "poche macchie grandi, manifesto anni Cinquanta",
+  "usalo_per": "ristoranti, ritratti di mestieri, bar",
+  "classe": "DryBrushBlocks",
+  "formato": "DryBrushBlocks(W=1600, H=1200, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "drybrush_noodle_counter"
+  ],
+  "secondi": 5,
+  "inglese": "Dry-brush blocks (干刷色块)",
+  "originale": "干刷色块 · Dry-Brush Blocks"
+ },
+ {
+  "modulo": "twilight",
+  "nome": "Tramonto da fiaba",
+  "famiglia": "pittura",
+  "si_vede": "cielo sfumato, prato fiorito, luci piccole",
+  "usalo_per": "chiusure poetiche, auguri, sogni",
+  "classe": "TwilightStorybook",
+  "formato": "TwilightStorybook(W=2000, H=1100, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "twilight_paper_kite"
+  ],
+  "secondi": 2,
+  "inglese": "Twilight storybook (暮色微缩绘本)",
+  "originale": "暮色微缩绘本 · Twilight Storybook"
+ },
+ {
+  "modulo": "nocturne",
+  "nome": "Notturno a tratti",
+  "famiglia": "pittura",
+  "si_vede": "solo trattini colorati nel buio",
+  "usalo_per": "un evento che scoppia, prima della sorpresa",
+  "classe": "Nocturne",
+  "formato": "Nocturne(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "nocturne_lava_sea"
+  ],
+  "secondi": 9,
+  "inglese": "Hatched nocturne (排线夜景)",
+  "originale": "排线夜景 · Hatched Nocturne"
+ },
+ {
+  "modulo": "obsidianui",
+  "nome": "App di appunti scura",
+  "famiglia": "schermo",
+  "si_vede": "nota e grafo dei collegamenti",
+  "usalo_per": "organizzare idee, conoscenza, metodo",
+  "classe": "ObsidianUI",
+  "formato": "ObsidianUI(W=1920, H=1080, seed=0, keep_stages=True, accent='violet')",
+  "esempi": [
+   "obsidianui_reading_notes"
+  ],
+  "secondi": 0,
+  "inglese": "Obsidian UI (笔记应用界面)",
+  "originale": "笔记应用界面 · Obsidian UI"
+ },
+ {
+  "modulo": "canvasboard",
+  "nome": "Lavagna di schede",
+  "famiglia": "schermo",
+  "si_vede": "carte collegate su una tela infinita",
+  "usalo_per": "piani, processi, traslochi, progetti",
+  "classe": "CanvasBoard",
+  "formato": "CanvasBoard(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None, window=None, tab='未命名.canvas', ribbon=True, controls=True, glow=True)",
+  "esempi": [
+   "canvasboard_moving_plan"
+  ],
+  "secondi": 0,
+  "inglese": "Canvas board (白板卡片)",
+  "originale": "白板卡片 · Canvas Board"
+ },
+ {
+  "modulo": "flexoki",
+  "nome": "Foglio di diagrammi",
+  "famiglia": "schermo",
+  "si_vede": "carta calda, cinque grafici ordinati",
+  "usalo_per": "spiegare numeri e fasi in una pagina",
+  "classe": "FlexokiPaper",
+  "formato": "FlexokiPaper(W=1920, H=1080, seed=0, keep_stages=True, theme='light')",
+  "esempi": [
+   "flexoki_pour_over"
+  ],
+  "secondi": 0,
+  "inglese": "Flexoki paper (Flexoki 纸面)",
+  "originale": "Flexoki 纸面 · Flexoki Paper"
+ },
+ {
+  "modulo": "pencilbook",
+  "nome": "Libro a matita calda",
+  "famiglia": "matita",
+  "si_vede": "creatura gigante e bambino, luce dorata",
+  "usalo_per": "storie, metafore gentili",
+  "classe": "PencilStorybook",
+  "formato": "PencilStorybook(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "pencilbook_tortoise_crossing"
+  ],
+  "secondi": 40,
+  "inglese": "Warm pencil storybook (暖调彩铅绘本)",
+  "originale": "暖调彩铅绘本 · Warm Pencil Storybook"
+ },
+ {
+  "modulo": "colortown",
+  "nome": "Città a colori",
+  "famiglia": "pittura",
+  "si_vede": "case strette ammassate, bandierine, scale",
+  "usalo_per": "quartiere, commercio locale, «tutti i negozi di Pavia»",
+  "classe": "ColorTown",
+  "formato": "ColorTown(W=1500, H=2000, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "colortown_festival_steps"
+  ],
+  "secondi": 7,
+  "inglese": "Colour town (彩色小镇)",
+  "originale": "彩色小镇 · Colour Town"
+ },
+ {
+  "modulo": "pastelvignette",
+  "nome": "Vignetta a gessetto",
+  "famiglia": "pittura",
+  "si_vede": "mezza figura con animale, tenera",
+  "usalo_per": "negozi per animali, regali, infanzia",
+  "classe": "PastelVignette",
+  "formato": "PastelVignette(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "pastelvignette_marmalade_scarf"
+  ],
+  "secondi": 9,
+  "inglese": "Pastel vignette (色粉小像)",
+  "originale": "色粉小像 · Pastel Vignette"
+ },
+ {
+  "modulo": "poetichalloween",
+  "nome": "Fiaba malinconica",
+  "famiglia": "pittura",
+  "si_vede": "volto di porcellana, rose, lanterne",
+  "usalo_per": "Halloween, teatro, storie strane",
+  "classe": "PoeticHalloween",
+  "formato": "PoeticHalloween(W=1920, H=1080, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "poetichalloween_ghost_jar"
+  ],
+  "secondi": 10,
+  "inglese": "Poetic Halloween (诗意万圣夜)",
+  "originale": "诗意万圣夜 · Poetic Halloween"
+ },
+ {
+  "modulo": "oilpastel",
+  "nome": "Ritratto a pastelli a olio",
+  "famiglia": "pittura",
+  "si_vede": "una figura sola su carta bianca, segni grossi",
+  "usalo_per": "una persona e la sua giornata",
+  "classe": "OilPastel",
+  "formato": "OilPastel(W=1600, H=1600, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "oilpastel_warm_cup"
+  ],
+  "secondi": 6,
+  "inglese": "Oil-pastel portrait (油画棒肖像)",
+  "originale": "油画棒肖像 · Oil-Pastel Portrait"
+ },
+ {
+  "modulo": "sketchbook",
+  "nome": "Pagina di taccuino",
+  "famiglia": "matita",
+  "si_vede": "un personaggio, due oggetti, tanto bianco",
+  "usalo_per": "vita quotidiana, pause, consigli",
+  "classe": "Sketchbook",
+  "formato": "Sketchbook(W=1600, H=1600, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "sketchbook_reading_hour",
+   "sketchbook_kite_day"
+  ],
+  "secondi": 2,
+  "inglese": "Sketchbook doodle (手账线描)",
+  "originale": "手账线描 · Sketchbook Doodle"
+ },
+ {
+  "modulo": "spotillo",
+  "nome": "Scenette piatte",
+  "famiglia": "matita",
+  "si_vede": "tante figurine su bianco, un dettaglio rosso",
+  "usalo_per": "elenchi: cinque situazioni, cinque clienti",
+  "classe": "SpotIllustration",
+  "formato": "SpotIllustration(W=1500, H=2000, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "spotillo_rainy_saturday"
+  ],
+  "secondi": 1,
+  "inglese": "Flat spot illustration (日系扁平小插画)",
+  "originale": "日系扁平小插画 · Flat Spot Illustration"
+ },
+ {
+  "modulo": "grainbook",
+  "nome": "Libro granuloso",
+  "famiglia": "matita",
+  "si_vede": "colori pieni e grana di gesso, neve",
+  "usalo_per": "Natale, inverno, famiglie",
+  "classe": "GrainBook",
+  "formato": "GrainBook(W=1600, H=2000, seed=0, keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "grainbook_snow_walk",
+   "grainbook_duck_pond"
+  ],
+  "secondi": 10,
+  "inglese": "Grainy picture book (颗粒童书)",
+  "originale": "颗粒童书 · Grainy Picture Book"
+ },
+ {
+  "modulo": "dreamhills",
+  "nome": "Colline morbide",
+  "famiglia": "pittura",
+  "si_vede": "colline giganti e un omino minuscolo",
+  "usalo_per": "una frase sola, il lungo percorso, sfondi verticali",
+  "classe": "DreamHills",
+  "formato": "DreamHills(W=1200, H=2400, seed=0, palette='lilac', keep_stages=True, stages_dir=None)",
+  "esempi": [
+   "dreamhills_long_walk"
+  ],
+  "secondi": 6,
+  "inglese": "Dreamy hills (柔光草丘)",
+  "originale": "柔光草丘 · Dreamy Hills"
+ },
+ {
+  "modulo": "sunlitgreen",
+  "nome": "Luce d'estate",
+  "famiglia": "pittura",
+  "si_vede": "finestra, foglie dipinte una a una, ombre blu",
+  "usalo_per": "case, arredamento, vivai, relax",
+  "classe": "SunlitGreen",
+  "formato": "SunlitGreen(W=1152, H=2048, seed=0, keep_stages=True, stages_dir=None, light=(-0.55, -0.7, 0.45))",
+  "esempi": [
+   "sunlitgreen_window_seat",
+   "sunlitgreen_stream_steps"
+  ],
+  "secondi": 4,
+  "inglese": "Sunlit greenery (夏日光绿)",
+  "originale": "夏日光绿 · Sunlit Greenery"
+ }
+]

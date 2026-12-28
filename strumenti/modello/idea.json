@@ -1,0 +1,21 @@
+{
+ "titolo": "{{TITOLO}}",
+ "marchio": "officina",
+ "servizio": "",
+ "messaggio": "",
+ "candidati": ["", "", ""],
+ "concetto": "",
+ "perche": "",
+ "scene": 0,
+ "oggetti": [],
+ "apertura": "",
+ "finale": "",
+ "passaggi": [],
+ "stile": "",
+ "sfondo": "",
+ "gesto": "",
+ "colori": [],
+ "caratteri": [],
+ "momento": "",
+ "copertina": 0
+}

@@ -1,0 +1,22 @@
+{"durata": 13.6, "volume": 4,
+ "suoni": [
+  {"t": 0.5, "suono": "fruscio-corto", "db": -12},
+  {"t": 0.66, "suono": "tonfo", "db": -3},
+  {"t": 0.67, "suono": "vetro", "db": -19, "tono": -9},
+  {"t": 0.7, "suono": "tic", "db": -15, "volte": 9, "ogni": 0.038, "tono": -7},
+  {"t": 0.8, "suono": "legno", "db": -11, "tono": -6},
+  {"t": 1.72, "suono": "tic", "db": -14, "volte": 22, "ogni": 0.028, "tono": -2},
+  {"t": 3.57, "suono": "tic", "db": -14, "volte": 22, "ogni": 0.028, "tono": 0},
+  {"t": 4.32, "suono": "sibilo", "db": -25, "dura": 0.4},
+  {"t": 4.76, "suono": "tic", "db": -13, "volte": 13, "ogni": 0.042, "tono": -8},
+  {"t": 5.32, "suono": "legno", "db": -14, "tono": -8},
+  {"t": 5.1, "suono": "grilli", "db": -29, "dura": 3.6},
+  {"t": 5.82, "suono": "campanella", "db": -13},
+  {"t": 6.62, "suono": "campanella", "db": -13, "tono": 2},
+  {"t": 7.42, "suono": "campanella", "db": -13, "tono": 4},
+  {"t": 8.6, "suono": "uccelli", "db": -25, "dura": 4.4},
+  {"t": 9.56, "suono": "tic", "db": -12, "volte": 27, "ogni": 0.031, "tono": -8},
+  {"t": 9.98, "suono": "fruscio", "db": -10},
+  {"t": 10.4, "suono": "tonfo", "db": -13},
+  {"t": 10.84, "suono": "pop", "db": -15, "tono": -3}
+ ]}

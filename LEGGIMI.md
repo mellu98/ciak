@@ -1,0 +1,76 @@
+# Ciak: come si usa
+
+Ciak insegna a Claude a fare video **che non sembrano fatti con l'AI**. Tu racconti che cosa ti serve, lui propone tre idee, ti fa vedere
+i fotogrammi, e quando scegli monta il video e ti dà l'MP4. Non ci sono crediti da pagare.
+
+## Installarlo (una volta sola)
+
+1. Accetta l'invito alla repo: ti arriva da GitHub per email. Serve un account GitHub, è gratuito.
+2. Apri Claude Code e scrivi:
+
+   > Installa la skill dalla repo privata github.com/mellu98/ciak nella mia cartella .claude/skills/ciak. Se serve l'accesso a GitHub, guidami.
+
+3. Chiudi e riapri Claude Code.
+4. Scrivi: **«Usa ciak e controlla se il mio computer è pronto»**. Se manca qualcosa ti dice che cosa installare.
+
+**Per aggiornarla**, quando c'è una versione nuova: «Usa ciak e aggiornati».
+
+**Se hai ricevuto `ciak.zip`** aprilo e metti la cartella `ciak` qui, poi riparti dal punto 3. Così però non si aggiorna.
+
+- Mac: `~/.claude/skills/ciak`
+- Windows: `C:\Users\IL-TUO-NOME\.claude\skills\ciak`
+
+Hyperframes ti serve, e ce l'hai già. Lemo-Opuscar resta utile quando vuoi proprio uno dei suoi stili.
+
+## Che cosa chiedere
+
+Copia, incolla, cambia le parole:
+
+> Usa ciak. Mi serve un annuncio di 12 secondi per i siti web. Parla a chi ha un negozio e pensa di non averne bisogno. Fammi vedere tre idee.
+
+> Usa ciak. Un reel organico sulle automazioni: il messaggio che arriva mentre sei al bancone. Stile dipinto, scegli tu quale.
+
+> Usa ciak. Prendi il video della serranda e fammi tre aperture diverse per le ads.
+
+> Usa ciak. Questo video sembra una presentazione: dimmi perché e rifallo. (trascina il file)
+
+> Usa ciak. Fammi vedere gli stili che vanno bene per un ristorante.
+
+Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Lo stile puoi lasciarlo scegliere a lui.
+
+## Che cosa succede dopo
+
+| Passo | Che cosa vedi tu | Quanto ci mette |
+|---|---|---|
+| 1. Tre idee | tre righe, con quella consigliata | un paio di minuti |
+| 2. Provini | un foglio con 4-6 fotogrammi | pochi minuti |
+| 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
+| 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti |
+| 5. Musica | la scegli tu e gliela dai: «metti questa sotto» | |
+
+## Due cose che fa da solo
+
+- **Il registro.** Si ricorda ogni video finito e blocca quelli troppo simili. Così il quinto non è il primo con un altro colore. Sta in
+  `Ciak/registro.json`, nella tua cartella utente: non cancellarlo.
+- **Il giudice.** Misura il video: parte subito? ci sono tratti fermi? lampeggia troppo? si sente? Quello che non può sapere è se è bello.
+  Quello lo dici tu.
+
+## Prima di pubblicare
+
+- Guardalo **sul telefono e senza audio**. Se non si capisce, torna indietro.
+- Per un annuncio usa musica con licenza commerciale.
+- Leggi [`officina/marchio.md`](officina/marchio.md): c'è scritto che cosa Officina non promette mai.
+
+## Gli esempi
+
+In `esempi/video/` ci sono due video con lo stesso messaggio e due idee lontanissime: **La serranda** e **Il pesce nei secoli**. Servono a
+far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
+
+## Se qualcosa non va
+
+| Succede | Prova |
+|---|---|
+| Non trova la skill | la cartella deve chiamarsi `ciak` e dentro ci deve essere `SKILL.md`; poi riapri Claude Code |
+| «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
+| Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |
+| Troppe parole sullo schermo | «Togli metà delle parole e falle vedere» |
