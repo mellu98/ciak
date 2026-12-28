@@ -385,8 +385,8 @@ def aggiorna(_):
     prima = g('rev-parse', 'HEAD').stdout.strip()
     r = g('pull', '--ff-only')
     if r.returncode:
-        muori('Aggiornamento non riuscito. Se parla di accesso, entra in GitHub con l\'account invitato; se parla di file modificati, qualcuno ha cambiato '
-              'la skill su questo computer.\n' + r.stderr.strip()[-600:])
+        muori('Aggiornamento non riuscito. Se qui sotto dice «not found» o parla di accesso, l\'invito alla repo non è ancora accettato, oppure sei entrato '
+              'con un altro account GitHub. Se parla di file modificati, qualcuno ha cambiato la skill su questo computer.\n' + r.stderr.strip()[-600:])
     novita = g('log', '--format=  · %s', f'{prima}..HEAD').stdout.rstrip()
     print('✓ Ciak aggiornata. Novità:\n' + novita + '\n  Chiudi e riapri Claude Code.' if novita else '✓ Hai già l\'ultima versione di Ciak.')
 
