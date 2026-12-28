@@ -5,17 +5,16 @@ i fotogrammi, e quando scegli monta il video e ti dà l'MP4. Non ci sono crediti
 
 ## Installarlo (una volta sola)
 
-1. Accetta l'invito alla repo: ti arriva da GitHub per email. Serve un account GitHub, è gratuito.
-2. Apri Claude Code e scrivi:
+1. Apri Claude Code e scrivi:
 
-   > Installa la skill dalla repo privata github.com/mellu98/ciak nella mia cartella .claude/skills/ciak. Se serve l'accesso a GitHub, guidami.
+   > Installa la skill da github.com/mellu98/ciak nella mia cartella .claude/skills/ciak.
 
-3. Chiudi e riapri Claude Code.
-4. Scrivi: **«Usa ciak e controlla se il mio computer è pronto»**. Se manca qualcosa ti dice che cosa installare.
+2. Chiudi e riapri Claude Code.
+3. Scrivi: **«Usa ciak e controlla se il mio computer è pronto»**. Se manca qualcosa ti dice che cosa installare.
 
 **Per aggiornarla**, quando c'è una versione nuova: «Usa ciak e aggiornati».
 
-**Se invece hai ricevuto `ciak.zip`:** aprilo, metti la cartella `ciak` in uno di questi due posti e riparti dal punto 3. Una copia
+**Se invece hai ricevuto `ciak.zip`:** aprilo, metti la cartella `ciak` in uno di questi due posti e riparti dal punto 2. Una copia
 installata così non si aggiorna.
 
 - Mac: `~/.claude/skills/ciak`
@@ -71,7 +70,6 @@ far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
 
 | Succede | Prova |
 |---|---|
-| GitHub dice che la repo non esiste | l'invito non è ancora accettato, o sei entrato con un altro account GitHub |
 | Non trova la skill | la cartella deve chiamarsi `ciak` e dentro ci deve essere `SKILL.md`; poi riapri Claude Code |
 | «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
 | Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |

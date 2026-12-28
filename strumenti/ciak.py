@@ -381,12 +381,11 @@ def aggiorna(_):
 
     def g(*voci):
         return subprocess.run([git, '-C', str(CIAK), *voci], capture_output=True, text=True, encoding='utf-8', errors='replace',
-                              env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})         # senza accesso deve dirlo, non restare in attesa
+                              env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})         # se qualcosa non va deve dirlo, non restare in attesa
     prima = g('rev-parse', 'HEAD').stdout.strip()
     r = g('pull', '--ff-only')
     if r.returncode:
-        muori('Aggiornamento non riuscito. Se qui sotto dice «not found» o parla di accesso, l\'invito alla repo non è ancora accettato, oppure sei entrato '
-              'con un altro account GitHub. Se parla di file modificati, qualcuno ha cambiato la skill su questo computer.\n' + r.stderr.strip()[-600:])
+        muori('Aggiornamento non riuscito: controlla la connessione. Se qui sotto parla di file modificati, qualcuno ha cambiato la skill su questo computer.\n' + r.stderr.strip()[-600:])
     novita = g('log', '--format=  · %s', f'{prima}..HEAD').stdout.rstrip()
     print('✓ Ciak aggiornata. Novità:\n' + novita + '\n  Chiudi e riapri Claude Code.' if novita else '✓ Hai già l\'ultima versione di Ciak.')
 

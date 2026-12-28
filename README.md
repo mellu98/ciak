@@ -2,7 +2,13 @@
 
 La skill di Claude Code per i video di Officina AI: idee vere, 83 stili dipinti, effetti sonori e controlli, sopra Hyperframes. Gratis.
 
-**Per usarla parti da [LEGGIMI.md](LEGGIMI.md):** come si installa, che cosa chiedere, che cosa succede dopo.
+![Fotogrammi dai due video di esempio](esempi/video/anteprima.jpg)
+
+**Per installarla** apri Claude Code e scrivi:
+
+> Installa la skill da github.com/mellu98/ciak nella mia cartella .claude/skills/ciak.
+
+Poi apri [LEGGIMI.md](LEGGIMI.md): che cosa chiedere e che cosa succede dopo.
 
 | Vuoi | Apri |
 |---|---|
