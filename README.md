@@ -14,6 +14,7 @@ Poi apri [LEGGIMI.md](LEGGIMI.md): che cosa chiedere e che cosa succede dopo.
 |---|---|
 | Vedere il livello | [La serranda](esempi/video/la-serranda.mp4) e [Il pesce nei secoli](esempi/video/pesce-nei-secoli.mp4) |
 | Scegliere uno stile | [stili/INDICE.md](stili/INDICE.md) |
+| Correggere un video cliccandoci sopra | [LEGGIMI.md](LEGGIMI.md#correggere-un-video-cliccandoci-sopra) |
 | Sapere che cosa Officina dice e non dice | [officina/marchio.md](officina/marchio.md) |
 | Capire come lavora Claude | [SKILL.md](SKILL.md) |
 | Sapere da dove viene | [CREDITI.md](CREDITI.md) |

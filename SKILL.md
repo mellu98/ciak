@@ -1,12 +1,12 @@
 ---
 name: ciak
-description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, o quando cerca uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
+description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, quando vuole lasciare note o correzioni su un video, o quando cerca uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
 ---
 
 # Ciak
 
-Un video si fa in quest'ordine: **idea, aspetto, provini, montaggio, suono, controlli, consegna.** Chi salta i primi tre passi fa il video
-che fanno tutti.
+Un video si fa in quest'ordine: **idea, aspetto, provini, montaggio, suono, controlli, consegna, note.** Chi salta i primi tre passi fa il
+video che fanno tutti.
 
 `CIAK` qui sotto è la cartella di questo file. Il comando è uno solo: `python "CIAK/strumenti/ciak.py" …` (su Mac `python3`).
 La prima volta su un computer: `ciak.py controllo`. Se chiedono di aggiornare Ciak: `ciak.py aggiorna`.
@@ -66,7 +66,21 @@ ogni passaggio e fai le quattro domande di `non-e-una-presentazione.md`. Al terz
 
 ### 7. La consegna
 `ciak.py esporta CARTELLA` crea MP4, copertina e impronta nel registro. Manda **il file**, con tre righe: l'idea, che cosa manca
-(musica), quanto è costato. Per un annuncio proponi altre due aperture (`--varianti`).
+(musica), quanto è costato. Per un annuncio proponi altre due aperture (`--varianti`). Chiudi dicendo che per le correzioni basta
+scrivere «apri la revisione».
+
+### 8. Le note
+`ciak.py revisione CARTELLA` apre nel browser una pagina col video: la persona clicca sul punto, scrive che cosa cambiare e preme «Manda».
+Al posto della cartella va bene anche un MP4 qualsiasi.
+
+- Lancialo **in background** (`run_in_background`), di' in una riga che la pagina è aperta e fermati. Il comando finisce da solo quando
+  la persona preme il bottone, e ti consegna le note.
+- Leggi tutte le note **e apri tutte le foto**: il cerchio lime segna il punto. Cambia solo quello che chiedono. Se una nota si può
+  leggere in due modi, prima fai una domanda.
+- Correggi, `controlla`, `esporta`, poi riapri con `--fatte n1,n2`: le note sistemate compaiono barrate e il video nuovo si confronta con
+  quello di prima, che resta in `consegna/precedenti/`.
+- Se dice di aver finito ma il comando è ancora in attesa: `ciak.py revisione CARTELLA --leggi`.
+- «Va bene così» vuol dire approvato: non toccare altro.
 
 ## Quale strumento usare
 
@@ -76,6 +90,7 @@ ogni passaggio e fai le quattro domande di `non-e-una-presentazione.md`. Al terz
 | Uno stile preciso di Lemo-Opuscar, o un cartone diretto con le sue regole | la skill `lemo-opuscar`; idea, registro e controlli restano di Ciak |
 | Rifare il ritmo di un video visto in giro | `reverse-any-video` di Hyperframes per misurarlo. Si copia il ritmo, mai l'aspetto |
 | Sottotitoli o grafica sopra una persona che parla | la skill `moviola` se è installata, se no `hyperframes`; di Ciak usa `regia/` e i controlli |
+| Lasciare note su un video già pronto, anche fatto altrove | `ciak.py revisione VIDEO` |
 | Tagliare un video già girato | non è lavoro di Ciak |
 
 ## Dove si trova che cosa

@@ -11,12 +11,14 @@
   foglio USCITA IMMAGINI...      affianca immagini qualsiasi
   controlla CARTELLA [--veloce]  tutti i controlli prima di consegnare
   esporta CARTELLA [--varianti FILE]    MP4 finale e copertina, e scrive l'impronta nel registro
+  revisione CARTELLA|VIDEO [--fatte ID,ID]    una pagina dove la persona clicca sul video e lascia le note; finisce quando le manda
   registro [CARTELLA]            i video già fatti, o il confronto di uno nuovo
   aggiorna                       scarica l'ultima versione di Ciak da GitHub e dice che cosa c'è di nuovo
 
 Funziona su Mac, Windows e Linux. Usa internet solo per aggiornarsi e per Hyperframes, se non è già installato.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -336,26 +338,56 @@ def controlla(a, muto=False):
     return 0 if not male else 2
 
 
+def _conserva(d, nome):
+    """la versione di prima non si perde: serve per il confronto nella stanza di revisione"""
+    vecchi = sorted(d.glob(glob.escape(nome) + '*.mp4'))
+    if not vecchi:
+        return []
+    q = d / 'precedenti'
+    q.mkdir(exist_ok=True)
+    n = 1 + max([int(m[1]) for f in q.glob('*.mp4') for m in [re.search(r' - versione (\d+)\.mp4$', f.name)] if m], default=0)
+    spostati = []
+    try:
+        for f in vecchi:
+            spostati.append((f, f.replace(q / f'{f.stem} - versione {n}.mp4')))
+    except PermissionError:                                            # su Windows succede se il video è aperto in un altro programma
+        _rimetti(spostati)
+        muori(f'«{f.name}» è aperto in un altro programma: chiudilo (anche la pagina di revisione) e riprova.')
+    return spostati
+
+
+def _rimetti(spostati):
+    for prima, ora in spostati:
+        ora.replace(prima)
+
+
 def esporta(a):
     p = progetto(a.cartella)
     import registro
     d = p / 'consegna'
     d.mkdir(exist_ok=True)
     nome = p.name
+    vecchi = _conserva(d, nome)
     comuni = ['render', '--quality', 'delivery', '--fps', '30', '--max-bitrate', '14M', '--buffer-size', '20M']
     if a.varianti:
         v = Path(a.varianti).expanduser().resolve()
         r = hf(comuni + ['--batch', str(v), '--output', str(d / (nome + '-{index}.mp4'))], p)
     else:
         r = hf(comuni + ['--output', str(d / f'{nome}.mp4')], p)
-    fatti = sorted(d.glob(f'{nome}*.mp4'))
+    fatti = sorted(d.glob(glob.escape(nome) + '*.mp4'))
     if r.returncode or not fatti:
+        _rimetti(vecchi)
         muori('Esportazione non riuscita:\n' + (r.stderr or r.stdout)[-900:])
     idea = json.loads((p / 'idea.json').read_text(encoding='utf-8')) if (p / 'idea.json').exists() else {'titolo': nome}
     subprocess.run([shutil.which('ffmpeg'), '-v', 'error', '-y', '-ss', str(idea.get('copertina', 0)), '-i', str(fatti[0]), '-frames:v', '1', '-q:v', '2',
                     str(d / 'copertina.jpg')], check=True)
     idea['titolo'] = idea.get('titolo') or nome
     print('✓ ' + '\n✓ '.join(f'{f}  ({f.stat().st_size / 1e6:.0f} MB)' for f in fatti) + f'\n✓ {d / "copertina.jpg"}\n✓ impronta nel registro: {registro.aggiungi(idea)}')
+
+
+def revisione(a):
+    import stanza
+    return stanza.apri(a.percorso, fatte=a.fatte, leggi=a.leggi, porta=a.porta, mostra=not a.senza_aprire, ore=a.ore)
 
 
 def mostra_registro(a):
@@ -413,6 +445,9 @@ def main():
     c('foglio', foglio, ('uscita', {}), ('immagini', dict(nargs='+')), ('--colonne', dict(type=int, default=0)), ('--largo', dict(type=int, default=300)))
     c('controlla', controlla, cart, ('--veloce', dict(action='store_true')))
     c('esporta', esporta, cart, ('--varianti', {}))
+    c('revisione', revisione, ('percorso', {}), ('--fatte', dict(default='', help='le note già sistemate: n1,n2 oppure tutte')),
+      ('--leggi', dict(action='store_true', help='stampa le note aperte senza aprire la pagina')), ('--porta', dict(type=int, default=0)),
+      ('--senza-aprire', dict(action='store_true', help='non apre il browser da solo')), ('--ore', dict(type=float, default=4)))
     c('registro', mostra_registro, ('cartella', dict(nargs='?')))
     c('aggiorna', aggiorna)
     a = q.parse_args()

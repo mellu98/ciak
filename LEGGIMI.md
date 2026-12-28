@@ -36,6 +36,8 @@ Copia, incolla, cambia le parole:
 
 > Usa ciak. Fammi vedere gli stili che vanno bene per un ristorante.
 
+> Usa ciak. Apri la revisione: voglio lasciarti le note sul video.
+
 Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Lo stile puoi lasciarlo scegliere a lui.
 
 ## Che cosa succede dopo
@@ -46,7 +48,21 @@ Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Lo s
 | 2. Provini | un foglio con 4-6 fotogrammi | pochi minuti |
 | 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
 | 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti |
-| 5. Musica | la scegli tu e gliela dai: «metti questa sotto» | |
+| 5. **Le tue note** | clicchi sul video dove vuoi cambiare e scrivi che cosa | |
+| 6. Musica | la scegli tu e gliela dai: «metti questa sotto» | |
+
+## Correggere un video cliccandoci sopra
+
+Scrivi **«Usa ciak. Apri la revisione»**. Si apre una pagina nel browser, che vedi solo tu dal tuo computer.
+
+![La pagina di revisione](esempi/revisione.jpg)
+
+1. Ferma il video e clicca sul punto da cambiare.
+2. Scrivi che cosa cambieresti e premi Invio. Puoi lasciare quante note vuoi.
+3. Premi il bottone verde: Claude riceve le note con il secondo esatto e la foto del punto.
+
+Quando ha corretto riapre la pagina: le note sistemate sono barrate, e con «Confronta con» vedi la versione nuova accanto a quella di prima.
+Se il video ti piace già, premi «Va bene così».
 
 ## Due cose che fa da solo
 
@@ -74,3 +90,4 @@ far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
 | «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
 | Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |
 | Troppe parole sullo schermo | «Togli metà delle parole e falle vedere» |
+| Hai mandato le note e Claude non risponde | «Rileggi le note della revisione» |

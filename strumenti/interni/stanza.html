@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione del video</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Geist"; src: url("/font/geist.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  :root { --notte: #061d33; --notte2: #0d2c49; --riga: #35536f; --lime: #adff00; --crema: #fcfaf8; --nebbia: #eef3f7; --bordo: #c9d4de; --tenue: #475569; --chiaro: #c6d3df; --allarme: #a3260f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 400px; background: var(--notte); color: var(--notte); font: 400 16px/1.45 "Geist", system-ui, sans-serif; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  :focus-visible { outline: 3px solid var(--notte); outline-offset: 2px; }
+  main :focus-visible { outline-color: var(--lime); }
+
+  /* il video */
+  main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: 16px 20px 18px; min-width: 0; color: var(--crema); }
+  #scelte { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; min-height: 44px; }
+  #scelte h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  #scelte label { display: flex; align-items: center; gap: 10px; color: var(--chiaro); font-size: 15px; min-width: 0; }
+  #scelte select { height: 44px; max-width: 300px; padding: 0 12px; border: 1px solid var(--riga); border-radius: 6px; background: var(--notte2); color: var(--crema); }
+  #palco { display: flex; justify-content: center; align-items: center; gap: 20px; min-height: 0; min-width: 0; overflow: hidden; }
+  .quadro { position: relative; flex: none; background: #000; }
+  .quadro video { display: block; width: 100%; height: 100%; }
+  #quadro { cursor: crosshair; }
+  .quadro figcaption { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 4px 10px; background: var(--notte); color: var(--crema); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .segno { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 4px solid var(--lime); border-radius: 50%; box-shadow: 0 0 0 2px var(--notte), inset 0 0 0 2px var(--notte); pointer-events: none; }
+  .segno span { position: absolute; left: 30px; top: -16px; min-width: 24px; padding: 0 6px; background: var(--lime); color: var(--notte); font-size: 14px; font-weight: 700; line-height: 24px; text-align: center; }
+
+  #comandi { display: flex; align-items: center; gap: 8px; }
+  #comandi button.tasto { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1px solid var(--riga); border-radius: 6px; background: var(--notte2); }
+  #comandi button.tasto:hover { border-color: var(--lime); }
+  #comandi svg { width: 22px; height: 22px; fill: var(--crema); }
+  #linea { position: relative; flex: 1; height: 48px; margin: 0 10px; min-width: 60px; }
+  #linea input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 48px; margin: 0; background: none; cursor: pointer; }
+  #linea input::-webkit-slider-runnable-track { height: 6px; background: var(--riga); border-radius: 3px; }
+  #linea input::-moz-range-track { height: 6px; background: var(--riga); border-radius: 3px; }
+  #linea input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 26px; margin-top: -10px; border: 0; border-radius: 4px; background: var(--crema); }
+  #linea input::-moz-range-thumb { width: 18px; height: 26px; border: 0; border-radius: 4px; background: var(--crema); }
+  #tacche { position: absolute; inset: 0 9px; pointer-events: none; }
+  #tacche i { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; background: var(--lime); }
+  #tacche i.fatta { background: none; border: 2px solid var(--chiaro); }
+  #tempo { min-width: 132px; color: var(--chiaro); font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
+
+  /* le note */
+  aside { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; background: var(--crema); }
+  #scrivi { padding: 20px 22px 18px; border-bottom: 1px solid var(--bordo); }
+  #dove { margin: 0 0 12px; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  #scrivi label { display: block; margin-bottom: 6px; font-size: 15px; color: var(--tenue); }
+  #testo { display: block; width: 100%; min-height: 92px; padding: 10px 12px; resize: vertical; border: 1px solid #7d8fa1; border-radius: 6px; background: #fff; }
+  #avviso { margin: 6px 0 0; min-height: 0; color: var(--allarme); font-size: 15px; }
+  #avviso:empty { display: none; }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .fila button { min-height: 44px; padding: 0 14px; border: 1px solid #7d8fa1; border-radius: 6px; background: none; }
+  .fila button:hover { background: var(--nebbia); }
+  .fila button[aria-pressed="true"] { background: var(--nebbia); border-color: var(--notte); font-weight: 600; }
+  .fila #salva { border-color: var(--notte); background: var(--notte); color: var(--crema); font-weight: 600; }
+  .fila #salva:hover { background: var(--notte2); }
+
+  #lista { margin: 0; padding: 0 22px; overflow: auto; list-style: none; }
+  #lista li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--bordo); }
+  #lista .foto { display: block; align-self: start; width: 80px; padding: 0; border: 0; background: none; }
+  #lista .foto img { display: block; width: 80px; max-height: 143px; object-fit: contain; background: var(--notte); }
+  #lista .foto b { display: grid; place-items: center; width: 80px; height: 80px; background: var(--nebbia); font-size: 14px; line-height: 1.2; }
+  #lista h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  #lista p { margin: 4px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #lista .azioni { display: flex; gap: 4px; margin-left: -8px; }
+  #lista .azioni button { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--tenue); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+  #lista .azioni button:hover { color: var(--notte); }
+  #lista li.fatta p { color: var(--tenue); text-decoration: line-through; }
+  #lista li#vuota { display: block; border: 0; color: var(--tenue); }
+
+  #chiudi { padding: 16px 22px 20px; border-top: 1px solid var(--bordo); }
+  #manda { width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--lime); color: var(--notte); font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  #manda:hover { background: #bdff33; }
+  #chiudi p { margin: 8px 0 0; color: var(--tenue); font-size: 15px; }
+
+  .schermo { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; background: var(--lime); color: var(--notte); }
+  .schermo h2 { margin: 0; max-width: 14ch; font-size: clamp(44px, 8vw, 104px); font-weight: 760; line-height: .95; letter-spacing: -.045em; }
+  .schermo p { margin: 22px 0 0; max-width: 34ch; font-size: 21px; }
+  #persa { background: var(--crema); }
+
+  @media (max-width: 900px) {
+    html, body { height: auto; }
+    body { grid-template: auto auto / minmax(0, 1fr); }
+    main { grid-template-rows: auto 62vh auto; padding: 12px; }
+    #comandi { flex-wrap: wrap; } #linea { order: -1; flex: 1 1 100%; margin: 0; } #tempo { margin-left: auto; }
+    aside { grid-template-rows: auto auto auto; }
+    #chiudi { border: 0; border-bottom: 1px solid var(--bordo); } #lista { order: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div id="scelte">
+    <h1>Revisione</h1>
+    <label>Video <select id="quale"></select></label>
+    <label id="confronto">Confronta con <select id="conquale"></select></label>
+  </div>
+  <div id="palco">
+    <figure class="quadro" id="quadro" style="margin:0"><video id="video" playsinline preload="auto"></video><div id="segni"></div></figure>
+    <figure class="quadro" id="quadro2" style="margin:0" hidden><video id="altro" playsinline muted preload="auto"></video><figcaption id="nome2"></figcaption></figure>
+  </div>
+  <div id="comandi">
+    <button class="tasto" id="play" aria-label="Avvia il video"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="simbolo" d="M7 4l13 8-13 8z"/></svg></button>
+    <button class="tasto" id="indietro" aria-label="Un fotogramma indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L8 12zM5 5h2.4v14H5z"/></svg></button>
+    <button class="tasto" id="avanti" aria-label="Un fotogramma avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l9-7zM16.6 5H19v14h-2.4z"/></svg></button>
+    <div id="linea"><input id="cursore" type="range" min="0" max="1" step="any" value="0" aria-label="Momento del video"><div id="tacche"></div></div>
+    <div id="tempo" aria-live="off"></div>
+  </div>
+</main>
+
+<aside>
+  <section id="scrivi">
+    <h2 id="dove" aria-live="polite"></h2>
+    <label for="testo">Che cosa cambieresti?</label>
+    <textarea id="testo" aria-describedby="avviso"></textarea>
+    <p id="avviso" role="alert"></p>
+    <div class="fila">
+      <button id="salva">Salva la nota</button>
+      <button id="annulla" hidden>Annulla</button>
+    </div>
+    <div class="fila">
+      <button id="fotogramma" aria-pressed="false">Su tutto il fotogramma</button>
+      <button id="tutto" aria-pressed="false">Su tutto il video</button>
+    </div>
+  </section>
+  <ul id="lista"></ul>
+  <section id="chiudi"><button id="manda"></button><p id="spiega"></p></section>
+</aside>
+
+<div class="schermo" id="fatto" role="status" hidden><h2 id="fatto1"></h2><p id="fatto2"></p></div>
+<div class="schermo" id="persa" role="alert" hidden><h2>La stanza è chiusa.</h2><p>Chiedi a Claude di riaprirla. Le note che avevi salvato ci sono ancora.</p></div>
+
+<script>
+const $ = (id) => document.getElementById(id), v = $("video"), w = $("altro");
+let video = [], note = [], bozza = null, finito = false;
+
+const scheda = () => video[$("quale").value];
+const fotogramma = () => Math.floor(v.currentTime * scheda().fps + 1e-3);
+const tempo = (s) => (s < 60 ? "" : Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "")) + (s % 60).toFixed(2).replace(".", ",") + (s < 60 ? " s" : "");
+const mie = () => note.filter((n) => n.video === scheda().nome).sort((a, b) => (a.secondo ?? -1) - (b.secondo ?? -1));
+const el = (tipo, testo, classe) => { const e = document.createElement(tipo); if (testo) e.textContent = testo; if (classe) e.className = classe; return e; };
+
+async function chiedi(via, metodo = "GET", corpo) {
+  try {
+    const r = await fetch(via, { method: metodo, headers: { "Content-Type": "application/json" }, body: corpo && JSON.stringify(corpo) });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) { if (!finito) $("persa").hidden = false; throw e; }
+}
+const aggiorna = async () => { note = (await chiedi("/api/stato")).note; disegna(); };
+
+/* ---- il quadro ha sempre le proporzioni vere del video: così il punto cliccato è il punto giusto ---- */
+function misura() {
+  const b = $("palco").getBoundingClientRect(), due = !$("quadro2").hidden, largo = due ? (b.width - 20) / 2 : b.width;
+  for (const [q, x] of [[$("quadro"), v], [$("quadro2"), w]]) {
+    if (!x.videoWidth) continue;
+    const k = Math.min(largo / x.videoWidth, b.height / x.videoHeight);
+    q.style.width = Math.floor(x.videoWidth * k) + "px"; q.style.height = Math.floor(x.videoHeight * k) + "px";
+  }
+}
+new ResizeObserver(misura).observe($("palco"));
+
+function scatta(x, y) {
+  const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); g.drawImage(v, 0, 0, c.width, c.height);
+  if (x !== undefined) {
+    const r = Math.max(c.width, c.height) * .028;
+    for (const [colore, spesso] of [["#061d33", 13], ["#adff00", 7]]) { g.strokeStyle = colore; g.lineWidth = spesso; g.beginPath(); g.arc(x * c.width, y * c.height, r, 0, 7); g.stroke(); }
+  }
+  return c.toDataURL("image/jpeg", .88);
+}
+
+/* ---- scrivere una nota ---- */
+function inizia(tipo, x, y) {
+  v.pause();
+  bozza = { tipo, video: scheda().nome };
+  if (tipo !== "tutto") {
+    bozza.fotogramma = fotogramma(); bozza.secondo = bozza.fotogramma / scheda().fps; bozza.foto = scatta(x, y);
+    if (tipo === "punto") { bozza.x = x; bozza.y = y; }
+  }
+  mostraBozza(); $("testo").focus();
+}
+function mostraBozza() {
+  $("dove").textContent = !bozza ? "Clicca sul video, nel punto che vuoi cambiare." : bozza.tipo === "tutto" ? "Nota su tutto il video" : "Nota a " + tempo(bozza.secondo) + (bozza.tipo === "punto" ? ", nel punto segnato" : "");
+  $("annulla").hidden = !bozza; $("avviso").textContent = "";
+  $("fotogramma").setAttribute("aria-pressed", bozza?.tipo === "fotogramma"); $("tutto").setAttribute("aria-pressed", bozza?.tipo === "tutto");
+  segni();
+}
+function annulla() { bozza = null; $("testo").value = ""; mostraBozza(); etichetta(); }
+async function salva() {
+  const testo = $("testo").value.trim();
+  if (!testo) { $("avviso").textContent = "Scrivi che cosa cambieresti."; $("testo").focus(); return false; }
+  if (!bozza) inizia(v.currentTime > 0 ? "fotogramma" : "tutto");
+  await chiedi("/api/note", "POST", { ...bozza, testo });
+  annulla(); await aggiorna(); return true;
+}
+
+/* ---- disegnare lo stato ---- */
+function segni() {
+  const s = $("segni"); s.replaceChildren();
+  const metti = (x, y, n) => { const d = el("div", "", "segno"); d.style.left = x * 100 + "%"; d.style.top = y * 100 + "%"; if (n) d.append(el("span", String(n))); s.append(d); };
+  const qui = (n) => Math.abs(n.fotogramma - fotogramma()) <= 2;
+  if (!v.paused) return;
+  if (bozza?.tipo === "punto") return qui(bozza) && metti(bozza.x, bozza.y);
+  mie().forEach((n, i) => { if (n.x !== null && !n.fatta && qui(n)) metti(n.x, n.y, i + 1); });
+}
+function etichetta() {
+  const n = note.filter((x) => !x.fatta).length + ($("testo").value.trim() ? 1 : 0);
+  $("manda").textContent = n ? `Manda ${n} ${n === 1 ? "nota" : "note"} a Claude` : "Va bene così";
+  $("spiega").textContent = n ? `Claude ${n === 1 ? "la" : "le"} legge appena premi.` : "Se non c'è niente da cambiare, premi qui.";
+}
+function disegna() {
+  const l = $("lista"), m = mie(); l.replaceChildren();
+  if (!m.length) l.append(Object.assign(el("li", "Qui compaiono le tue note, con il fotogramma e il punto."), { id: "vuota" }));
+  m.forEach((n, i) => {
+    const li = el("li", "", n.fatta ? "fatta" : ""), vai = () => n.secondo !== null && salta(n.fotogramma);
+    const f = el("button", "", "foto"); f.onclick = vai; f.setAttribute("aria-label", n.secondo === null ? "Nota su tutto il video" : "Vai a " + tempo(n.secondo));
+    if (n.foto) { const im = el("img"); im.src = "/" + n.foto; im.alt = ""; f.append(im); } else f.append(el("b", "tutto il video"));
+    const d = el("div"); d.append(el("h2", `${i + 1}. ${n.secondo === null ? "Tutto il video" : tempo(n.secondo)}${n.fatta ? ", fatta" : ""}`), el("p", n.testo));
+    const a = el("div", "", "azioni"), s = el("button", n.fatta ? "Riapri" : "Segna fatta"), t = el("button", "Elimina");
+    s.onclick = async () => { await chiedi("/api/note/" + n.id, "POST", { fatta: !n.fatta }); aggiorna(); };
+    t.onclick = async () => { await chiedi("/api/note/" + n.id, "DELETE"); aggiorna(); };
+    a.append(s, t); d.append(a); li.append(f, d); l.append(li);
+  });
+  $("tacche").replaceChildren(...m.filter((n) => n.secondo !== null).map((n) => { const t = el("i", "", n.fatta ? "fatta" : ""); t.style.left = n.secondo / (v.duration || scheda().secondi || 1) * 100 + "%"; return t; }));
+  segni(); etichetta();
+}
+function orologio() {
+  const d = v.duration || 0; $("cursore").value = d ? v.currentTime / d : 0;
+  $("tempo").textContent = tempo(fotogramma() / scheda().fps) + " di " + tempo(d); segni();
+}
+
+/* ---- muoversi nel video ---- */
+function salta(f) { v.pause(); v.currentTime = (Math.max(0, Math.min(Math.round((v.duration || 0) * scheda().fps) - 1, f)) + .5) / scheda().fps; }
+const play = () => (v.paused ? (v.ended && (v.currentTime = 0), v.play()) : v.pause());
+function scegli() {
+  bozza = null; $("testo").value = ""; v.src = "/video/" + scheda().i;
+  const altri = video.filter((x) => x !== scheda()); $("confronto").hidden = !altri.length;
+  $("conquale").replaceChildren(new Option("niente", ""), ...altri.map((x) => new Option(x.titolo, x.i))); confronta(); mostraBozza(); disegna();
+}
+function confronta() {
+  const i = $("conquale").value; $("quadro2").hidden = i === "";
+  if (i === "") { w.removeAttribute("src"); w.load(); } else { w.src = "/video/" + i; $("nome2").textContent = video[i].titolo; w.currentTime = v.currentTime; }
+  misura();
+}
+v.onloadedmetadata = () => { misura(); disegna(); orologio(); }; w.onloadedmetadata = misura;
+v.onerror = () => { $("dove").textContent = "Il browser non riesce a leggere questo video: chiedi a Claude di convertirlo in MP4."; };
+v.ontimeupdate = v.onseeked = () => { orologio(); if (v.paused && w.src && Math.abs(w.currentTime - v.currentTime) > .02) w.currentTime = v.currentTime; };
+v.onplay = () => { $("simbolo").setAttribute("d", "M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"); $("play").setAttribute("aria-label", "Ferma il video"); segni(); if (w.src) { w.currentTime = v.currentTime; w.play(); } };
+v.onpause = () => { $("simbolo").setAttribute("d", "M7 4l13 8-13 8z"); $("play").setAttribute("aria-label", "Avvia il video"); if (w.src) w.pause(); orologio(); };
+$("quadro").onclick = (e) => { const r = v.getBoundingClientRect(); inizia("punto", Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))); };
+$("play").onclick = play; $("indietro").onclick = () => salta(fotogramma() - 1); $("avanti").onclick = () => salta(fotogramma() + 1);
+$("cursore").oninput = () => { v.pause(); v.currentTime = $("cursore").value * (v.duration || 0); };
+$("quale").onchange = async () => { if ($("testo").value.trim()) await salva(); scegli(); };       /* cambiare video non fa perdere la nota a metà */
+$("conquale").onchange = confronta;
+$("fotogramma").onclick = () => inizia("fotogramma"); $("tutto").onclick = () => inizia("tutto"); $("annulla").onclick = annulla; $("salva").onclick = salva;
+$("testo").oninput = () => { if (!bozza && $("testo").value.trim()) inizia(v.currentTime > 0 ? "fotogramma" : "tutto"); $("avviso").textContent = ""; etichetta(); };
+$("testo").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); salva(); } if (e.key === "Escape") { annulla(); $("testo").blur(); } };
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === "Space" && !e.target.closest("button")) { e.preventDefault(); play(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); salta(fotogramma() + (e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? Math.round(scheda().fps) : 1)); }
+});
+$("manda").onclick = async () => {
+  if ($("testo").value.trim() && !(await salva())) return;
+  $("manda").disabled = true; v.pause();
+  const { aperte } = await chiedi("/api/invia", "POST", {}); finito = true;
+  $("fatto1").textContent = !aperte ? "Approvato." : aperte === 1 ? "Nota mandata." : "Note mandate.";
+  $("fatto2").textContent = (!aperte ? "Claude lo sa già." : `Claude ${aperte === 1 ? "la" : "le"} sta leggendo.`) + " Puoi chiudere questa pagina."; $("fatto").hidden = false;
+};
+
+(async () => {
+  const s = await chiedi("/api/stato"); video = s.video; note = s.note;
+  $("quale").replaceChildren(...video.map((x) => new Option(x.titolo, x.i))); scegli();
+})();
+</script>
+</body>
+</html>
