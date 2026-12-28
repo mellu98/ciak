@@ -15,7 +15,8 @@ i fotogrammi, e quando scegli monta il video e ti dà l'MP4. Non ci sono crediti
 
 **Per aggiornarla**, quando c'è una versione nuova: «Usa ciak e aggiornati».
 
-**Se hai ricevuto `ciak.zip`** aprilo e metti la cartella `ciak` qui, poi riparti dal punto 3. Così però non si aggiorna.
+**Se invece hai ricevuto `ciak.zip`:** aprilo, metti la cartella `ciak` in uno di questi due posti e riparti dal punto 3. Una copia
+installata così non si aggiorna.
 
 - Mac: `~/.claude/skills/ciak`
 - Windows: `C:\Users\IL-TUO-NOME\.claude\skills\ciak`
@@ -70,6 +71,7 @@ far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
 
 | Succede | Prova |
 |---|---|
+| GitHub dice che la repo non esiste | l'invito non è ancora accettato, o sei entrato con un altro account GitHub |
 | Non trova la skill | la cartella deve chiamarsi `ciak` e dentro ci deve essere `SKILL.md`; poi riapri Claude Code |
 | «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
 | Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |
