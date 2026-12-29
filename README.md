@@ -1,9 +1,9 @@
 # Ciak
 
-La skill di Claude Code per i video di Officina AI: idee vere, uno stile pulito con il movimento da cinepresa, 83 stili dipinti, effetti sonori e
-controlli, sopra Hyperframes. Gratis.
+La skill di Claude Code per i video di Officina AI: idee vere, uno stile pulito con il movimento da cinepresa, oggetti in 3D, 83 stili dipinti,
+effetti sonori e controlli, sopra Hyperframes. Gratis.
 
-![Fotogrammi dai tre video di esempio](esempi/video/anteprima.jpg)
+![Fotogrammi dai quattro video di esempio](esempi/video/anteprima.jpg)
 
 **Per installarla** apri Claude Code e scrivi:
 
@@ -13,8 +13,9 @@ Poi apri [LEGGIMI.md](LEGGIMI.md): che cosa chiedere e che cosa succede dopo.
 
 | Vuoi | Apri |
 |---|---|
-| Vedere il livello | [Il punto](esempi/video/il-punto.mp4), [La serranda](esempi/video/la-serranda.mp4), [Il pesce nei secoli](esempi/video/pesce-nei-secoli.mp4) |
+| Vedere il livello | [Il cartellino](esempi/video/il-cartellino.mp4), [Il punto](esempi/video/il-punto.mp4), [La serranda](esempi/video/la-serranda.mp4), [Il pesce nei secoli](esempi/video/pesce-nei-secoli.mp4) |
 | Un video pulito: un oggetto, pochi colori | [regia/pulito.md](regia/pulito.md) |
+| Un oggetto in 3D: un prodotto, un telefono | [motori/LEGGIMI.md](motori/LEGGIMI.md#spazio-oggetti-veri-in-tre-dimensioni) |
 | Uno stile dipinto | [stili/INDICE.md](stili/INDICE.md) |
 | Correggere un video cliccandoci sopra | [LEGGIMI.md](LEGGIMI.md#correggere-un-video-cliccandoci-sopra) |
 | Sapere che cosa Officina dice e non dice | [officina/marchio.md](officina/marchio.md) |

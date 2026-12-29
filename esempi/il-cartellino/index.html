@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it" data-composition-variables='[
+  {"id":"gancio","type":"string","label":"La prima domanda, stampata sul cartellino","default":"Quanto costa?"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Il cartellino</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/pulito.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #061d33; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Geist"; }
+      canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- due strati comandati dagli stessi secondi: sotto il fondo e le parole, sopra le cose in tre dimensioni -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <canvas id="sotto" width="1080" height="1920"></canvas>
+      <canvas id="mezzo" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <audio id="suoni" class="clip" src="assets/suoni.wav" data-start="0" data-duration="15" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script type="module">
+      /* Un cartellino solo racconta tutto: ogni giro è una faccia. Le domande di sempre, il prezzo, il negozio, «Venduto», «Tocca a te», il marchio.
+         Cartellino, telefono e marchio hanno la stessa forma con un foro: basta girarlo. */
+      import * as THREE from "./assets/three/three.module.min.js";
+      import { Studio, Appeso, Scoppio, Mano, stampa, scritta, inDue, scatto, quando, mezzoGiro, MISURE } from "./assets/spazio.js";
+      import { Moka, Pagina, POSTI } from "./assets/bottega.js";
+      const { mix, tra, dolce, arriva, molla, trema, batte, cresce, stringi, scia, chiavi, caso } = Pulito;
+      const L = 1080, A = 1920, BLU = "#061d33", LIME = "#adff00", CREMA = "#fcfaf8", AZZURRO = "#2f6bff", PI = Math.PI;
+
+      /* ------------------------------------------------ i tempi, tutti qui: un colpo ogni mezzo secondo, gli stessi di suoni.json */
+      const TAGLI = [1, 1.5, 2, 2.25, 2.5, 2.75], STRAPPO = 3, PASSATA = 3.1, VOLA = 4.22, NEGOZIO = 4.75, POSA = 5, PREZZO = 5.5, SCEGLIE = 6, SPEDISCE = 6.5, COMPRA = 7, SALTA = 7.45, VENDUTO = 8,
+        ARRIVI = [8.5, 8.75, 9, 9.125, 9.25, 9.375, 9.5], NESSUNO = [9, 9.25, 9.5], RITORNA = 10.5, TOCCA = 11.5, MARCHIO = 12, RIVELA = 13, FINE = 15;
+
+      const giri = (t) => TAGLI.reduce((g, T) => g + mezzoGiro(t, T), 0), strappo = (s) => 68000 * Math.max(0, s) ** 2;   // tirato su per lo spago
+
+      function gira() {
+        const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {}, gancio = String(V.gancio || "Quanto costa?");
+        const s = Studio(document.getElementById("mezzo"), { L, A }), eroe = Appeso(s.scena), moka = Moka(), mano = Mano(), pagina = Pagina();
+        s.scena.add(moka.gruppo, mano.gruppo); eroe.u.uSchermo.value = pagina.texture; const festa = Scoppio(s.scena, { quanti: 30 });
+
+        /* ---------------------------------------------- che cosa c'è stampato: una faccia per ogni giro */
+        const metro = document.createElement("canvas").getContext("2d");
+        const D = [inDue(gancio), ["C’è", "in blu?"], ["Spedite?"], inDue(gancio), ["Spedite?"], ["In blu?"], inDue(gancio)].map((r) => scritta(r));
+        const PREZZI = scritta(["34 €"], { max: 262, y: 740 }), vendute = ["34 €", "18 €", "52 €", "27 €"].map((p) => stampa((x) => { x.textAlign = "center"; x.font = '750 152px "Geist"'; x.letterSpacing = "-5.5px"; x.fillText("Venduto", 347, 760); x.font = '560 100px "Geist"'; x.letterSpacing = "-4px"; x.fillText(p, 348, 900); }));
+        const TE = scritta(["Tocca", "a te."], { max: 220, y: 720 });
+
+        /* ---------------------------------------------- gli altri venduti */
+        const POSTI4 = [[212, 486, .40, 0, 1], [868, 470, .40, 0, 2], [66, 232, .29, .42, 3], [735, 256, .29, .42, 1], [335, 202, .29, .42, 2], [1012, 226, .29, .42, 0], [648, 132, .27, .52, 3]], CADE = [1.9, .46], TOCCO = quando(...CADE, 1);
+        const altri = POSTI4.map(([x, y, scala, nebbia, k], i) => { const a = Appeso(s.scena, { dietro: LIME }); a.u.uSegnoA.value = vendute[k]; return { a, x: x - L / 2, y: A / 2 - y, scala, nebbia, T: ARRIVI[i], verso: i % 2 ? 1 : -1 }; });
+
+        /* ---------------------------------------------- il finale: il fondo lime era un cartellino visto da vicino. VICINO = pixel per unità quando riempie lo schermo, CENTRO = il suo punto che sta in mezzo */
+        const VICINO = 1.65, CENTRO = -65, ZF = -34, GF = VICINO * (2300 - ZF - 15 * VICINO) / 2300, YF = -CENTRO * GF, FORO = YF + MISURE.foroY * GF, insegna = Appeso(s.scena, { dietro: LIME }), perno = new THREE.Vector3(0, FORO, ZF), girata = new THREE.Euler(), M = new THREE.Matrix4(), P0 = new THREE.Vector3();
+        const LONTANA = { y: YF - 183, z: 3654 }, indietro = (t) => scatto(t - RIVELA + .02, 1.25, .74), rincorsa = (t) => 62 * Math.sin(PI * tra(t, RIVELA - .24, RIVELA + .04));
+        function dondola(t) { const d = t - RIVELA; girata.set(-.085 * trema(d, 1.15, 2.3), .20 * trema(d, .78, 1.5), .040 * trema(d, .9, 1.6)); M.makeRotationFromEuler(girata); P0.copy(perno).applyMatrix4(M); M.setPosition(perno.x - P0.x, perno.y - P0.y, perno.z - P0.z); }
+
+        /* ---------------------------------------------- atto 2: il cartellino passa una volta sola e lascia la frase */
+        const X2 = 296, Y2 = -186, S2 = .40, PASSO2 = [1.5, .70], dovePassa = (t) => mix(-900, X2, scatto(t - PASSATA, ...PASSO2)), traina = (t) => mix(-900, X2, dolce(tra(t, PASSATA - .05, PASSATA + .27), 1.7));
+        const passa = (x) => { let a = 0, b = quando(...PASSO2, 1); for (let i = 0; i < 30; i++) { const m = (a + b) / 2; dovePassa(PASSATA + m) < x ? (a = m) : (b = m); } return PASSATA + a; };
+
+        /* ---------------------------------------------- dove sta l'eroe, istante per istante */
+        const Y1 = -30, Y3 = 108, Y4 = 428, Y5 = 40, YM = A / 2 - 371, S5 = .92;
+        function stato(t) {
+          if (t < STRAPPO + .13) {                                                    // 1. enorme, piomba giù, gira a ogni domanda, poi uno strappo
+            const g = giri(t), z = 640 * (1 - scatto(t + .02, 1.25, .78)) - 900 * dolce(tra(t, 1.92, 2.62), 1.8);
+            return { x: 0, y: Y1 - 74 * trema(t - .28, 2.5, 5.5) - z * .10 - 60 * dolce(tra(t, 2.78, 2.95), 2) + strappo(t - 2.95), z, rx: -.10 * (1 - scatto(t, 1.6, .5)), ry: g * PI + .30 * (1 - scatto(t, 1.5, .42)), rz: -.13 * (1 - scatto(t, 1.3, .40)) + .022 * Math.sin(g * PI * 2), pizzico: 15 * trema(t - .28, 11, 5), giro: Math.floor(g + .5) };
+          }
+          const g3 = 3 * dolce(tra(t, VOLA, 4.965), 2);
+          if (t < POSA) {                                                               // 2. la passata, la pausa, poi il volo verso di noi girando
+            const x = dovePassa(t), ax = traina(t), pende = Math.atan2(ax - x, 1100), p = dolce(tra(t, VOLA + .06, 4.92), 2.3);
+            return { x: mix(x, 0, p), y: mix(Y2 + 240 * pende * pende, Y3, p) - 120 * Math.sin(PI * p) * (1 - p), rz: -pende * 1.05 * (1 - p) + .10 * Math.sin(2 * PI * p), rx: .16 * Math.sin(PI * p), ry: .30 * trema(t - 3.45, 1.1, 1.3) * (1 - p) + g3 * PI, scala: cresce(S2, 1, p) * (1 + .045 * Math.sin(PI * tra(t, 4.68, 5.12))), ancora: [ax, 1100], stacca: tra(t, 4.42, 4.62), telefono: dolce(tra(t, 4.48, 4.77), 2), iride: 1750 * arriva(tra(t, NEGOZIO + .02, 5.22), 2.3), giro: 6 + Math.floor(g3 + .5) };
+          }
+          if (t < VENDUTO + .4) {                                                       // 3. il negozio: sta fermo e si fa usare
+            const g = mezzoGiro(t, VENDUTO), spinta = (T, k) => k * (batte(t, T, .05) + .8 * trema(t - T, 3.2, 9)), torna = tra(t, 7.84, VENDUTO);
+            return { x: 0, y: Y3 - 34 * trema(t - VENDUTO - .02, 2.6, 6), rx: .03 * trema(t - POSA, 2.2, 6) + spinta(SCEGLIE, .012) + spinta(COMPRA, .030), ry: PI * (5 + g) + .10 * trema(t - POSA + .1, 2, 6) + spinta(SCEGLIE, .028) - spinta(COMPRA, .035), scala: 1 + .045 * Math.sin(PI * tra(t, 4.68, 5.12)), stacca: 1 - torna, pizzico: 12 * trema(t - VENDUTO, 12, 6), telefono: 1 - dolce(tra(t, 7.92, 8.05), 2), iride: t < VENDUTO ? 1750 : 0, giro: 11 + Math.floor(g + .5) };
+          }
+          const p4 = dolce(tra(t, 8.36, 8.7), 2.2), p5 = dolce(tra(t, 10.26, 10.74), 2.2), g5 = mezzoGiro(t, RITORNA), q = scatto(t - TOCCA - .03, 1.75, .70), preme = batte(t, TOCCA, .055);
+          return { x: 0, y: mix(mix(Y3, Y4, p4), Y5, p5) * (1 - stringi(q, 0, 1)) + YM * stringi(q, 0, 1) - 26 * trema(t - 8.68, 2.4, 6), z: -70 * preme, rx: .05 * preme, ry: PI * (6 + g5) + .22 * trema(t - 8.7, 1.1, 2), rz: .05 * trema(t - 8.7, 1.4, 2.2) + .03 * trema(t - RITORNA, 1.6, 3), scala: cresce(cresce(1, .42, p4), S5, p5), stacca: tra(t, TOCCA + .02, TOCCA + .2), pizzico: 10 * trema(t - RITORNA, 12, 6), marchio: q, giro: 12 + Math.floor(g5 + .5) };
+        }
+
+        /* ---------------------------------------------- la mano che compra: posizioni sulla pagina (pixel del telefono) e altezza sopra lo schermo */
+        const dito = chiavi({ x: 1000, y: 1950, z: 330 }, { t: 5.5, dura: .42, passo: 2.4, x: POSTI.blu[0] + 10, y: POSTI.blu[1] + 14, z: 74 }, { t: 6.12, dura: .40, passo: 2.4, x: 640, y: 1180, z: 170 }, { t: 6.60, dura: .32, passo: 2.4, x: 540, y: POSTI.compra[1] + 26, z: 74 }, { t: 7.22, dura: .42, passo: 2.6, x: 1060, y: 1980, z: 360 },
+          { t: 8.1, dura: .1, x: 1000, y: 1980, z: 330 }, { t: 10.90, dura: .46, passo: 2.4, x: 452, y: 980, z: 80 }, { t: 11.57, dura: .42, passo: 2.4, x: 1040, y: 1980, z: 380 });
+
+        /* ---------------------------------------------- la camera si muove solo nel negozio: segue chi compra, e l'ordine la spinge indietro */
+        const occhio = chiavi({ x: 0, y: 0, z: s.lontano }, { t: 5.36, dura: .52, passo: 2.4, x: -34, y: 34, z: 2030 }, { t: 6.52, dura: .46, passo: 2.4, x: 22, y: -66, z: 1960 }, { t: 7.03, dura: .44, passo: 2, x: 0, y: 0, z: 2500 }, { t: 7.5, dura: .46, passo: 1.6, x: 0, y: 0, z: s.lontano });
+
+        /* ---------------------------------------------- un istante: tutto al suo posto */
+        const FONDI1 = [BLU, CREMA, BLU, BLU, BLU, BLU, BLU];
+        function posa(t, fermo) {
+          const o = occhio(t), urto = 7 * trema(t - COMPRA, 9, 11), via6 = indietro(t); s.camera.position.set(o.x, o.y + urto + LONTANA.y * via6, o.z + (LONTANA.z - s.lontano) * via6 - rincorsa(t));
+          const e = stato(t), g = e.giro; eroe.vedi(true);
+          const furia = t < PASSATA ? g >= 2 : t < NEGOZIO;
+          eroe.u.uSegnoA.value = g < 7 ? D[Math.min(g % 2 ? g + 1 : g, 6)] : null; eroe.u.uSegnoB.value = g < 7 ? D[g % 2 ? g : Math.max(g - 1, 1)] : TE;
+          if (t > PASSATA) { eroe.u.uSegnoA.value = t < 6.5 ? PREZZI : vendute[0]; if (t < 8.5) eroe.u.uSegnoB.value = furia ? PREZZI : VUOTA; }
+          eroe.u.uDietro.value.set(furia ? LIME : BLU); eroe.anelloB.u.uColore.value.set(furia ? BLU : CREMA);      // quando accelera è lime da tutte e due le parti: niente lampeggi
+          eroe.u.uIride.value = e.iride || 0; eroe.u.uInchB.value.set(furia ? BLU : CREMA).lerp(NOTTE, tra(t, TOCCA + .02, TOCCA + .12));
+          const q = e.marchio || 0, k = stringi(q, 0, 1);
+          if (q > 0) {                                                                  // 5. si accorcia e il foro va al centro: è il marchio
+            eroe.forma({ w: mix(700, 372 / S5, q), h: mix(1400, 372 / S5, q), taglio: 1 - k, raggio: mix(96, 102 / S5, k), basso: mix(54, 102 / S5, k), foro: mix(31, 20.4 / S5, k), foroY: mix(MISURE.foroY, 0, q), spesso: mix(30, 14, k) });
+            eroe.anelloB.fai({ raggio: mix(46, 96 / S5, k), grosso: mix(13, 15.6 / S5, k), apre: 60 * dolce(tra(t, TOCCA + .12, TOCCA + .46), 2), z: mix(15, 7, k), alto: mix(.42, .06, k) }); eroe.anelloB.mesh.position.y -= 1.8 * k;
+          } else { eroe.forma({ telefono: e.telefono || 0 }); eroe.anelloB.fai({ raggio: 46, grosso: 13, z: 15 }); }
+          eroe.u.uPiatto.value = dolce(tra(t, TOCCA + .1, TOCCA + .5), 2);
+          eroe.posa({ ...e, forza: (g % 2 ? .22 : t > PASSATA && t < NEGOZIO || t < STRAPPO + .13 ? .42 : g === 12 ? .26 : .22) * (1 - k), larga: mix(350, 200, k), alta: mix(690, 200, k) });
+          eroe.u.uBordo.value.set(CREMA).lerp(NOTTE, k); if (k > 0) eroe.anelloB.u.uColore.value.set(CREMA).lerp(BIANCO, k);
+          const pallino = molla(t - TOCCA - .40, 3.4, 12); LIMEP.rotation.set(0, 0, 0); LIMEP.visible = pallino > .01; LIMEP.scale.setScalar(Math.max(.001, 24 * pallino * PV)); LIMEP.position.set((e.x + 96 * Math.SQRT1_2) * PV, (e.y + 96 * Math.SQRT1_2) * PV, 14);
+
+          insegna.vedi(fermo >= RIVELA - .004);                                          // 6. la camera va indietro: il fondo era lui, con il marchio stampato sopra
+          if (insegna.gruppo.visible) {
+            dondola(t); P0.set(0, YF, ZF).applyMatrix4(M); insegna.posa({ x: P0.x, y: P0.y, z: P0.z, rx: girata.x, ry: girata.y, rz: girata.z, scala: GF, ancora: [0, 6200], forza: .5 });
+            eroe.gruppo.applyMatrix4(M); LIMEP.applyMatrix4(M); eroe.u.uPiatto.value = 1 - tra(t, RIVELA, RIVELA + .05);
+          }
+
+          for (const a of altri) {                                                       // 4. gli altri venduti cadono e restano appesi
+            const v = t > a.T - .45 && t < 10.7; a.a.vedi(v); if (!v) continue; const c = scatto(t - a.T + TOCCO, ...CADE), via = strappo(t - 10.36 - .25 * Math.abs(a.x) / 5400);
+            a.a.posa({ x: a.x, y: a.y + 1500 * (1 - c) + via, z: -60 - a.nebbia * 200, ry: a.verso * PI * 1.5 * (1 - scatto(t - a.T + .22, .95, .52)), rz: a.verso * .07 * trema(t - a.T, 1.5, 2), scala: a.scala, nebbia: a.nebbia, pizzico: 9 * trema(t - a.T, 12, 6), ancora: [a.x, 1500], forza: .40 });
+          }
+
+          /* la caffettiera: salta fuori dalla pagina, cambia colore, e quando è venduta se ne va */
+          const n = molla(t - 4.96, 2.9, 9), via = Math.max(0, t - SALTA), carica = Math.sin(PI * tra(t, SALTA - .17, SALTA + .03)), gira = scatto(t - SCEGLIE, 1.35, .72), sq = .15 * carica + .10 * batte(t, SCEGLIE + .40, .05);
+          moka.gruppo.visible = t > 4.96 && t < 8.25;
+          if (moka.gruppo.visible) {
+            const sx = .98 * n; moka.gruppo.scale.set(sx * (1 + sq * .55), sx * (1 - sq), sx * (1 + sq * .55));
+            moka.gruppo.position.set(-14 + 880 * via, Y3 + 144 + 74 * Math.sin(PI * tra(t, SCEGLIE + .02, SCEGLIE + .40)) + 1700 * via - 7600 * via * via, 120 + 1150 * via);
+            moka.gruppo.rotation.set(.12 + 2.2 * via, .22 - 2.6 * (1 - scatto(t - 4.96, 1.25, .6)) + 2 * PI * gira, -1.7 * via); moka.smalto.uniforms.uOnda.value = t < SCEGLIE ? -1e4 : t > SCEGLIE + .36 ? 1e4 : mix(-20, 390, tra(t, SCEGLIE + .03, SCEGLIE + .34));
+          }
+
+          festa.al(t - COMPRA - .015, 0, Y3 - 60);
+
+          /* la mano */
+          const d = dito(t), giu = Math.max(batte(t, SCEGLIE, .05), batte(t, COMPRA, .05), batte(t, TOCCA, .05)), alto = mix(d.z, 30, giu), h = mano.gruppo; h.visible = t > 5.48 && t < 7.7 || t > 10.88 && t < 12.15;
+          const base = t < 8.5 ? [0, Y3 + 700, 1] : [0, e.y * (1 - k) + Y5 * k + 700 * S5, S5]; h.position.set((d.x - 350) * base[2], base[1] - d.y * base[2], alto + (t > 8.5 ? e.z + 6 : 0)); h.rotation.set(-.40 - .05 * giu, .10, .40 - .10 * tra(d.x, 300, 560) + .05 * giu); h.scale.setScalar(.94);
+          eroe.u.uDito.value.set(d.x - 350, 700 - d.y, h.rotation.z, h.visible && t < 8.5 ? 1 : 0); eroe.u.uAlto.value = alto;
+        }
+        const PV = (2300 - 14) / 2300, BIANCO = new THREE.Color("#fefffa"), NOTTE = new THREE.Color(BLU),      // PV: il pallino sta 14 pixel davanti, così la prospettiva non lo sposta (il marchio non si deforma)
+          VUOTA = stampa(() => {}, 4, 4), LIMEP = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ color: LIME, toneMapped: false })); LIMEP.frustumCulled = false; s.scena.add(LIMEP);
+
+        /* ---------------------------------------------- le parole */
+        const rigo = (testo, x, y, corpo, { peso = 750, stretta = -.036 } = {}) => { metro.font = `${peso} ${corpo}px "Geist"`; metro.letterSpacing = stretta * corpo + "px"; return { font: metro.font, spazio: metro.letterSpacing, y, corpo, largo: metro.measureText(testo).width, l: [...testo].map((ch, i, t) => ({ ch, x: x + metro.measureText(t.slice(0, i).join("")).width, w: metro.measureText(ch).width })) }; };
+        /* le lettere saltano fuori quando il cartellino ci passa sopra, spinte dal suo vento */
+        function soffia(c, t, r, colore, nasce, { spinta = 90, giro = .30, da = .35, f = 3.3, freno = 11 } = {}) {
+          c.font = r.font; c.letterSpacing = r.spazio; c.fillStyle = colore;
+          for (const l of r.l) { const cx = l.x + l.w / 2, s = t - nasce(cx, l); if (s <= 0 || l.ch === " ") continue; const m = molla(s, f, freno), k = 1 - m; c.save(); c.translate(cx - spinta * k, r.y - r.corpo * .3); c.rotate(-giro * k); c.scale(da + (1 - da) * m, da + (1 - da) * m); c.globalAlpha = stringi(s / .035); c.fillText(l.ch, -l.w / 2, r.corpo * .3); c.restore(); }
+        }
+        const F2 = [rigo("Rispondi", 112, 632, 160), rigo("una volta", 112, 792, 160), rigo("sola.", 112, 952, 160)], F4 = [rigo("Nessuno", 112, 988, 142), rigo("ha chiesto", 112, 1118, 142), rigo("niente.", 112, 1248, 142)];
+        /* il muro: a ogni giro le stesse domande restano stampate dietro, sempre di più. Poi passa la risposta e il suo vento le porta via tutte */
+        const soffio = (x, y) => (x < 260 ? passa(x - 110) : passa(150) + (x - 260) / 4300) + Math.abs(y - A / 2 + Y2) / 15000;      // quando il vento arriva lì
+        const MURO = [[5, 6], [4, 7], [3, 8, 2], [9, 1, 10, 0, 11]].flatMap((righe, k) => righe.map((n, j) => { const frase = [gancio, "Spedite?", "In blu?"][n % 3], r = rigo(Array(8).fill(frase).join("  "), -70 - 150 * caso(n + 2), 132 + 161 * n, 150); return { ...r, n, T: TAGLI[2 + k] + .035 * j, verso: n % 2 ? 1 : -1, l: r.l.filter((l) => l.ch !== " " && l.x < L + 100) }; }));
+        function muro(c, t) {
+          const forte = dolce(tra(t, 2.93, 3.03), 2), sale = -26 * trema(t - 2.97, 6, 9); c.fillStyle = `rgb(${mix(27, 46, forte)},${mix(72, 107, forte)},${mix(111, 156, forte)})`;
+          for (const r of MURO) {
+            if (t <= r.T) continue; c.font = r.font; c.letterSpacing = r.spazio;
+            r.l.forEach((l, i) => {
+              const x = l.x + l.w / 2 + r.verso * 54 * (t - 2.6), s = t - r.T - Math.abs(x - L / 2) / 5200, h = Math.max(0, t - soffio(x - L / 2, r.y - 50)); if (s <= 0 || h > .36) return;
+              const m = molla(s, 3.3, 12), p = caso(r.n * 31 + i), q = caso(r.n * 17 + i + 400), z = (.4 + .6 * m) * (1 - 1.2 * h);
+              c.save(); c.globalAlpha = stringi(s / .04) * (1 - tra(h, .10, .36)); c.translate(x + (x < L / 2 ? 70 : -70) * (1 - m) + (1500 + 1900 * p) * h, r.y - 45 + sale + (q - .6) * 1500 * h + 1500 * h * h); c.rotate((p - .3) * 11 * h); c.scale(z, z); c.fillText(l.ch, -l.w / 2, 45); c.restore();
+            });
+          }
+        }
+        const alCentro = (testo, y, corpo, o) => { const r = rigo(testo, 0, y, corpo, o); return rigo(testo, (L - r.largo) / 2, y, corpo, o); };
+        const NOME = alCentro("Officina AI", 775, 190, { stretta: -.026 }), PATTO = ["Il negozio online", "prima lo vedi,", "poi decidi."].map((f, i) => alCentro(f, 938 + 132 * i, 122, { peso: 600, stretta: -.035 })), SITO = alCentro("officina-ai.com", 1436, 119, { peso: 680, stretta: -.03 });
+        /* la targa: la stessa scritta per i due momenti, viva sul fondo e poi stampata sul cartellino. t = 1e3 è «tutto fermo al suo posto» */
+        function targa(c, t, inchiostro, carta) {
+          soffia(c, t, NOME, inchiostro, (x) => MARCHIO + Math.abs(x - L / 2) / 3600, { spinta: 0, giro: 0, da: .4 });
+          PATTO.forEach((r, i) => soffia(c, t, r, inchiostro, (x) => MARCHIO + .25 + .06 * i + Math.abs(x - L / 2) / 9000, { spinta: 0, giro: 0, da: .4 }));
+          const p = molla(t - MARCHIO - .5, 3, 12), w = (SITO.largo + 116) * (.6 + .4 * p); if (p <= .01) return;
+          c.save(); c.globalAlpha = stringi((t - MARCHIO - .5) / .04); c.fillStyle = inchiostro; c.beginPath(); c.roundRect(L / 2 - w / 2, 1394 - 99 * p, w, 198 * p, 99 * p); c.fill(); c.restore();
+          soffia(c, t, SITO, carta, (x) => MARCHIO + .54 + Math.abs(x - L / 2) / 7000, { spinta: 0, giro: 0, da: .5 });
+        }
+        insegna.u.uSegnoA.value = stampa((x) => { x.translate(350 - L / 2 / VICINO, 700 - CENTRO - A / 2 / VICINO); x.scale(1 / VICINO, 1 / VICINO); targa(x, 1e3, "#fff", "#000"); }, 700, 1400, 2.2);
+
+        /* ---------------------------------------------- il fondo blu ha una luce sola, morbida, dietro all'oggetto. I puntini sparsi, uno o due gradini di colore, levano gli anelli che la compressione lascerebbe nella sfumatura */
+        const notte = (() => {
+          const k = document.createElement("canvas"); k.width = L; k.height = A; const x = k.getContext("2d"), d = x.createImageData(L, A), q = d.data, W = 541, grana = new Float32Array(W * 961 * 3); let n = 1; for (let i = 0; i < grana.length; i++) { n = (n * 16807) % 2147483647; grana[i] = n / 2147483647 - .5; }
+          for (let y = 0, i = 0; y < A; y++) for (let z = 0; z < L; z++) { const r = Math.hypot(z - 540, (y - 800) * .86) / 900, l = Math.exp(-r * r * 1.7), g = ((y >> 1) * W + (z >> 1)) * 3; q[i++] = 6 + 7 * l + 2.6 * grana[g]; q[i++] = 29 + 25 * l + 1.6 * grana[g + 1]; q[i++] = 51 + 39 * l + 4 * grana[g + 2]; q[i++] = 255; }
+          x.putImageData(d, 0, 0); return k; })();
+
+        const parole = scia(document.getElementById("sotto"), { L, A, ferma: (t) => t > .02 && t < TAGLI[2] - .03 || t > 4.05 && t < NEGOZIO - .03 || t > 4.9 && t < SCEGLIE - .03 || t > SCEGLIE + .5 && t < 8.9 || t > RIVELA + .03 }, (c, t, fermo) => {
+          const g = fermo < STRAPPO ? Math.floor(giri(fermo) + .5) : 6, colore = fermo < STRAPPO ? FONDI1[g] : fermo < NEGOZIO ? BLU : fermo < VENDUTO ? CREMA : fermo < RITORNA || fermo >= RIVELA - .004 ? BLU : LIME;
+          if (colore === BLU) c.drawImage(notte, 0, 0); else { c.fillStyle = colore; c.fillRect(0, 0, L, A); }
+          if (fermo > SCEGLIE && fermo < VENDUTO) { c.fillStyle = AZZURRO; c.beginPath(); c.arc(386, 1012, onda(t), 0, 7); c.fill(); }      // tocca il blu e diventa blu tutto
+          if (fermo > TAGLI[2] - .02 && fermo < 3.9) muro(c, t);
+          if (fermo > PASSATA && fermo < NEGOZIO) F2.forEach((r, i) => soffia(c, t, r, i === 1 ? LIME : CREMA, (x) => passa(x - L / 2) + .015));
+          if (fermo > 8.9 && fermo < RITORNA) F4.forEach((r, i) => soffia(c, t, r, i === 2 ? LIME : CREMA, (x) => NESSUNO[i] + (x - 116) / 6200, { spinta: 0, giro: 0 }));
+          if (fermo > TOCCA && fermo < RIVELA - .004) { const z = 2300 / (2300 - rincorsa(t)); c.translate(L / 2, A / 2); c.scale(z, z); c.translate(-L / 2, -A / 2); targa(c, t, BLU, LIME); }
+        });
+
+        /* ---------------------------------------------- la pagina del negozio risponde alle domande dell'inizio, nello stesso ordine */
+        const onda = (t) => 1560 * arriva(tra(t, SCEGLIE + .02, SCEGLIE + .46), 2.2);      // quanto è grande il cerchio blu, in pixel: parte dal dito e passa insieme dietro al telefono e dentro la scheda
+        const evidenzia = (t, T) => dolce(tra(t, T - .02, T + .15), 1.8);
+        const paginaAl = (t) => pagina.disegna({ prezzo: evidenzia(t, PREZZO), scelto: stringi(tra(t, SCEGLIE, SCEGLIE + .06)), tocco: batte(t, SCEGLIE, .05), blu: onda(t) / 1.133, segnoBlu: evidenzia(t, SCEGLIE + .14), due: evidenzia(t, SPEDISCE), preme: batte(t, COMPRA, .055), fatto: arriva(tra(t, COMPRA + .02, COMPRA + .30), 2.2), spunta: dolce(tra(t, COMPRA + .16, COMPRA + .34), 1.6), ditoX: 190, ombra: stringi(molla(t - 4.98, 2.9, 9), 0, 1.1) * (1 - tra(t, SALTA, SALTA + .16)), ombraX: 0, preso: molla(t - SALTA - .07, 3.2, 12), presoSpunta: dolce(tra(t, SALTA + .11, SALTA + .27), 1.6) });
+
+        /* la scia la misura il motore. Lo schermo che si apre però è un disegno dentro a un oggetto fermo: di quanto corre glielo diciamo noi */
+        const apre = (t) => { const d = .8 * Math.abs((stato(t + 1 / 120).iride || 0) - (stato(Math.max(0, t - 1 / 120)).iride || 0)); return d > 400 ? 0 : d; };
+        return { al(t) { parole.al(t); if (t > NEGOZIO - .1 && t < VENDUTO + .1) paginaAl(t); s.al(t, posa, s.quanti(t, posa, { altro: apre(t) })); } };
+      }
+
+      let film = null;
+      window.addEventListener("hf-seek", (e) => film && film.al(e.detail.time));
+      const pronto = Promise.all(['750 196px "Geist"', '600 70px "Geist"', '560 42px "Geist"', '780 112px "Geist"', '640 42px "Bricolage"', '760 40px "Bricolage"'].map((f) => document.fonts.load(f))).then(() => {
+        film = gira();
+        const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: FINE }, 0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; film.al(0);
+      });
+      window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["film"] = pronto;
+    </script>
+  </body>
+</html>

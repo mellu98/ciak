@@ -8,10 +8,11 @@
 | [Take One](https://github.com/talsiach/take-one) (`501b38e`) | Tal Siach | MIT, [testo](licenze/take-one-MIT.txt) | **nessun file**. L'idea della stanza di revisione, riscritta da capo in `strumenti/interni/stanza.py` e `stanza.html` perché funzioni con i video verticali |
 | [Hyperframes](https://hyperframes.heygen.com) | HeyGen | Apache 2.0 | non è incluso: Ciak lo usa per esportare e per la scia di movimento |
 | I suoni registrati (`pop-vero`, `fruscio-vero`…) | autori di [Pixabay](https://pixabay.com/service/license-summary/) | Pixabay Content License | **nessun file**: arrivano con Hyperframes e Ciak li prende da lì. Dentro un video si possono usare, anche in un annuncio; da soli non si possono ridistribuire |
+| [three.js](https://threejs.org) r185 | Three.js Authors | MIT, [testo](licenze/three-MIT.txt) | la libreria 3D su cui gira il motore `spazio`: due file identici a quelli che arrivano con Hyperframes, in `motori/spazio/three/` |
 | Geist, Geist Mono, Bricolage Grotesque | The Geist Project Authors, Mathieu Triay e altri | OFL 1.1, [testo](licenze/font-OFL.txt) | i caratteri in `officina/fonts/` |
 
-Scritti per Officina: i motori `pulito`, `quadri-vivi` e `serranda`, la guida allo stile pulito, il comando `ciak.py`, la stanza di revisione, il giudice del
-movimento, il registro, l'indice italiano degli stili, i tre video di esempio.
+Scritti per Officina: i motori `pulito`, `spazio`, `quadri-vivi` e `serranda`, la guida allo stile pulito, il comando `ciak.py`, la stanza di revisione, il giudice del
+movimento, il registro, l'indice italiano degli stili, i quattro video di esempio.
 
 GSAP si carica dal suo indirizzo ufficiale e non è incluso. Lemo-Opuscar non è incluso e si installa a parte dal suo repo: i video che ci
 fai sono tuoi, anche quelli commerciali, ma i testi dei suoi stili non si possono distribuire dentro un'altra skill.

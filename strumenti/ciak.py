@@ -5,7 +5,7 @@
   nuovo CARTELLA [--titolo T] [--formato verticale|quadrato|orizzontale] [--secondi 15]
   stili [PAROLE...]              cerca fra gli 83 stili dipinti
   stile MODULO CARTELLA          copia nel progetto un quadro da modificare, con la sua libreria
-  motore pulito|quadri-vivi|serranda CARTELLA    copia nel progetto uno dei motori di movimento
+  motore pulito|spazio|quadri-vivi|serranda CARTELLA    copia nel progetto uno dei motori di movimento (spazio = oggetti in tre dimensioni)
   suoni CARTELLA | suoni --elenco    crea assets/suoni.wav da suoni.json
   provini CARTELLA --secondi 0,1.2,3 [--zona]    un foglio con i fotogrammi, da guardare; --zona scurisce dove le app mettono i loro bottoni
   foglio USCITA IMMAGINI...      affianca immagini qualsiasi
@@ -204,6 +204,9 @@ def motore(a):
         (p / 'quadri').mkdir(exist_ok=True)
         shutil.copy(d / 'sagoma.py', p / 'quadri')
         print(f'✓ {p / "quadri" / "sagoma.py"}')
+    if (d / 'three').is_dir():
+        shutil.copytree(d / 'three', p / 'assets' / 'three', dirs_exist_ok=True)
+        print(f'✓ {p / "assets" / "three"}: la libreria 3D, con la sua licenza\n  Nella pagina va dentro <script type="module">. Per il fondo e le parole aggiungi anche il motore pulito.')
     print(f'  Come si usa: {CIAK / "motori" / "LEGGIMI.md"}')
 
 
@@ -540,7 +543,7 @@ def main():
     c('nuovo', nuovo, cart, ('--titolo', {}), ('--formato', dict(choices=FORMATI, default='verticale')), ('--secondi', dict(type=float, default=15)))
     c('stili', stili, ('parole', dict(nargs='*')), ('--tutti', dict(action='store_true')))
     c('stile', stile, ('modulo', {}), cart)
-    c('motore', motore, ('nome', dict(choices=('pulito', 'quadri-vivi', 'serranda'))), cart)
+    c('motore', motore, ('nome', dict(choices=('pulito', 'spazio', 'quadri-vivi', 'serranda'))), cart)
     c('suoni', suoni, ('cartella', dict(nargs='?')), ('--elenco', dict(action='store_true')))
     c('provini', provini, cart, ('--secondi', dict(default='0,0.5,1,2,3,5,7,9')), ('--zona', dict(action='store_true', help='mette in rosso dove TikTok, Reels e Shorts coprono il video')))
     c('foglio', foglio, ('uscita', {}), ('immagini', dict(nargs='+')), ('--colonne', dict(type=int, default=0)), ('--largo', dict(type=int, default=300)))

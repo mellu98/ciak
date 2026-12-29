@@ -1,6 +1,6 @@
 ---
 name: ciak
-description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, quando vuole lasciare note o correzioni su un video, quando vuole un video pulito (un oggetto solo, pochi colori, movimento perfetto) o uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
+description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, quando vuole lasciare note o correzioni su un video, quando vuole un video pulito (un oggetto solo, pochi colori, movimento perfetto), un oggetto in 3D che gira (un prodotto, un telefono, un cartellino) o uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
 ---
 
 # Ciak
@@ -45,11 +45,11 @@ Leggi [`regia/aspetto.md`](regia/aspetto.md) e [`regia/scelte.md`](regia/scelte.
 Apri la skill `hyperframes`: comanda lei su **come si scrive la pagina**. Di suo chiede anche nota d'uso, anteprima accesa, `SPEC.md` e
 `REVIEW.md`: qui si saltano, al loro posto ci sono `idea.json`, i provini e la stanza di revisione. Ciak aggiunge:
 
-- [`motori/LEGGIMI.md`](motori/LEGGIMI.md): stile pulito, quadri che si muovono, serranda di metallo, 83 stili dipinti. Se l'idea chiede una
-  materia che non c'è, scrivi il motore.
+- [`motori/LEGGIMI.md`](motori/LEGGIMI.md): stile pulito, oggetti in 3D, quadri che si muovono, serranda di metallo, 83 stili dipinti. Se
+  l'idea chiede una materia che non c'è, scrivi il motore.
 - **La scia, sempre.** Il modello parte con `data-motion-blur="on"`: quello che corre si sfoca come in una ripresa. Se il movimento lo dà una
-  tua funzione e non GSAP aggiungi `data-motion-blur-events="on"`. Dentro un canvas la fa `Pulito.scia`. Spenta solo per carta a scatti,
-  stop motion e VHS.
+  tua funzione e non GSAP aggiungi `data-motion-blur-events="on"`. Dentro un canvas la fa `Pulito.scia`, agli oggetti in 3D lo
+  `Studio` di `spazio`. Spenta solo per carta a scatti, stop motion e VHS.
 - **Una griglia sola:** 120 battiti al minuto, un colpo ogni mezzo secondo, così la musica scelta dopo ci sta sotto da sola.
 - [`regia/non-e-una-presentazione.md`](regia/non-e-una-presentazione.md): tienilo aperto mentre monti.
 - Parole che la persona vorrà cambiare: `data-var-text`; se le disegna un canvas, `window.__hyperframes.getVariables()` (esempio in
@@ -113,7 +113,7 @@ Al posto della cartella va bene anche un MP4 qualsiasi.
 officina/     marchio, caratteri, logo: che cosa si dice e che cosa no
 regia/        idee, scelte, aspetto, pulito, annunci, errori da presentazione (originali/ = testi completi)
 stili/        indice italiano, anteprime e una scheda per stile: apri solo quella che serve
-motori/       pulito, disegno, quadri-vivi, serranda
+motori/       pulito, spazio (3D), disegno, quadri-vivi, serranda
 strumenti/    ciak.py
-esempi/       tre video finiti, con il loro codice: guardali per il livello, non per copiarli
+esempi/       quattro video finiti, con il loro codice: guardali per il livello, non per copiarli
 ```

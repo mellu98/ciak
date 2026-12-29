@@ -1,6 +1,6 @@
 # I motori
 
-Quattro pezzi di codice che Hyperframes da solo non ha. Si copiano nel progetto (`ciak.py motore NOME CARTELLA`) e si pilotano con il
+Cinque pezzi di codice che Hyperframes da solo non ha. Si copiano nel progetto (`ciak.py motore NOME CARTELLA`) e si pilotano con il
 secondo del video: stesso secondo, stesso fotogramma.
 
 ## `pulito/`: un oggetto solo, movimento perfetto
@@ -60,6 +60,66 @@ Trappole: le parole si misurano **dopo** `document.fonts.load`; dentro il canvas
 `provini --zona`.
 
 Esempio completo: `esempi/il-punto/`.
+
+## `spazio/`: oggetti veri, in tre dimensioni
+
+Un cartellino, un telefono, il prodotto del cliente: hanno spessore, luce e peso, e girano davvero. Si usa **insieme a `pulito`**: lui fa il
+fondo e le parole su un canvas, `spazio` gli oggetti su un secondo canvas trasparente, sopra. `ciak.py motore spazio CARTELLA` copia tutto
+quello che serve, libreria 3D compresa.
+
+```html
+<canvas id="sotto" width="1080" height="1920" style="position:absolute"></canvas>      <!-- il fondo e le parole -->
+<canvas id="mezzo" width="1080" height="1920" style="position:absolute" data-layout-allow-overflow></canvas>      <!-- gli oggetti. L'attributo dice al controllo che possono uscire dallo schermo -->
+<script type="module">
+  import { Studio, Appeso, scritta, inDue, mezzoGiro } from "./assets/spazio.js";
+  const { scia, trema } = Pulito, B = 0.5, L = 1080, A = 1920; let film = null;
+  window.addEventListener("hf-seek", (e) => film && film(e.detail.time));
+  const pronto = document.fonts.load('750 186px "Geist"').then(() => {
+    const s = Studio(document.getElementById("mezzo"), { L, A }), cartellino = Appeso(s.scena), G = 3 * B;       // G = quando gira: a 1,5 secondi
+    cartellino.u.uSegnoA.value = scritta(inDue("Quanto costa?")); cartellino.u.uSegnoB.value = scritta(["34 €"], { max: 262 });      // davanti e dietro
+    const posa = (t) => cartellino.posa({ y: -60, ry: Math.PI * mezzoGiro(t, G), pizzico: 10 * trema(t - G, 11, 6) });
+    const sotto = scia(document.getElementById("sotto"), { L, A }, (c, t, fermo) => { c.fillStyle = fermo < G ? "#061d33" : "#fcfaf8"; c.fillRect(0, 0, L, A); });      // in G è di taglio: il fondo cambia lì
+    film = (t) => { sotto.al(t); s.al(t, posa); }; film(0);
+    const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 4 }, 0);                                  // 4 = quanto dura il video
+    window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+  });
+  window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {})["film"] = pronto;
+</script>
+```
+
+| Pezzo | Che cosa fa |
+|---|---|
+| `Studio` | scena, camera e scia. `s.al(t, posa)`: tu dici dove sta ogni cosa in quell'istante, quanti istanti servono lo misura lui |
+| `Appeso` | il cartellino con spago, cappio e ombra. `posa` lo muove; `forma({ telefono: 0 })` → `1` lo trasforma in un telefono |
+| `Telefono`, `schermo` | un telefono acceso con dentro la tua pagina, che può cambiare: vedi sotto |
+| `Mano` | una mano che tocca. Lo zero è la punta dell'indice, quindi la metti dove deve premere |
+| `Scoppio` | la festa di un acquisto: pezzetti che scappano da dietro all'oggetto |
+| `tornito`, `sfaccettato`, `spesso` | i prodotti: un profilo di punti diventa una bottiglia, una caffettiera, un fumetto |
+| `Lucido`, `Argilla` | di che cosa sono fatti: smalto, plastica e metallo, oppure carta, legno e pelle |
+| `scritta`, `inDue`, `stampa` | quello che c'è stampato sopra |
+| `scatto`, `quando`, `mezzoGiro` | come si muove una cosa che pesa: lo strappo, il rimbalzo, il giro che è di taglio al secondo giusto |
+| `fotografa` | la foto di un oggetto fermo, da mettere dentro una pagina |
+
+**Un telefono con la tua pagina, e un prodotto accanto:**
+
+```js
+import * as THREE from "./assets/three/three.module.min.js";      // così, non da un altro indirizzo: è la stessa copia che usa il motore
+import { Studio, Telefono, Mano, schermo, tornito, spesso, Lucido, Argilla } from "./assets/spazio.js";
+
+const pagina = schermo((c, s) => { c.fillStyle = "#fffdfa"; c.fillRect(0, 0, 700, 1400); c.fillStyle = "#061d33"; c.font = '780 112px "Geist"'; c.fillText(s.ordini + " ordini", 60, 400); });      // 700 × 1400
+const telefono = Telefono(pagina), mano = Mano(), vasetto = new THREE.Mesh(tornito([[0, 0], [0, 84], [10, 94], [170, 94], [190, 74], [196, 74], [198, 86], [236, 86], [240, 78], [240, 0]]), Lucido({ colore: "#e8432e" }));
+const fumetto = new THREE.Mesh(spesso([[-150, -70], [-60, -70, 0], [-90, -130, 8], [20, -70, 0], [150, -70], [150, 80], [-150, 80]], { raggio: 60, spessore: 40, smusso: 10 }), Argilla("#adff00"));      // [x, y, raggio dell'angolo]
+s.scena.add(telefono.gruppo, mano.gruppo, vasetto, fumetto); pagina.disegna({ ordini: 3 });      // richiamala ogni volta che cambia qualcosa
+```
+
+Trappole: lo zero è **al centro dello schermo** e y va in su, al contrario del canvas; ogni oggetto parte lì, quindi dagli un posto con
+`position.set(x, y, z)`. Se un oggetto resta fermo ma il disegno dentro corre, dillo tu: `s.al(t, posa, s.quanti(t, posa, { altro: 60 }))`,
+in pixel per fotogramma. Un oggetto grande che gira e cambia colore lampeggia: leggi i limiti in [`regia/pulito.md`](../regia/pulito.md).
+
+Tempi, misurati su un Mac M5: 15 secondi di video si esportano in **mezzo minuto** con la scheda grafica, in **10 minuti e mezzo** senza. Il
+video esce uguale, ma su un computer così prova con `provini` ed esporta solo alla fine.
+
+Esempio completo: `esempi/il-cartellino/` (`assets/bottega.js` è la vetrina: caffettiera, tazzina, sacchetto e pagina del negozio).
 
 ## `disegno/`: 83 stili dipinti
 
@@ -128,5 +188,5 @@ Esempio completo: `esempi/la-serranda/`.
 ## Scriverne uno nuovo
 
 Se l'idea chiede una materia che non c'è (acqua, tessuto, neon, neve sul vetro), scrivila: un canvas, una funzione `disegna(t)` che
-dipende solo dal secondo, `preserveDrawingBuffer: true` per WebGL. Mettila in `motori/NOME/` con un commento in testa come questi due:
+dipende solo dal secondo, `preserveDrawingBuffer: true` per WebGL. Mettila in `motori/NOME/` con un commento in testa come gli altri:
 così la usa anche chi viene dopo.

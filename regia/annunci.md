@@ -55,7 +55,8 @@ Se cambia solo una parola non è una variante. Se vuoi sapere quale idea funzion
 
 Un annuncio di un sito, di un negozio online o di un gestionale convince quando si vede **qualcuno che lo usa**: il cursore tocca «Compra»,
 il bottone risponde, arriva l'ordine, poi un altro. Le icone raccontano un servizio, un clic lo dimostra. In stile pulito è il taglio
-«L'oggetto e il prodotto» di [`pulito.md`](pulito.md). Nomi, prezzi e numeri sullo schermo sono sempre «di esempio».
+«L'oggetto e il prodotto» di [`pulito.md`](pulito.md): in «Il cartellino» tre domande girano sempre più in fretta, e la pagina del negozio
+risponde nello stesso ordine mentre qualcuno compra. Nomi, prezzi e numeri sullo schermo sono sempre «di esempio».
 
 ## Prima di pubblicare
 

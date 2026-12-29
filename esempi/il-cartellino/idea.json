@@ -1,0 +1,25 @@
+{
+ "titolo": "Il cartellino",
+ "marchio": "officina",
+ "servizio": "negozi online",
+ "messaggio": "Rispondi una volta sola: poi ci pensa il negozio",
+ "candidati": [
+  "Un cartellino gira su se stesso: ogni giro è una domanda dei clienti, all'ultimo giro è diventato il negozio che risponde e vende",
+  "Uno scontrino che non finisce mai: esce dal bancone, diventa la strada e arriva alla porta di chi ha comprato",
+  "La freccia del mouse è il cliente: enorme e annoiata gira alla larga, poi trova il negozio, entra e compra"
+ ],
+ "concetto": "un oggetto solo che fa tutto",
+ "perche": "«Quanto costa?» è la domanda che chi ha un negozio sente venti volte al giorno, e il cartellino è la risposta che ha già in mano. Cartellino, telefono e marchio hanno la stessa forma con un foro: basta girarlo",
+ "scene": 5,
+ "oggetti": ["cartellino del prezzo appeso a uno spago", "telefono con il negozio", "caffettiera che cambia colore", "mano che compra", "tanti cartellini «Venduto»"],
+ "apertura": "cartellino enorme con «Quanto costa?» che piomba giù e resta appeso",
+ "finale": "il cartellino si accorcia, il suo occhiello è l'anello del marchio; poi la camera va indietro e tutto il fondo lime era un altro cartellino, appeso",
+ "passaggi": ["il cartellino gira di taglio e il fondo cambia", "dietro si stampa un muro di domande, la risposta passa una volta sola e il suo vento le porta via e scrive la frase", "si gira e l'occhiello diventa la fotocamera del telefono", "il telefono si rigira ed è un cartellino venduto", "il dito tocca il blu e diventa blu tutto lo schermo", "il cartellino si accorcia e diventa il marchio", "la camera si allontana: lo sfondo era il cartellino"],
+ "stile": "pulito: un cartellino di cartone in tre dimensioni",
+ "sfondo": "tinta piena, si ribalta quando il cartellino è di taglio; sul blu notte una luce sola",
+ "gesto": "piroetta appesa allo spago, si avvita e si ferma di colpo",
+ "colori": ["#061d33", "#adff00", "#fcfaf8", "#e8432e", "#2f6bff"],
+ "caratteri": ["Geist"],
+ "momento": "il cartellino gira sempre più veloce, si ferma, e non è più un cartellino: è il negozio",
+ "copertina": 0
+}

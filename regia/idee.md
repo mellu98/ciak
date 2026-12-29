@@ -52,6 +52,7 @@ Una riga che descrive l'ossatura, da confrontare con i video prima:
 - La serranda: `prima e dopo · 5 scene · APERTO / serranda / sportello / prenotazioni · la serranda cade · la serranda risale e dietro c'è il telefono`
 - Il pesce: `metafora · 6 scene · pesce rupestre / mosaico / manifesto / VHS / telefono · occhio vicinissimo · telefono con il sito`
 - Il punto: `un oggetto solo · 4 scene · punto / linea / quattro disegni · un punto enorme che cade · il punto si ferma dentro il logo`
+- Il cartellino: `un oggetto solo · 5 scene · cartellino / telefono / caffettiera / mano · un cartellino enorme con la domanda · il fondo era un altro cartellino`
 
 **Da rifiutare sempre:** `gancio, funzione, funzione, promessa, logo, bottone`.
 

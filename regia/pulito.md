@@ -1,7 +1,8 @@
 # Pulito: un oggetto solo che fa tutto
 
 Un fondo pieno, un oggetto, una parola alla volta, movimento perfetto. È l'opposto dei quadri dipinti: qui lo spettacolo è **come si
-muove** quella cosa sola. Il motore è [`motori/pulito`](../motori/LEGGIMI.md), l'esempio finito è `esempi/il-punto/`.
+muove** quella cosa sola. Il motore è [`motori/pulito`](../motori/LEGGIMI.md); se l'oggetto deve girare davvero, con spessore e luce, ci si aggiunge
+`motori/spazio`.
 
 **Quando sceglierlo:** il messaggio è una frase, un servizio o un marchio. Se è una storia, un mondo o un'epoca, meglio un dipinto.
 
@@ -13,6 +14,7 @@ muove** quella cosa sola. Il motore è [`motori/pulito`](../motori/LEGGIMI.md), 
 | Che cosa si vede | parole e l'oggetto | l'oggetto porta in scena una finestra, il cursore **la usa**, il risultato si accumula |
 | Filo | frase · che cosa facciamo · marchio | il fastidio in una frase · la cosa che funziona · il risultato · che cosa fare |
 | Durata | 9-14 secondi | 12-18 secondi |
+| Esempio finito | «Il punto», `esempi/il-punto/` | «Il cartellino», `esempi/il-cartellino/` |
 
 Nel secondo taglio non bastano le icone: qualcuno tocca un bottone, il bottone risponde, arriva l'ordine. Numeri e nomi sono «di esempio».
 
@@ -78,14 +80,16 @@ prima.
 ## Protagonisti (non sempre un punto)
 
 `palla` e `cubo` sono già nel motore. Altri che si disegnano in poche righe: il cursore del mouse · un bottone tondo · un foglio che si
-piega · un cartellino del prezzo · una chiave · un fumetto · uno scontrino che si allunga · la barretta che lampeggia mentre scrivi. Piatti
-vanno bene così. Se invece devono **girare davvero nello spazio**, con spessore e luce, serve three.js: disegna su un canvas nascosto e
-passalo a `Pulito.scia` come `sorgente`.
-Scegli quello che **appartiene al servizio**: il cartellino per un negozio online, il fumetto per le automazioni, il cassetto per un
-gestionale. Il punto che disegna icone è già di «Il punto»: il registro lo sa e ti ferma.
+piega · una chiave · un fumetto · uno scontrino che si allunga · un pacco · la barretta che lampeggia mentre scrivi. Piatti vanno bene così.
+Se invece devono **girare davvero nello spazio**, con spessore e luce, c'è il motore `spazio`: cartellino, telefono e mano sono già pronti, e un
+prodotto nasce da un profilo di punti.
+Scegli quello che **appartiene al servizio**: lo scontrino per un negozio online, il fumetto per le automazioni, il cassetto per un
+gestionale. Il punto che disegna icone è già di «Il punto», il cartellino che diventa telefono è di «Il cartellino»: il registro lo sa e ti
+ferma.
 
 **Il trucco più forte è la forma in comune.** Cerca un oggetto che abbia la stessa sagoma di quello che vendi: un cartellino del prezzo e un
-telefono sono tutti e due un rettangolo con un foro in alto. Lo giri, ed è diventato il prodotto, senza tagli e senza spiegazioni.
+telefono sono tutti e due un rettangolo con un foro in alto. Lo giri, ed è diventato il prodotto, senza tagli e senza spiegazioni: è così che
+funziona «Il cartellino».
 
 In `idea.json` scrivi lo stile come `"pulito: …"` con dentro il protagonista, e in `gesto` il suo modo di muoversi. Sono le due cose che
 devono cambiare da un video all'altro, visto che fondo e colori restano quelli.
@@ -96,6 +100,9 @@ devono cambiare da un video all'altro, visto che fondo e colori restano quelli.
 - **L'oggetto e il prodotto:** tre strati. Sotto il fondo; in mezzo la finestra in HTML, mossa da GSAP, che prende la scia da
   `data-motion-blur="on"`; sopra un secondo canvas trasparente (`Pulito.scia(…, { trasparente: true })`) con oggetto, cursore e
   schizzi. La finestra è ricostruita e usata, mai una schermata ferma. Gli stessi secondi comandano tutti e tre.
+- **Un oggetto in 3D:** due canvas. Sotto il fondo e le parole, con `Pulito.scia`; sopra lo `Studio` di `spazio`. Il telefono con la pagina
+  dentro è già un oggetto, quindi la finestra in HTML non serve. Il fondo si cambia nell'istante in cui l'oggetto è **di taglio**: nessuno vede
+  il cambio, e la faccia nuova arriva già sul colore giusto.
 - **Freccia o mano?** La freccia dice «computer», una mano dice «una persona che compra». Con la mano gli schizzi del clic partono da dietro la
   finestra, se no le sporcano il dito.
 - **Il logo** non si ridisegna: in un canvas c'è `Pulito.marchio`, nella pagina `officina/logo.svg`.

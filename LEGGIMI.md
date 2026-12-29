@@ -30,6 +30,8 @@ Copia, incolla, cambia le parole:
 
 > Usa ciak. Un annuncio **pulito** per i negozi online: un oggetto solo che attraversa tutto il video, e si deve vedere qualcuno che compra.
 
+> Usa ciak. Un annuncio pulito per i negozi online con un prodotto **in 3D**: una bottiglia d'olio che gira, e qualcuno che la compra dal telefono.
+
 > Usa ciak. Un reel organico sulle automazioni: il messaggio che arriva mentre sei al bancone. Stile dipinto, scegli tu quale.
 
 > Usa ciak. Prendi il video della serranda e fammi tre aperture diverse per le ads.
@@ -50,7 +52,7 @@ pochi colori) oppure **dipinto**. Se non la dici sceglie lui.
 | 1. Tre idee | tre righe, con quella consigliata | un paio di minuti |
 | 2. Provini | un foglio con 4-6 fotogrammi | pochi minuti |
 | 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
-| 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti; un'ora o poco più se c'è da costruire qualcosa da zero, come un oggetto in 3D |
+| 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti; un'ora o poco più se c'è da costruire qualcosa da zero, come un prodotto in 3D |
 | 5. **Le tue note** | clicchi sul video dove vuoi cambiare e scrivi che cosa | |
 | 6. Musica | la scegli tu e gliela dai: «metti questa sotto». I video puliti vanno a **120 battiti al minuto**: cerca un brano così e cade tutto a tempo | |
 
@@ -82,8 +84,9 @@ Se il video ti piace già, premi «Va bene così».
 
 ## Gli esempi
 
-In `esempi/video/` ci sono tre video con lo stesso messaggio e tre idee lontanissime: **Il punto** (pulito), **La serranda** (metallo vero) e
-**Il pesce nei secoli** (dipinto). Servono a far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
+In `esempi/video/` ci sono quattro video con idee lontanissime: **Il cartellino** (un annuncio, con oggetti in 3D), **Il punto** (pulito),
+**La serranda** (metallo vero) e **Il pesce nei secoli** (dipinto). Servono a far capire il livello. Non copiarli: il registro li conosce già e
+ti ferma.
 
 ## Se qualcosa non va
 
@@ -95,4 +98,5 @@ In `esempi/video/` ci sono tre video con lo stesso messaggio e tre idee lontanis
 | Troppe parole sullo schermo | «Togli metà delle parole e falle vedere» |
 | Hai paura che i bottoni di Instagram coprano le scritte | «Fammi vedere i provini con la zona» |
 | Sembra a scatti, o finto quando si muove | «Controlla che la scia sia accesa e che le cose rallentino in cima al salto» |
+| Un video con oggetti in 3D ci mette tanto a esportare | è normale se il computer non ha la scheda grafica: lascialo finire. Il video esce uguale |
 | Hai mandato le note e Claude non risponde | «Rileggi le note della revisione» |
