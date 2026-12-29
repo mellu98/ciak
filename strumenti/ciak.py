@@ -5,12 +5,12 @@
   nuovo CARTELLA [--titolo T] [--formato verticale|quadrato|orizzontale] [--secondi 15]
   stili [PAROLE...]              cerca fra gli 83 stili dipinti
   stile MODULO CARTELLA          copia nel progetto un quadro da modificare, con la sua libreria
-  motore quadri-vivi|serranda CARTELLA    copia nel progetto uno dei motori di movimento
+  motore pulito|quadri-vivi|serranda CARTELLA    copia nel progetto uno dei motori di movimento
   suoni CARTELLA | suoni --elenco    crea assets/suoni.wav da suoni.json
-  provini CARTELLA --secondi 0,1.2,3    un foglio con i fotogrammi, da guardare
+  provini CARTELLA --secondi 0,1.2,3 [--zona]    un foglio con i fotogrammi, da guardare; --zona scurisce dove le app mettono i loro bottoni
   foglio USCITA IMMAGINI...      affianca immagini qualsiasi
   controlla CARTELLA [--veloce]  tutti i controlli prima di consegnare
-  esporta CARTELLA [--varianti FILE]    MP4 finale e copertina, e scrive l'impronta nel registro
+  esporta CARTELLA [--varianti FILE] [--fps 60]    MP4 finale e copertina, e scrive l'impronta nel registro
   revisione CARTELLA|VIDEO [--fatte ID,ID]    una pagina dove la persona clicca sul video e lascia le note; finisce quando le manda
   registro [CARTELLA]            i video già fatti, o il confronto di uno nuovo
   aggiorna                       scarica l'ultima versione di Ciak da GitHub e dice che cosa c'è di nuovo
@@ -31,7 +31,7 @@ QUI = Path(__file__).resolve().parent
 CIAK = QUI.parent
 sys.path.insert(0, str(QUI / 'interni'))
 sys.dont_write_bytecode = True
-HF_VERSIONE = '0.10.69'
+HF_VERSIONE, HF_MINIMA = '0.10.69', [0, 9, 20]                # dalla 0.9.20 la scia di movimento funziona da sola
 FORMATI = {'verticale': (1080, 1920), 'quadrato': (1080, 1080), 'orizzontale': (1920, 1080)}
 
 SUONI = {  # nome italiano -> nome dentro sfx.py
@@ -40,9 +40,18 @@ SUONI = {  # nome italiano -> nome dentro sfx.py
     'molla': 'pegas', 'gomma': 'karet', 'soffio': 'desir', 'atterraggio': 'mendarat', 'passo': 'langkah', 'presa': 'genggam', 'legno': 'kayu',
     'vetro': 'kaca', 'tocco': 'ketuk', 'inspiro': 'hirup', 'spruzzo': 'semprot', 'sospiro': 'lega', 'morso': 'kunyah', 'sorso': 'teguk', 'goccia': 'tetes',
     'sibilo': 'desis', 'bollitore': 'cerek', 'scossa': 'setrum', 'sirena': 'sirene', 'bolle': 'gelembung', 'acqua': 'air', 'vento': 'angin',
-    'uccelli': 'burung', 'grilli': 'jangkrik'}
+    'uccelli': 'burung', 'grilli': 'jangkrik', 'tratto': 'goresan', 'rimbalzo': 'pantul'}
+REGISTRATI = {  # nome italiano -> (file che arriva con Hyperframes, che cosa deve cadere sul secondo, suono del codice se il file non c'è, che cos'è)
+    'pop-vero': ('pop', 'picco', 'pop', 'uno schiocco tondo: rimbalzi, cose che compaiono'), 'clic-vero': ('click', 'picco', 'tic', 'il clic di un bottone'),
+    'tasto-vero': ('key-press', 'picco', 'tic', 'un tasto premuto'), 'tastiera': ('typing', 'attacco', 'tic', 'un secondo di battitura: una parola che si scrive'),
+    'fruscio-vero': ('whoosh', 'picco', 'fruscio-corto', 'una cosa che passa veloce'), 'fruscio-grande': ('whoosh-cinematic', 'cresta', 'fruscio', 'arriva da lontano e copre tutto'),
+    'avviso': ('notification', 'attacco', 'campanella', 'è arrivato un messaggio'), 'rintocco': ('chime', 'picco', 'campanella', 'dolce, per il marchio alla fine'),
+    'ping': ('ping', 'picco', 'bip', 'secco e brillante, per una cosa sola'), 'scintilla': ('sparkle', 'picco', 'campanella', 'un luccichio'),
+    'botta': ('impact-bass-1', 'attacco', 'tonfo', 'un colpo basso che resta'), 'botta-lunga': ('impact-bass-2', 'cresta', 'tonfo', 'sale e poi colpisce'),
+    'tensione': ('riser', 'cresta', 'salita', 'cresce per tre secondi: finisce sul cambio grande'), 'errore': ('error', 'attacco', 'bip', 'qualcosa che non va'),
+    'guasto': ('glitch-1', 'attacco', 'disturbo', 'disturbo digitale, secco'), 'guasto-forte': ('glitch-2', 'attacco', 'disturbo', 'disturbo digitale, lungo e aspro')}
 CAMPI = {'t': 't', 'suono': 'suara', 'db': 'db', 'tono': 'nada', 'verso': 'arah', 'lato': 'pan', 'volte': 'ulang', 'ogni': 'jarak', 'dura': 'dur',
-         'eco': 'gema', 'file': 'berkas', 'attacco': 'jangkar'}
+         'eco': 'gema', 'file': 'berkas', 'attacco': 'jangkar', 'da': 'dari'}
 
 
 def muori(frase):
@@ -57,17 +66,29 @@ def progetto(c):
 
 
 # ------------------------------------------------------------------ Hyperframes
+PLUGIN = Path.home() / '.claude' / 'plugins' / 'cache' / 'hyperframes' / 'hyperframes'
+
+
 def hyperframes():
-    """il comando di Hyperframes: prima il plugin già installato, poi npx"""
-    node = shutil.which('node')
-    base = Path.home() / '.claude' / 'plugins' / 'cache' / 'hyperframes' / 'hyperframes'
-    if node and base.exists():
-        trovati = [p for p in base.glob('*/hyperframes/scripts/plugin-cli.mjs')]
-        if trovati:
-            versione = lambda p: [int(x) for x in re.findall(r'\d+', p.relative_to(base).parts[0])]
-            return [node, str(max(trovati, key=versione))]
-    npx = shutil.which('npx')
+    """il comando di Hyperframes: prima il plugin già installato, poi npx. Un plugin troppo vecchio non sa fare la scia: si usa npx"""
+    node, npx = shutil.which('node'), shutil.which('npx')
+    versione = lambda p: [int(x) for x in re.findall(r'\d+', p.relative_to(PLUGIN).parts[0])]
+    trovati = [p for p in PLUGIN.glob('*/hyperframes/scripts/plugin-cli.mjs') if versione(p) >= HF_MINIMA or not npx] if node else []
+    if trovati:
+        return [node, str(max(trovati, key=versione))]
     return [npx, '--yes', f'hyperframes@{HF_VERSIONE}'] if npx else None
+
+
+def registrazioni():
+    """dove stanno i suoni registrati che arrivano con Hyperframes. Non si copiano nella skill: la licenza li vuole dentro un video, non da soli"""
+    casa = Path.home()
+    npm = Path(os.environ.get('npm_config_cache') or (Path(os.environ.get('LOCALAPPDATA') or casa) / 'npm-cache' if os.name == 'nt' else casa / '.npm'))
+    for base, modello in ((PLUGIN, '*/media-use/audio/assets/sfx'), (PLUGIN, '*/skills/media-use/audio/assets/sfx'),
+                          (npm, '_npx/*/node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx'), (casa / '.claude' / 'skills', 'media-use/audio/assets/sfx')):
+        for p in sorted(base.glob(modello), reverse=True):
+            if (p / 'pop.mp3').exists():
+                return p
+    return None
 
 
 def hf(argomenti, cartella, **k):
@@ -76,7 +97,20 @@ def hf(argomenti, cartella, **k):
         muori('Manca Node.js (versione 22 o più nuova): scaricalo da nodejs.org, poi riprova.')
     ambiente = dict(os.environ)
     ambiente.setdefault('HYPERFRAMES_NO_TELEMETRY', '1')
+    ambiente.setdefault('HYPERFRAMES_NO_WARM_CHECK', '1')              # se no lascia un Chrome nascosto acceso per cinque minuti
     return subprocess.run(cmd + argomenti, cwd=str(cartella), env=ambiente, capture_output=True, text=True, encoding='utf-8', errors='replace', **k)
+
+
+def perche(r):
+    """che cosa è andato storto: Hyperframes scrive l'avanzamento da una parte e il motivo dall'altra, a volte dentro un JSON"""
+    for t in (r.stdout, r.stderr):
+        try:
+            e = json.loads(t[t.index('{'):t.rindex('}') + 1]).get('error')
+            if e:
+                return str(e.get('message') or e) if isinstance(e, dict) else str(e)
+        except (ValueError, AttributeError):
+            pass
+    return '\n'.join(x.strip()[-900:] for x in (r.stdout, r.stderr) if x.strip()) or f'nessun messaggio, uscita {r.returncode}'
 
 
 # ------------------------------------------------------------------ comandi
@@ -102,7 +136,8 @@ def controllo(_):
     for x in ('ffmpeg', 'ffprobe'):
         di(shutil.which(x), x, 'brew install ffmpeg' if mac else 'winget install Gyan.FFmpeg' if win else 'sudo apt install ffmpeg')
     cmd = hyperframes()
-    di(cmd, 'Hyperframes ' + ('(plugin di Claude)' if cmd and cmd[-1].endswith('.mjs') else '(lo scarica npx al primo uso)' if cmd else ''), 'installa prima Node.js')
+    di(cmd, 'Hyperframes ' + (f'{Path(cmd[-1]).relative_to(PLUGIN).parts[0]} (plugin di Claude)' if cmd and cmd[-1].endswith('.mjs') else f'{HF_VERSIONE} (lo scarica npx al primo uso)' if cmd else ''), 'installa prima Node.js')
+    di(True, f'{len(REGISTRATI)} suoni registrati' if registrazioni() else 'Suoni registrati: arrivano con Hyperframes al primo video', '')
     print('\nTutto pronto.' if esito else '\nSistema le righe con ✗ e rilancia il controllo.')
     return 0 if esito else 1
 
@@ -174,17 +209,27 @@ def motore(a):
 
 def suoni(a):
     if a.elenco or not a.cartella:
-        print('Suoni pronti, fatti dal codice (liberi, niente licenze):\n  ' + ', '.join(sorted(SUONI)))
+        print('Registrati, arrivano con Hyperframes (liberi dentro un video, anche in un annuncio):\n' + '\n'.join(f'  {n:<15}{v[3]}' for n, v in REGISTRATI.items()))
+        print('\nFatti dal codice (liberi, niente licenze):\n  ' + ', '.join(sorted(SUONI)))
         return
     p = progetto(a.cartella)
     j = json.loads((p / 'suoni.json').read_text(encoding='utf-8'))
-    righe = []
+    righe, mancano, veri = [], set(), None
+    if any(r.get('suono') in REGISTRATI for r in j['suoni']):
+        veri = registrazioni() or (hf(['--version'], p) and registrazioni())      # la prima volta con npx vanno scaricati insieme a Hyperframes
     for r in j['suoni']:
         ignoti = [k for k in r if k not in CAMPI]
         if ignoti:
             muori(f'suoni.json, secondo {r.get("t")}: non conosco {", ".join(ignoti)}. Voci valide: {", ".join(CAMPI)}')
-        if 'suono' in r and r['suono'] not in SUONI:
+        if 'suono' in r and r['suono'] not in SUONI and r['suono'] not in REGISTRATI:
             muori(f'Il suono «{r["suono"]}» non esiste. Elenco: ciak.py suoni --elenco')
+        if r.get('suono') in REGISTRATI:
+            nome, quando, ripiego, _ = REGISTRATI[r['suono']]
+            if veri and (veri / f'{nome}.mp3').exists():
+                r = {'attacco': quando, **{k: v for k, v in r.items() if k != 'suono'}, 'file': str(veri / f'{nome}.mp3')}
+            else:
+                mancano.add(r['suono'])
+                r = {**{k: v for k, v in r.items() if k not in ('da', 'dura')}, 'suono': ripiego}
         x = {CAMPI[k]: v for k, v in r.items()}
         if 'suara' in x:
             x['suara'] = SUONI[x['suara']]
@@ -192,18 +237,52 @@ def suoni(a):
     if not righe:
         muori('suoni.json è vuoto: aggiungi almeno un suono sulle azioni che si vedono.')
     tmp = p / 'assets' / '.suoni-tmp.json'
-    tmp.write_text(json.dumps({'durasi': j['durata'], 'master': j.get('volume', 0), 'cue': righe}), encoding='utf-8')
+    tmp.write_text(json.dumps({'durasi': j['durata'], 'master': j.get('volume', 0), 'cue': righe, 'silenzi': j.get('silenzi', [])}), encoding='utf-8')
     r = subprocess.run([sys.executable, '-B', str(QUI / 'interni' / 'sfx.py'), 'campur', str(tmp), str(p / 'assets' / 'suoni.wav')],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=str(p), env={**os.environ, 'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'})
     tmp.unlink()
     if r.returncode:
         muori(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'Suoni non creati.')
-    print(f'✓ {p / "assets" / "suoni.wav"}: {len(righe)} righe in {j["durata"]:g} s')
+    wav = p / 'assets' / 'suoni.wav'
+    print(f'✓ {wav}: {len(righe)} righe in {j["durata"]:g} s' + (f', {_volume(wav, j["lufs"]):.1f} LUFS' if 'lufs' in j else ''))
+    if mancano:
+        print(f'  nota: su questo computer i suoni registrati non ci sono, ho usato quelli fatti dal codice per: {", ".join(sorted(mancano))}.')
 
 
-def _foglio(uscita, immagini, colonne=0, largo=300):
+def _volume(wav, lufs):
+    """porta la pista al volume chiesto (lufs in suoni.json), senza superare -1 dB"""
+    import giudice
+    for _ in range(3):                                                          # il limitatore toglie un po': due o tre giri bastano
+        ora, _picco = giudice.volume(wav)
+        if ora is None or ora < -60 or abs(ora - lufs) < .4:
+            break
+        altro = wav.with_name('.suoni-forte.wav')
+        subprocess.run([shutil.which('ffmpeg'), '-v', 'error', '-y', '-i', str(wav), '-af', f'volume={lufs - ora:.2f}dB,alimiter=limit=0.87:level=false', '-ar', '48000', '-c:a', 'pcm_s16le', str(altro)], check=True)
+        altro.replace(wav)
+    return giudice.volume(wav)[0] or -99
+
+
+LIBERA = [(288, 840, 120, 888), (840, 1248, 120, 780)]             # verticale 1080×1920, da, a, sinistra, destra: quello che TikTok, Reels e Shorts lasciano scoperto
+
+
+def _zona(i):
+    """scurisce tutto quello che le app coprono con nome, didascalia e bottoni"""
+    from PIL import Image
+    if abs(i.width / i.height - 9 / 16) > .01:
+        return i
+    k = i.width / 1080
+    fuori = Image.blend(i, Image.new('RGB', i.size, (255, 0, 60)), .45)
+    for su, giu, sx, dx in LIBERA:
+        b = tuple(round(v * k) for v in (sx, su, dx, giu))
+        fuori.paste(i.crop(b), b)
+    return fuori
+
+
+def _foglio(uscita, immagini, colonne=0, largo=300, zona=False):
     from PIL import Image, ImageDraw
     im = [Image.open(x).convert('RGB') for x in immagini]
+    if zona:
+        im = [_zona(i) for i in im]
     colonne = colonne or min(len(im), 6 if im[0].height > im[0].width else 4)
     alto = max(round(largo * i.height / i.width) for i in im)
     righe = -(-len(im) // colonne)
@@ -228,10 +307,10 @@ def provini(a):
     try:
         cart = next(Path(x).parent for x in re.findall(r'"([^"]+frame-00[^"]*\.png)"', r.stdout.replace('\\\\', '/')))
     except StopIteration:
-        muori('Hyperframes non è riuscito a fotografare la pagina:\n' + (r.stderr or r.stdout)[-900:])
+        muori('Hyperframes non è riuscito a fotografare la pagina:\n' + perche(r))
     cart = cart if cart.is_absolute() else p / cart
     d.mkdir(exist_ok=True)
-    out = _foglio(d / f'provini-{len(list(d.glob("provini-*.jpg"))) + 1:02d}.jpg', sorted(cart.glob('frame-*.png')))
+    out = _foglio(d / f'provini-{len(list(d.glob("provini-*.jpg"))) + 1:02d}.jpg', sorted(cart.glob('frame-*.png')), zona=a.zona)
     print(f'✓ {out}\n  Fotogrammi interi: {cart}')
 
 
@@ -251,6 +330,27 @@ def _testi(html):
     return [t for t in (re.sub(r'\s+', ' ', x).strip() for x in re.split(r'<[^>]+>', corpo)) if t]
 
 
+PEZZI = re.compile(r'''//[^\n]*|/\*.*?\*/|"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`''', re.S)
+
+
+def _disegnati(p, html):
+    """le parole che non stanno nella pagina ma le scrive il codice: in un canvas, nelle variabili, nelle varianti. Nello stile pulito sono quasi tutte"""
+    codice = re.findall(r'<script\b[^>]*>(.*?)</script>', html, re.S | re.I)
+    motori = {f.name for f in (CIAK / 'motori').glob('*/*.js')}
+    codice += [f.read_text(encoding='utf-8', errors='replace') for f in sorted((p / 'assets').glob('*.js')) if f.name not in motori and not f.name.endswith('.min.js')]
+    voci = [next((g for g in m.groups() if g), '') for c in codice for m in PEZZI.finditer(c)]
+    voci += re.findall(r'"default"\s*:\s*"((?:[^"\\]|\\.)*)"', ' '.join(re.findall(r"data-composition-variables='([^']*)'", html)))
+    for f in sorted(p.glob('varianti*.json')):
+        try:
+            voci += [v for riga in json.loads(f.read_text(encoding='utf-8')) for v in riga.values() if isinstance(v, str)]
+        except (ValueError, AttributeError, TypeError):
+            pass
+    voci = [re.sub(r'\s+', ' ', re.sub(r'\$\{[^}]*\}|\\n', ' ', re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), v))).strip() for v in voci]
+    lettere, cifre = (lambda v: len(re.findall(r'[^\W\d_]', v))), (lambda v: len(re.findall(r'\d', v)))
+    return [v for v in voci if not re.search(r'[{};=<>]|\dpx|^(#|\.|url|rgba?\()|^[\w./-]+\.(js|png|jpe?g|svg|wav|mp[34]|woff2)$', v)
+            and (lettere(v) > cifre(v) and lettere(v) > 1 or re.fullmatch(r'[+\d .\-/()]{9,}', v))]
+
+
 def controlla_idea(idea):
     out = []
     vuoti = [k for k in ('messaggio', 'concetto', 'perche', 'scene', 'oggetti', 'apertura', 'finale', 'stile', 'sfondo', 'gesto', 'colori', 'momento') if not idea.get(k)]
@@ -260,18 +360,17 @@ def controlla_idea(idea):
     return out
 
 
-def controlla_testi(html, idea):
-    out, testi = [], _testi(html)
-    # le parole sul video possono stare anche nelle scritte disegnate dallo script
-    tutto = ' · '.join(testi + re.findall(r'''["'«]([^"'«»<>{}=;]{3,80})["'»]''', re.sub(r'<style\b.*?</style>', '', html, flags=re.S)))
+def controlla_testi(html, idea, disegnati=()):
+    out, testi = [], _testi(html) + list(disegnati)
+    tutto = ' · '.join(testi)
     ai = sorted({m.group(0) for r in FRASI_AI for m in [re.search(r, tutto, re.I)] if m})
     out.append((not ai, 'Nessuna frase fatta.' if not ai else 'Frasi da intelligenza artificiale, riscrivile: ' + ', '.join(ai) + '.'))
     if str(idea.get('marchio', 'officina')).lower() == 'officina':
-        no = [f'«{m.group(0).strip()}» ({perche})' for r, perche in VIETATE for m in [re.search(r, ' '.join(testi) + ' ', re.I)] if m]
+        no = [f'«{m.group(0).strip()}» ({motivo})' for r, motivo in VIETATE for m in [re.search(r, tutto + ' ', re.I)] if m]
         out.append((not no, 'Nessuna promessa vietata.' if not no else 'Da togliere: ' + '; '.join(no) + '.'))
-    emoji = re.findall('[\U0001F300-\U0001FAFF\u2600-\u27BF]', ' '.join(testi))
+    emoji = re.findall('[\U0001F300-\U0001FAFF\u2600-\u27BF]', tutto)
     out.append((not emoji, 'Niente emoji.' if not emoji else 'Emoji nel testo: ' + ' '.join(sorted(set(emoji))) + '. Disegna un\'icona o togli.'))
-    lunghe = [t for t in testi if len(t.split()) > 9]
+    lunghe = [t for t in testi if len(re.findall(r'[^\W\d_]{2,}', t)) > 9]
     out.append((not lunghe, 'Frasi corte.' if not lunghe else 'Troppe parole insieme: «' + lunghe[0][:70] + '…». Spezzala o falla vedere.'))
     titolo = [f.strip(' "\'').lower() for f in re.findall(r'font-family:\s*([^;,}]+)', html)] + [f.lower() for f in re.findall(r'font:[^;}]*?"([^"]+)"', html)]
     pigri = sorted({f for f in titolo if f in FONT_PIGRI})
@@ -298,7 +397,7 @@ def controlla(a, muto=False):
             [(False, registro.frase(g)) for g in guai]
     else:
         esiti['Idea'] = [(False, 'Manca idea.json: senza idea scritta esce un video qualsiasi.')]
-    esiti['Testi'] = controlla_testi(html, idea)
+    esiti['Testi'] = controlla_testi(html, idea, _disegnati(p, html))
     r = hf(['check', '--json'], p)
     try:
         d = json.loads(r.stdout[r.stdout.index('{'):])
@@ -318,16 +417,18 @@ def controlla(a, muto=False):
         if fuori:
             print(f'  nota: {fuori} testi cadono dove le app mettono i loro bottoni. Va bene per scritte di contorno, non per quelle importanti.')
     except ValueError:
-        esiti['Hyperframes'] = [(False, 'Il controllo non è partito: ' + (r.stderr or r.stdout)[-300:])]
+        esiti['Hyperframes'] = [(False, 'Il controllo non è partito: ' + perche(r))]
+    if re.search(r'\.(to|from|fromTo)\("[#.]', html) and 'data-motion-blur="on"' not in html:
+        print('  nota: la scia è spenta. Va bene solo per carta a scatti, stop motion e VHS; se no metti data-motion-blur="on" sul root.')
     if not a.veloce:
         import giudice
         b = p / 'provini' / 'bozza.mp4'
         b.parent.mkdir(exist_ok=True)
         r = hf(['render', '--quality', 'draft', '--fps', '30', '--output', str(b)], p)
         if r.returncode or not b.exists():
-            esiti['Movimento'] = [(False, 'La bozza non si è esportata: ' + (r.stderr or r.stdout)[-300:])]
+            esiti['Movimento'] = [(False, 'La bozza non si è esportata: ' + perche(r))]
         else:
-            esiti['Movimento'] = giudice.giudica(b)[0]
+            esiti['Movimento'] = giudice.giudica(b, pulito='pulit' in str(idea.get('stile', '')).lower())[0]
     male = 0
     for nome, righe in esiti.items():
         print(nome)
@@ -368,7 +469,7 @@ def esporta(a):
     d.mkdir(exist_ok=True)
     nome = p.name
     vecchi = _conserva(d, nome)
-    comuni = ['render', '--quality', 'delivery', '--fps', '30', '--max-bitrate', '14M', '--buffer-size', '20M']
+    comuni = ['render', '--quality', 'delivery', '--fps', str(a.fps), '--max-bitrate', '14M', '--buffer-size', '20M']
     if a.varianti:
         v = Path(a.varianti).expanduser().resolve()
         r = hf(comuni + ['--batch', str(v), '--output', str(d / (nome + '-{index}.mp4'))], p)
@@ -377,7 +478,7 @@ def esporta(a):
     fatti = sorted(d.glob(glob.escape(nome) + '*.mp4'))
     if r.returncode or not fatti:
         _rimetti(vecchi)
-        muori('Esportazione non riuscita:\n' + (r.stderr or r.stdout)[-900:])
+        muori('Esportazione non riuscita:\n' + perche(r))
     idea = json.loads((p / 'idea.json').read_text(encoding='utf-8')) if (p / 'idea.json').exists() else {'titolo': nome}
     subprocess.run([shutil.which('ffmpeg'), '-v', 'error', '-y', '-ss', str(idea.get('copertina', 0)), '-i', str(fatti[0]), '-frames:v', '1', '-q:v', '2',
                     str(d / 'copertina.jpg')], check=True)
@@ -439,12 +540,12 @@ def main():
     c('nuovo', nuovo, cart, ('--titolo', {}), ('--formato', dict(choices=FORMATI, default='verticale')), ('--secondi', dict(type=float, default=15)))
     c('stili', stili, ('parole', dict(nargs='*')), ('--tutti', dict(action='store_true')))
     c('stile', stile, ('modulo', {}), cart)
-    c('motore', motore, ('nome', dict(choices=('quadri-vivi', 'serranda'))), cart)
+    c('motore', motore, ('nome', dict(choices=('pulito', 'quadri-vivi', 'serranda'))), cart)
     c('suoni', suoni, ('cartella', dict(nargs='?')), ('--elenco', dict(action='store_true')))
-    c('provini', provini, cart, ('--secondi', dict(default='0,0.5,1,2,3,5,7,9')))
+    c('provini', provini, cart, ('--secondi', dict(default='0,0.5,1,2,3,5,7,9')), ('--zona', dict(action='store_true', help='mette in rosso dove TikTok, Reels e Shorts coprono il video')))
     c('foglio', foglio, ('uscita', {}), ('immagini', dict(nargs='+')), ('--colonne', dict(type=int, default=0)), ('--largo', dict(type=int, default=300)))
     c('controlla', controlla, cart, ('--veloce', dict(action='store_true')))
-    c('esporta', esporta, cart, ('--varianti', {}))
+    c('esporta', esporta, cart, ('--varianti', {}), ('--fps', dict(type=int, choices=(24, 25, 30, 50, 60), default=60, help='fotogrammi al secondo: 60 è il massimo che accettano i social')))
     c('revisione', revisione, ('percorso', {}), ('--fatte', dict(default='', help='le note già sistemate: n1,n2 oppure tutte')),
       ('--leggi', dict(action='store_true', help='stampa le note aperte senza aprire la pagina')), ('--porta', dict(type=int, default=0)),
       ('--senza-aprire', dict(action='store_true', help='non apre il browser da solo')), ('--ore', dict(type=float, default=4)))

@@ -68,7 +68,14 @@ def volume(video):
     return (float(i[-1]), float(p[-1])) if i and p else (None, None)
 
 
-def giudica(video, fine_ferma=3.2):
+def dettagli(video, w, h):
+    """quanta parte dello schermo è occupata da bordi e particolari, in percentuale: i video puliti che abbiamo misurato stanno fra 1 e 9, i dipinti sopra 14"""
+    g = _fotogrammi(video, 10, 216 if w <= h else 384, w, h).astype(np.int16).mean(-1)
+    bordi = np.abs(np.diff(g, axis=2))[:, :-1] + np.abs(np.diff(g, axis=1))[:, :, :-1]
+    return float((bordi > 24).mean() * 100)
+
+
+def giudica(video, fine_ferma=3.2, pulito=False):
     """torna (elenco di (va_bene, frase), misure)"""
     w, h, dur = _dimensioni(video)
     fps = 10
@@ -104,9 +111,13 @@ def giudica(video, fine_ferma=3.2):
        f'Ritmo piatto: solo {len(eventi)} cambi forti in {dur:.0f} s. Per un annuncio ne servono almeno {max(3, round(dur * .24))}.')
     di(lampi <= 3, f'Lampeggi sotto controllo ({lampi:.1f} al secondo, il limite è 3).' if lampi <= 3 else
        f'Troppi lampeggi: {lampi:.1f} al secondo su un quarto dello schermo. Sopra 3 è un rischio per chi soffre di epilessia: rallenta o scurisci.')
+    pieno_di = dettagli(video, w, h)
+    if pulito:
+        di(pieno_di <= 10, f'È pulito: i particolari occupano il {pieno_di:.0f}% dello schermo.' if pieno_di <= 10 else
+           f'Per essere pulito è troppo pieno: i particolari occupano il {pieno_di:.0f}% dello schermo, deve stare sotto il 10. Una cosa alla volta, il resto fuori.')
     if lufs is None or lufs < -60:
         di(False, 'Manca il suono: aggiungi almeno gli effetti sulle azioni che si vedono.')
     else:
         di(-24 <= lufs <= -11 and picco <= -.5, f'Volume {lufs:.0f} LUFS, picco {picco:.1f} dB.' if -24 <= lufs <= -11 and picco <= -.5 else
            f'Volume da sistemare: {lufs:.0f} LUFS (con la musica stai tra -16 e -14, solo effetti tra -24 e -16), picco {picco:.1f} dB (massimo -0,5).')
-    return out, dict(durata=round(dur, 2), formato=f'{w}x{h}', cambi_forti=[round(e, 1) for e in eventi], lampi_al_secondo=round(lampi, 1), lufs=lufs)
+    return out, dict(durata=round(dur, 2), formato=f'{w}x{h}', cambi_forti=[round(e, 1) for e in eventi], lampi_al_secondo=round(lampi, 1), lufs=lufs, dettagli=round(pieno_di, 1))

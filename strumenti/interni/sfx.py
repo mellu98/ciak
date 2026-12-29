@@ -459,8 +459,38 @@ def jangkrik(g, dur=6.0):
     return x * _suasana(t, dur), 0.0
 
 
+# ---------------------------------------------------------------- aggiunte di Ciak
+def goresan(g, dur=.6):
+    """tratto: la punta che disegna una linea. Il fruscio segue la velocità di un gesto che parte piano, corre e si ferma."""
+    n = int(dur * SR)
+    u = np.linspace(0, 1, n)
+    corsa = np.minimum(2 * u, 2 - 2 * u) ** .75
+    passi = np.arange(0, dur + .012, .011)
+    grana = np.interp(np.arange(n) / SR, passi, g.uniform(.45, 1, len(passi)))
+    return saring(g.standard_normal(n), 1900, 5000) * corsa ** .8 * grana, 0.0
+
+
+def pantul(g):
+    """rimbalzo: il corpo di una palla che tocca terra, una nota bassa e corta che scende."""
+    t = _t(.24)
+    return _sweep(170, 52, t, .03) * np.exp(-t * 17) * np.minimum(1, t / .002), 0.0
+
+
+def quando(x, come):
+    """dentro una registrazione, il secondo che deve cadere sull'azione: picco (colpi, schiocchi), attacco (la prima botta),
+    inizio (tastiera, avvisi), cresta (onde lunghe). Se è già un numero va bene quello."""
+    if not isinstance(come, str):
+        return float(come)
+    def onda(sec):
+        n = max(1, int(sec * SR))
+        return np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same'))
+    e = onda(.08 if come == 'cresta' else .005)
+    i = {'attacco': lambda: np.argmax(e > .25 * e.max()), 'inizio': lambda: np.argmax(e > .03 * e.max())}.get(come, e.argmax)()
+    return float(i) / SR
+
+
 KARTUN = (plop, siul, pegas, karet, desir, mendarat, langkah, genggam, kayu, kaca, ketuk, hirup, semprot, lega, kunyah, teguk,
-          tetes, desis, cerek, setrum, sirene, gelembung, air, angin, burung, jangkrik)
+          tetes, desis, cerek, setrum, sirene, gelembung, air, angin, burung, jangkrik, goresan, pantul)
 SUASANA = {'angin', 'burung', 'jangkrik', 'gelembung'}
 SUARA = {'whoosh': whoosh, 'whoosh-pendek': whoosh_pendek, 'bakar': bakar, 'pop': pop, 'hantam': hantam,
          'tik': tik, 'ding': ding, 'bip': bip, 'flatline': flatline, 'glitch': glitch, 'swell': swell, 'naik': naik,
@@ -512,11 +542,19 @@ def campur(cfg):
             bisa = inspect.signature(SUARA[c['suara']]).parameters if c['suara'] in SUARA else {}
             kw = {n: c[n] for n in ('dur', 'naik') if n in c and n in bisa}
             if c.get('berkas'):
-                x, jangkar = audio_dari(c['berkas']).mean(1), c.get('jangkar', 0)
+                x = audio_dari(c['berkas']).mean(1)
+                come, da = c.get('jangkar', 0), int(c.get('dari', 0) * SR)
+                if da or 'dur' in c:                                            # Ciak: solo un pezzo, con i bordi morbidi
+                    x = x[da:da + int(c['dur'] * SR) if 'dur' in c else None].copy()
+                    m, z = min(len(x), 240), min(len(x) // 3, int(.3 * SR))
+                    x[:m] *= np.linspace(0, 1, m); x[len(x) - z:] *= np.linspace(1, 0, z)
+                    come = come if isinstance(come, str) else come - da / SR
+                jangkar = quando(x, come)                                       # Ciak: si cerca sul pezzo rimasto, se no il colpo può restare fuori
                 x = x / (np.abs(x).max() + 1e-9) * .708
             else:
                 x, jangkar = buat(c['suara'], _rng(c['suara'], round(t, 3)), **kw)
-            x = geser_nada(x, c.get('nada', 0) + (k % 3 - 1) * c.get('acak_nada', 0))
+            tono = c.get('nada', 0) + (k % 3 - 1) * c.get('acak_nada', 0)
+            x, jangkar = geser_nada(x, tono), jangkar / 2 ** (tono / 12)         # Ciak: più acuto vuol dire più corto, quindi l'attacco si sposta
             x = x * 10 ** (c.get('db', -18) / 20)
             if 'arah' in c:
                 pan = np.linspace(-.6, .6, len(x)) * c['arah']
@@ -535,6 +573,9 @@ def campur(cfg):
     if basah.any():
         out += gema(basah)
     out = out * np.sqrt(2) * 10 ** (cfg.get('master', 0) / 20)
+    for da, a in cfg.get('silenzi', []):                                        # Ciak: un attimo di niente prima di un cambio grande
+        i, j, m = int(da * SR), min(int(a * SR), N), int(.03 * SR)
+        out[max(0, i - m):i] *= np.linspace(1, 0, i - max(0, i - m))[:, None]; out[i:j] = 0
     return out * redam(cfg['redam'], N)[:, None] if cfg.get('redam') else out
 
 

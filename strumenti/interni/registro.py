@@ -12,7 +12,7 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parents[2]
 VUOTE = set('il lo la i gli le un uno una di a da in con su per tra fra e o che del della dei delle al alla ai alle dal dalla nel nella sul sulla si poi '
-            'come sono sua suo suoi sue'.split())
+            'come sono sua suo suoi sue pulito pulita tinta unita piatta fondo sfondo pieno'.split())     # le ultime: nello stile pulito ci sono sempre, a contare è il resto
 MARCHIO = ('#061d33', '#adff00', '#fcfaf8', '#eef3f7', '#475569', '#ffffff', '#000000')     # i colori di Officina ci sono sempre: non contano
 
 

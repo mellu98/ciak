@@ -20,9 +20,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{{SECONDI}}" data-width="{{L}}" data-height="{{A}}">
-      <!-- Verticale: parole e prodotto stanno fra 288 e 1248 px in altezza e fra 120 e 888 px in larghezza
-           (780 px sotto quota 840). Fuori di lì TikTok, Reels e Shorts mettono i loro bottoni. -->
+    <!-- data-motion-blur: quello che corre lascia la scia, come in una ripresa. Toglilo solo per carta a scatti, stop motion e VHS.
+         Dentro un canvas non arriva: lì la fa Pulito.scia (motori/pulito). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{SECONDI}}" data-width="{{L}}" data-height="{{A}}" data-motion-blur="on">
+      <!-- Verticale: parole e prodotto stanno fra 288 e 1248 px in altezza. In larghezza da 120 a 888 px, e sotto quota 840
+           solo fino a 780: più a destra TikTok, Reels e Shorts mettono i loro bottoni. Per vederlo: ciak.py provini CARTELLA --zona -->
       <h1 id="gancio" class="clip" data-start="0" data-duration="{{SECONDI}}" data-track-index="1" data-var-text="gancio">DA FARE</h1>
       <!-- Dopo «ciak.py suoni», togli il commento:
       <audio id="suoni" class="clip" src="assets/suoni.wav" data-start="0" data-duration="{{SECONDI}}" data-track-index="9" data-volume="1"></audio> -->
