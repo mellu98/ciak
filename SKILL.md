@@ -1,6 +1,6 @@
 ---
 name: ciak
-description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, quando vuole lasciare note o correzioni su un video, o quando cerca uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
+description: Inventa, dirige, monta ed esporta video che non sembrano fatti con l'AI, per i social e per la pubblicità di Officina AI e dei suoi clienti. Usala quando qualcuno chiede un video, un reel, uno spot, un annuncio, un video per le ads, un contenuto organico, un'animazione, un motion graphic, un trailer o un «video wow», quando vuole varianti di un video, quando un video sembra una presentazione o è uguale agli altri, quando vuole lasciare note o correzioni su un video, quando vuole un video pulito (un oggetto solo, pochi colori, movimento perfetto) o uno stile dipinto (mosaico, VHS, acquerello, plastilina e altri 79). Lavora sopra Hyperframes, gratis e senza generatori di immagini.
 ---
 
 # Ciak
@@ -36,36 +36,50 @@ Leggi [`regia/idee.md`](regia/idee.md); per un annuncio anche [`regia/annunci.md
 ### 3. L'aspetto e i provini
 Leggi [`regia/aspetto.md`](regia/aspetto.md) e [`regia/scelte.md`](regia/scelte.md).
 
-- Cerca una materia: `ciak.py stili PAROLA`, oppure sfoglia [`stili/INDICE.md`](stili/INDICE.md) e le anteprime.
+- Prima decidi: **pulito** (una frase, un servizio, un marchio: leggi [`regia/pulito.md`](regia/pulito.md)) o **pieno** (una storia, un mondo).
+- Per un video pieno cerca una materia: `ciak.py stili PAROLA`, oppure sfoglia [`stili/INDICE.md`](stili/INDICE.md) e le anteprime.
 - Prepara da 4 a 6 fotogrammi fermi del video, o lo stesso fotogramma in 3-4 aspetti lontani. Uniscili con `ciak.py foglio` e
   **mandali**. Si costruisce sull'aspetto scelto. Salta l'attesa solo se ti hanno chiesto di fare tutto da solo.
 
 ### 4. Il montaggio
-Apri la skill `hyperframes`: comanda lei su come si scrive la pagina. Ciak aggiunge:
+Apri la skill `hyperframes`: comanda lei su **come si scrive la pagina**. Di suo chiede anche nota d'uso, anteprima accesa, `SPEC.md` e
+`REVIEW.md`: qui si saltano, al loro posto ci sono `idea.json`, i provini e la stanza di revisione. Ciak aggiunge:
 
-- [`motori/LEGGIMI.md`](motori/LEGGIMI.md): quadri che si muovono, serranda di metallo, 83 stili dipinti. Se l'idea chiede una materia che non
-  c'è, scrivi il motore.
+- [`motori/LEGGIMI.md`](motori/LEGGIMI.md): stile pulito, quadri che si muovono, serranda di metallo, 83 stili dipinti. Se l'idea chiede una
+  materia che non c'è, scrivi il motore.
+- **La scia, sempre.** Il modello parte con `data-motion-blur="on"`: quello che corre si sfoca come in una ripresa. Se il movimento lo dà una
+  tua funzione e non GSAP aggiungi `data-motion-blur-events="on"`. Dentro un canvas la fa `Pulito.scia`. Spenta solo per carta a scatti,
+  stop motion e VHS.
+- **Una griglia sola:** 120 battiti al minuto, un colpo ogni mezzo secondo, così la musica scelta dopo ci sta sotto da sola.
 - [`regia/non-e-una-presentazione.md`](regia/non-e-una-presentazione.md): tienilo aperto mentre monti.
-- Parole che la persona vorrà cambiare: `data-var-text`. Interfacce: ricostruite e **usate**, mai schermate ferme.
-- Costruisci una scena, fotografala, guardala, poi la prossima: `ciak.py provini CARTELLA --secondi 0,0.4,1.1`.
+- Parole che la persona vorrà cambiare: `data-var-text`; se le disegna un canvas, `window.__hyperframes.getVariables()` (esempio in
+  [`motori/LEGGIMI.md`](motori/LEGGIMI.md)). Interfacce: ricostruite e **usate**, mai schermate ferme.
+- Costruisci una scena, fotografala, guardala, poi la prossima: `ciak.py provini CARTELLA --secondi 0,0.4,1.1`. Con `--zona` vedi in rosso
+  quello che TikTok, Reels e Shorts coprono con i loro bottoni.
 
 ### 5. Il suono
-Ogni azione che si vede ha il suo rumore, e basta. Scrivi `suoni.json`, poi `ciak.py suoni CARTELLA` (nomi: `ciak.py suoni --elenco`).
+Ogni azione che si vede ha il suo rumore, sullo stesso fotogramma, e basta. Scrivi `suoni.json`, poi `ciak.py suoni CARTELLA`.
 
 ```json
-{"t": 0.66, "suono": "tonfo", "db": -3}
-{"t": 1.72, "suono": "tic", "db": -14, "volte": 22, "ogni": 0.028, "tono": -2}
+{"durata": 14, "lufs": -16, "silenzi": [[6.4, 6.5]], "suoni": [
+  {"t": 0.5, "suono": "pop-vero", "db": -4, "tono": -5},
+  {"t": 1.72, "suono": "tic", "db": -14, "volte": 22, "ogni": 0.028, "tono": -2}
+]}
 ```
 
-Voci: `t` secondo dell'azione, `db` volume, `tono` semitoni, `volte` e `ogni` per le raffiche, `dura`, `verso`, `eco`, `file` per un
-suono tuo. **La musica non si genera dal codice:** la sceglie una persona. Consegna senza e dillo.
+- I nomi con il significato: `ciak.py suoni --elenco`. Prima i **registrati** (`pop-vero`, `fruscio-vero`, `clic-vero`, `botta`…), poi quelli
+  fatti dal codice.
+- `t` è il secondo in cui l'azione **si vede**: il punto giusto del suono lo trova lui. `db` volume, `tono` semitoni, `volte` e `ogni` per le
+  raffiche, `lato` da -1 a 1, `da` e `dura` per usarne un pezzo, `verso`, `eco`, `file` per un suono tuo.
+- `lufs` è il volume finale: -16 senza musica, -14 con. `silenzi` svuota la pista prima di un cambio grande.
+- **La musica non si genera dal codice:** la sceglie una persona. Consegna senza e dillo.
 
 ### 6. I controlli
 `ciak.py controlla CARTELLA` guarda idea, registro, testi, montaggio e movimento. Correggi tutte le ✗. Poi guarda tu i provini a metà di
 ogni passaggio e fai le quattro domande di `non-e-una-presentazione.md`. Al terzo giro di correzioni fermati e mostra.
 
 ### 7. La consegna
-`ciak.py esporta CARTELLA` crea MP4, copertina e impronta nel registro. Manda **il file**, con tre righe: l'idea, che cosa manca
+`ciak.py esporta CARTELLA` crea MP4 a 60 fotogrammi al secondo, copertina e impronta nel registro. Manda **il file**, con tre righe: l'idea, che cosa manca
 (musica), quanto è costato. Per un annuncio proponi altre due aperture (`--varianti`). Chiudi dicendo che per le correzioni basta
 scrivere «apri la revisione».
 
@@ -97,9 +111,9 @@ Al posto della cartella va bene anche un MP4 qualsiasi.
 
 ```
 officina/     marchio, caratteri, logo: che cosa si dice e che cosa no
-regia/        idee, scelte, aspetto, annunci, errori da presentazione (originali/ = testi completi)
+regia/        idee, scelte, aspetto, pulito, annunci, errori da presentazione (originali/ = testi completi)
 stili/        indice italiano, anteprime e una scheda per stile: apri solo quella che serve
-motori/       disegno, quadri-vivi, serranda
+motori/       pulito, disegno, quadri-vivi, serranda
 strumenti/    ciak.py
-esempi/       due video finiti, con il loro codice: guardali per il livello, non per copiarli
+esempi/       tre video finiti, con il loro codice: guardali per il livello, non per copiarli
 ```

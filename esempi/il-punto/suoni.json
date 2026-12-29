@@ -1,0 +1,58 @@
+{"durata": 13.5, "lufs": -16, "silenzi": [[10.14, 10.22]],
+ "suoni": [
+  {"t": 0.2, "suono": "fruscio-vero", "db": -17, "tono": 3},
+
+  {"t": 0.5, "suono": "pop-vero", "db": -4, "tono": -5},
+  {"t": 0.5, "suono": "rimbalzo", "db": -7},
+  {"t": 1, "suono": "pop-vero", "db": -4, "tono": -2},
+  {"t": 1, "suono": "rimbalzo", "db": -7},
+  {"t": 1.5, "suono": "pop-vero", "db": -4},
+  {"t": 1.5, "suono": "rimbalzo", "db": -7},
+  {"t": 2, "suono": "pop-vero", "db": -4, "tono": 3},
+  {"t": 2, "suono": "rimbalzo", "db": -7},
+  {"t": 2.5, "suono": "pop-vero", "db": -5, "tono": 7},
+  {"t": 2.5, "suono": "rimbalzo", "db": -11},
+  {"t": 2.72, "suono": "pop-vero", "db": -13, "tono": 7},
+  {"t": 2.85, "suono": "pop-vero", "db": -20, "tono": 7},
+
+  {"t": 3.03, "suono": "fruscio-vero", "db": -9, "tono": 5},
+  {"t": 3.47, "suono": "fruscio-grande", "db": -9, "tono": 5, "da": 1.55, "dura": 2.1},
+  {"t": 3.5, "suono": "botta", "db": -13, "dura": 0.7},
+
+  {"t": 3.7, "suono": "tratto", "db": -11, "dura": 0.6},
+  {"t": 3.96, "suono": "clic-vero", "db": -17, "tono": 2},
+  {"t": 4.3, "suono": "pop-vero", "db": -11},
+  {"t": 4.48, "suono": "fruscio-vero", "db": -10, "tono": -1, "lato": 0.35},
+  {"t": 4.63, "suono": "tratto", "db": -10, "dura": 0.6},
+  {"t": 4.89, "suono": "clic-vero", "db": -17, "tono": 2},
+  {"t": 5.23, "suono": "pop-vero", "db": -11, "tono": 3},
+  {"t": 5.48, "suono": "fruscio-vero", "db": -10, "lato": -0.35},
+  {"t": 5.63, "suono": "tratto", "db": -10, "dura": 0.6},
+  {"t": 5.89, "suono": "clic-vero", "db": -17, "tono": 2},
+  {"t": 6.07, "suono": "pop-vero", "db": -14, "tono": 7, "lato": -0.2},
+  {"t": 6.155, "suono": "pop-vero", "db": -14, "tono": 10},
+  {"t": 6.24, "suono": "pop-vero", "db": -14, "tono": 12, "lato": 0.2},
+  {"t": 6.48, "suono": "fruscio-vero", "db": -10, "tono": 1, "lato": 0.35},
+  {"t": 6.63, "suono": "tratto", "db": -11, "dura": 0.6},
+  {"t": 6.89, "suono": "clic-vero", "db": -17, "tono": 2},
+  {"t": 7.23, "suono": "pop-vero", "db": -11, "tono": 8},
+
+  {"t": 7.46, "suono": "fruscio-vero", "db": -7, "tono": -6},
+  {"t": 7.62, "suono": "botta", "db": -19, "dura": 0.5},
+
+  {"t": 8, "suono": "pop-vero", "db": -19, "tono": 3},
+  {"t": 8.5, "suono": "pop-vero", "db": -18, "tono": 5},
+  {"t": 9, "suono": "pop-vero", "db": -17, "tono": 7},
+
+  {"t": 9.44, "suono": "fruscio", "db": -12, "tono": 4, "dura": 0.6},
+  {"t": 9.46, "suono": "fruscio-vero", "db": -10, "tono": 2},
+  {"t": 9.54, "suono": "tratto", "db": -12, "dura": 0.46},
+  {"t": 10, "suono": "clic-vero", "db": -6},
+  {"t": 10, "suono": "pop-vero", "db": -6, "tono": 7},
+  {"t": 10.09, "suono": "pop-vero", "db": -10, "tono": 12},
+
+  {"t": 10.34, "suono": "fruscio-vero", "db": -7, "tono": -2},
+  {"t": 10.5, "suono": "botta", "db": -12, "dura": 0.9},
+  {"t": 10.54, "suono": "rintocco", "db": -10},
+  {"t": 10.7, "suono": "clic-vero", "db": -18, "tono": -2}
+ ]}

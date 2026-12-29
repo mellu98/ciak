@@ -12,6 +12,7 @@ Il fotogramma zero è la copertina: mai nero, mai il logo, mai una scritta che d
 - **Il guaio in faccia**: si parte dentro al caos.
 - **Prima il risultato**, poi come ci si è arrivati.
 - **Il tonfo**: qualcosa cade e copre tutto.
+- **L'oggetto enorme che cade lontano** e diventa piccolo proprio dove nasce la prima parola.
 - **Mondo grigio, una cosa sola a colori.**
 - **Una linea che disegna**, e si scopre che cos'è.
 - **La domanda scritta su un oggetto vero** (un cartello, uno scontrino, un vetro appannato).
@@ -33,6 +34,8 @@ Un passaggio deve avere una **causa** che si vede. Mai la dissolvenza «perché 
 - **Il pannello si apre** e diventa il passo dopo.
 - **La cosa gira di taglio** e dall'altra parte c'è altro.
 - **Il punto cresce** e diventa la scena.
+- **Il fondo si capovolge** sul colpo: chiaro, scuro, colore.
+- **Un decimo di niente**: silenzio e schermo vuoto, poi la cosa più grande del video.
 - **Il bottone premuto cambia la luce** di tutto.
 - **La frase si completa**: la scritta resta ferma al suo posto e intorno cambia il mondo.
 - **Taglio secco** a tempo: va benissimo, dentro una scena o su un colpo.
@@ -57,6 +60,7 @@ lato le usano tutti: evitale.
 - **Si torna all'inizio**: l'ultimo fotogramma si attacca al primo e il video riparte senza strappo.
 - **La serranda sale** e quello che prometti era già lì.
 - **Il logo nasce dall'ultimo oggetto.**
+- **L'oggetto si ferma e diventa il punto** dopo il nome, o dentro il logo.
 - **Tutto si ferma insieme**, una frase, fine.
 - **Il bottone è nel mondo**, e qualcuno lo preme.
 - **La camera arretra** e si capisce dov'eravamo.

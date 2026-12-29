@@ -1,6 +1,7 @@
 # Non è una presentazione
 
-Il difetto numero uno dei video fatti con l'AI: sembrano diapositive che si muovono. Questi sono i segnali, e il rimedio.
+Il difetto numero uno dei video fatti con l'AI: sembrano diapositive che si muovono. Questi sono i segnali, e il rimedio. Nello stile
+pulito tre righe si capovolgono: sono scritte in [`pulito.md`](pulito.md).
 
 | Se vedi questo | Fai così |
 |---|---|
@@ -12,6 +13,7 @@ Il difetto numero uno dei video fatti con l'AI: sembrano diapositive che si muov
 | Titoli tutti maiuscoli, al centro, enormi | cambia misura e posto; il maiuscolo una volta sola |
 | Fondo scuro con particelle, riflessi e bagliori viola | è il vestito di tutti: scegline un altro da [`aspetto.md`](aspetto.md) |
 | Schermata ferma che si ingrandisce piano | ricostruisci l'interfaccia e **usala** |
+| Le cose veloci sono nitide in ogni fotogramma | manca la scia: `data-motion-blur="on"` sul root, `Pulito.scia` per i canvas |
 | Rimbalzi su bottoni e schede | arrivo deciso e fermo; il rimbalzo solo agli oggetti buffi |
 | La parola importante arriva per ultima | prima la frase, poi l'oggetto, poi i dettagli |
 | Scene separate senza niente in comune | un oggetto, un luogo o una frase che attraversa tutto |

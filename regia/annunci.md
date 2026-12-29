@@ -36,8 +36,8 @@ Mai: «Lo sapevi che», «Stai perdendo clienti», «Ecco 3 motivi», «Se hai u
 
 ## Tre aperture, un video solo
 
-Per le campagne si prova il **gancio**, non tutto il video. Le parole da provare sono variabili (`data-var-text`), quindi si
-esportano insieme:
+Per le campagne si prova il **gancio**, non tutto il video. Le parole da provare sono variabili (`data-var-text`, oppure
+`getVariables()` se le disegna un canvas), quindi si esportano insieme:
 
 ```json
 [
@@ -51,10 +51,17 @@ esportano insieme:
 
 Se cambia solo una parola non è una variante. Se vuoi sapere quale idea funziona, servono **due idee diverse**, cioè due video.
 
+## Far vedere la cosa che funziona
+
+Un annuncio di un sito, di un negozio online o di un gestionale convince quando si vede **qualcuno che lo usa**: il cursore tocca «Compra»,
+il bottone risponde, arriva l'ordine, poi un altro. Le icone raccontano un servizio, un clic lo dimostra. In stile pulito è il taglio
+«L'oggetto e il prodotto» di [`pulito.md`](pulito.md). Nomi, prezzi e numeri sullo schermo sono sempre «di esempio».
+
 ## Prima di pubblicare
 
 - Leggibile **senza audio** e su uno schermo piccolo.
-- Parole importanti nella zona libera: fra 288 e 1248 px in altezza, fra 120 e 888 px in larghezza.
+- Parole importanti nella zona libera: in altezza da 288 a 1248 px; in larghezza da 120 a 888, che sotto quota 840 diventano da 120 a 780
+  perché lì TikTok ha la colonna dei bottoni. `ciak.py provini CARTELLA --zona` te la fa vedere.
 - Un solo messaggio e una sola azione.
 - Volti, voci o scene realistiche fatte con l'AI vanno dichiarati con l'etichetta della piattaforma. I video disegnati come
   questi di solito no, ma le regole cambiano: controlla quelle in vigore quando pubblichi.

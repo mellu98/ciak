@@ -1,7 +1,65 @@
 # I motori
 
-Tre pezzi di codice che Hyperframes da solo non ha. Si copiano nel progetto (`ciak.py motore NOME CARTELLA`) e si pilotano con il
+Quattro pezzi di codice che Hyperframes da solo non ha. Si copiano nel progetto (`ciak.py motore NOME CARTELLA`) e si pilotano con il
 secondo del video: stesso secondo, stesso fotogramma.
+
+## `pulito/`: un oggetto solo, movimento perfetto
+
+Le regole, le misure e i suoni sono in [`regia/pulito.md`](../regia/pulito.md): leggile prima. Qui c'è come si scrive.
+
+```js
+const { scia, palla, goccia, parola, cresce, dolce, tra } = Pulito, B = 0.5;            // B = un colpo: 120 battiti al minuto
+document.fonts.load('750 236px "Geist"').then(() => {
+  const uno = parola("Vendi", { tocca: 2 }), due = parola("dormendo", { tocca: 3, corpo: 160, spazio: 66 });      // spazio: il posto per il punto
+  const attore = palla([{ t: 0, x: 540, y: 800 }, { t: B, ...uno.tocco, alto: 250 }, { t: 2 * B, ...due.tocco, alto: 255 }, { t: 3 * B, x: due.fine + 38, y: 936, alto: 300, corre: [0, 0.78] }]);   // l'oggetto diventa il punto finale
+  const film = scia(tela, { L: 1080, A: 1920 }, (c, t, fermo) => {
+    const n = Math.min(2, Math.floor(fermo / B));                                       // «fermo», non «t»: i cambi netti non si sfocano
+    c.fillStyle = ["#fcfaf8", "#061d33", "#adff00"][n]; c.fillRect(0, 0, 1080, 1920);
+    if (n) [uno, due][n - 1].disegna(c, t, { da: n * B, colore: n === 1 ? "#fcfaf8" : "#061d33" });
+    goccia(c, t, attore, { r: cresce(430, 24, dolce(tra(t, 0, 0.44), 1.3)), colore: n === 1 ? "#adff00" : "#061d33" });
+  });
+  window.addEventListener("hf-seek", (e) => film.al(e.detail.time)); film.al(0);        // poi registra la timeline
+});
+```
+
+| Pezzo | Che cosa fa |
+|---|---|
+| `scia` | la media di 28 istanti per fotogramma: la sfocatura vera di una cinepresa |
+| `palla` + `goccia` | l'attore che tocca ogni punto al secondo giusto, si schiaccia, resta appeso in cima |
+| `cubo`, `ombra` | lo stesso attore, ma cubo: `cubo(c, { ...attore.dove(t), lato: 180, colore, giro: attore.giro(t), schiaccia: attore.schiaccia(t) })`. In `parola` metti `r` uguale a mezzo lato, così ci si appoggia sopra |
+| `parola`, `scrivi` | la parola che nasce dal colpo e trema (`via` la fa cadere a pezzi) · l'etichetta con le lettere che saltano fuori |
+| `penna` | una linea sola che disegna, vola, si riavvolge |
+| `cursore`, `scoppio`, `batte` | la freccia che preme, lo schizzo del clic, l'impulso su un secondo preciso |
+| `marchio` | il logo di Officina con le misure ufficiali: `marchio(c, { x: 540, y: 700, lato: 370, anello: tra(t, 10, 10.4) })`. Non ridisegnarlo |
+| `luce` | il fondo con una luce morbida, senza gli anelli che lascia la compressione. Si prepara una volta sola, fuori dal disegno |
+| `chiavi` | camera e misure che cambiano nel tempo |
+| `molla`, `trema`, `dolce`, `arriva`, `cresce` | le curve: per ingrandire usa sempre `cresce` |
+
+**Con una finestra vera in mezzo** (annunci): tre strati nella pagina, comandati dagli stessi secondi.
+
+```html
+<canvas id="sotto" …></canvas>                                    <!-- fondo e parole -->
+<div id="finestra" class="clip" …>il sito, il bottone, gli ordini</div>      <!-- HTML vero, mosso da GSAP: la scia la mette data-motion-blur="on" -->
+<canvas id="sopra" data-layout-allow-occlusion …></canvas>        <!-- oggetto, cursore, schizzi: trasparente. L'attributo dice al controllo che coprire i testi è voluto -->
+```
+
+```js
+const sopra = Pulito.scia(tela2, { L, A, trasparente: true }, (c, t) => { cursore(c, { ...dito(t), premi: batte(t, 6.5) }); scoppio(c, t, { x, y, da: 6.5, colore }); });
+```
+
+**La scia anche agli altri motori:** falli disegnare su un canvas nascosto e passalo come `sorgente`, con 12 istanti invece di 28.
+
+**Parole che cambiano fra una variante e l'altra:** dichiarale nella pagina come sempre, poi leggile prima di misurarle.
+
+```js
+const { gancio = "Vendi" } = window.__hyperframes?.getVariables?.() || {}, uno = parola(gancio, { tocca: 2 });
+```
+
+Trappole: le parole si misurano **dopo** `document.fonts.load`; dentro il canvas `data-motion-blur` non ha effetto; se una parola è lunga abbassa
+`corpo`, non `stretta`; le parole di un canvas Hyperframes non le vede, quindi se finiscono sotto i bottoni delle app te lo dice solo
+`provini --zona`.
+
+Esempio completo: `esempi/il-punto/`.
 
 ## `disegno/`: 83 stili dipinti
 

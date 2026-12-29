@@ -1,0 +1,25 @@
+{
+ "titolo": "Il punto",
+ "marchio": "officina",
+ "servizio": "tutti",
+ "messaggio": "Prima lo vedi, poi decidi",
+ "candidati": [
+  "Un punto rimbalza, scrive la frase, disegna i quattro servizi e finisce dentro il logo",
+  "Una lettera di piombo cade su un foglio e il foglio diventa un sito",
+  "Un dito che scorre e si ferma: quello che lo ha fermato diventa grande"
+ ],
+ "concetto": "un oggetto solo che fa tutto",
+ "perche": "Il punto c'è già: è quello del logo e quello alla fine della frase. Chi guarda segue una cosa sola e alla fine sa di chi è",
+ "scene": 4,
+ "oggetti": ["un punto", "una linea che non si stacca mai", "quattro disegni: finestra, borsa, messaggio, telefono"],
+ "apertura": "un punto enorme cade lontano da chi guarda e scrive la prima parola",
+ "finale": "il punto si ferma nel varco dell'anello e il blu si stringe nel logo",
+ "passaggi": ["il fondo cambia colore a ogni rimbalzo", "il punto cresce e diventa lo sfondo", "la linea si riavvolge", "lo sfondo si stringe e diventa il quadrato del logo"],
+ "stile": "pulito: un punto e una linea",
+ "sfondo": "tinta unita che si capovolge a ogni colpo",
+ "gesto": "rimbalza e resta appeso in cima",
+ "colori": ["#061d33", "#adff00", "#fcfaf8"],
+ "caratteri": ["Geist"],
+ "momento": "il punto in aria si ferma un attimo, ricade e riempie lo schermo",
+ "copertina": 0
+}

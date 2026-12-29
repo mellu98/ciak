@@ -28,6 +28,8 @@ Copia, incolla, cambia le parole:
 
 > Usa ciak. Mi serve un annuncio di 12 secondi per i siti web. Parla a chi ha un negozio e pensa di non averne bisogno. Fammi vedere tre idee.
 
+> Usa ciak. Un annuncio **pulito** per i negozi online: un oggetto solo che attraversa tutto il video, e si deve vedere qualcuno che compra.
+
 > Usa ciak. Un reel organico sulle automazioni: il messaggio che arriva mentre sei al bancone. Stile dipinto, scegli tu quale.
 
 > Usa ciak. Prendi il video della serranda e fammi tre aperture diverse per le ads.
@@ -38,7 +40,8 @@ Copia, incolla, cambia le parole:
 
 > Usa ciak. Apri la revisione: voglio lasciarti le note sul video.
 
-Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Lo stile puoi lasciarlo scegliere a lui.
+Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Sullo stile basta una parola: **pulito** (fondo pieno, un oggetto,
+pochi colori) oppure **dipinto**. Se non la dici sceglie lui.
 
 ## Che cosa succede dopo
 
@@ -49,7 +52,7 @@ Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Lo s
 | 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
 | 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti |
 | 5. **Le tue note** | clicchi sul video dove vuoi cambiare e scrivi che cosa | |
-| 6. Musica | la scegli tu e gliela dai: «metti questa sotto» | |
+| 6. Musica | la scegli tu e gliela dai: «metti questa sotto». I video puliti vanno a **120 battiti al minuto**: cerca un brano così e cade tutto a tempo | |
 
 ## Correggere un video cliccandoci sopra
 
@@ -79,8 +82,8 @@ Se il video ti piace già, premi «Va bene così».
 
 ## Gli esempi
 
-In `esempi/video/` ci sono due video con lo stesso messaggio e due idee lontanissime: **La serranda** e **Il pesce nei secoli**. Servono a
-far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
+In `esempi/video/` ci sono tre video con lo stesso messaggio e tre idee lontanissime: **Il punto** (pulito), **La serranda** (metallo vero) e
+**Il pesce nei secoli** (dipinto). Servono a far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
 
 ## Se qualcosa non va
 
@@ -90,4 +93,6 @@ far capire il livello. Non copiarli: il registro li conosce già e ti ferma.
 | «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
 | Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |
 | Troppe parole sullo schermo | «Togli metà delle parole e falle vedere» |
+| Hai paura che i bottoni di Instagram coprano le scritte | «Fammi vedere i provini con la zona» |
+| Sembra a scatti, o finto quando si muove | «Controlla che la scia sia accesa e che le cose rallentino in cima al salto» |
 | Hai mandato le note e Claude non risponde | «Rileggi le note della revisione» |

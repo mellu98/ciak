@@ -13,10 +13,14 @@ Decidi queste righe **prima** di scrivere codice e mettile in `idea.json`.
 
 **Dal video prima devono cambiare almeno tre fra stile, sfondo, gesto e colori.** Lo controlla il registro.
 
-## Undici direzioni (scegline una, non la stessa dell'ultima volta)
+**Prima scelta: pulito o pieno?** Se il messaggio è una frase, un servizio o un marchio: **pulito**, cioè un fondo pieno e un oggetto solo
+([`pulito.md`](pulito.md)). Se è una storia, un mondo, un'epoca: pieno, cioè una materia o un dipinto. Metà e metà non funziona mai.
+
+## Dodici direzioni (scegline una, non la stessa dell'ultima volta)
 
 | Direzione | Fondo | Scritte | Movimento |
 |---|---|---|---|
+| **Pulito** | tinta piatta che cambia tutta insieme | enormi, una parola alla volta | un oggetto solo che fa tutto, con la scia |
 | Materia vera | metallo, legno, vetro, stoffa, con una luce sola | dipinte o incise sull'oggetto | pesa, sbatte, riflette |
 | Dipinto | uno degli 83 stili di `stili/` | dentro il quadro, o blocco pieno sopra | il soggetto vive, la materia passa |
 | Manifesto a campi pieni | colori interi che cambiano a scena | enormi, tagliate dai bordi | blocchi che sbattono |
@@ -29,7 +33,7 @@ Decidi queste righe **prima** di scrivere codice e mettile in `idea.json`.
 | Cinema scuro | quasi nero, luce solo sugli oggetti | pulite e forti | la camera attraversa |
 | Sfumato granuloso | forme luminose e grana fine | piccole | strati che si aprono |
 
-## Il fondo vive sempre
+## Il fondo vive sempre (tranne nel pulito, dove vive l'oggetto)
 
 Scegline uno: luce che cambia ora · materia che respira · sfumatura che gira piano · grana viva a scatti · una passata di luce per
 scena · forme grandi che ruotano · cose piccole che **salgono** · griglia che si gonfia · scritte giganti dietro che scorrono ·
@@ -40,7 +44,8 @@ quadro con due piani che si spostano. Le strisce che corrono di lato solo se par
 - Minuscole come in una frase, peso 650-800. Il maiuscolo per una parola sola in tutto il video.
 - Sotto le scritte il fondo è o scuro o chiaro, mai a metà e mai pieno di dettagli.
 - Una parola evidenziata al massimo, e sempre nello stesso modo.
-- Verticale: titolo fra 100 e 150 px, niente sotto i 28 px.
+- Verticale: titolo fra 100 e 150 px (nel pulito 200-240), niente sotto i 28 px. Quello che la persona deve leggere sta sopra i 60: sotto è
+  solo contorno.
 
 ## La gara degli aspetti (prima di costruire)
 

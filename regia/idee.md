@@ -38,8 +38,9 @@ funziona. «Un video dinamico che mostra i vantaggi del sito» non è un'idea.
 | **Persone e forme** | foto ritagliate e campi di colore | tutto cambia a ogni battuta | marchi giovani (servono foto vere) |
 | **Attraverso le forme** | si passa dentro una forma dopo l'altra | si entra dal buco della forma prima | lanci, tecnologia |
 | **Visita guidata** | lo schermo vero, con soste su una frase | l'interfaccia si abbassa e la scheda sale | demo di prodotto |
+| **Un oggetto solo che fa tutto** | una cosa piccola scrive, apre, sposta, e alla fine si ferma nel marchio | ogni passaggio lo porta lei: vedi [`pulito.md`](pulito.md) | presentare Officina, un servizio, una frase |
 
-I 19 concetti vengono da Bang Motion, riscritti sui servizi di Officina. Il testo completo, con esempi e varianti, è in
+I primi 19 concetti vengono da Bang Motion, riscritti sui servizi di Officina. Il testo completo, con esempi e varianti, è in
 [`originali/opener-konsep.md`](originali/opener-konsep.md) (in indonesiano: Claude lo legge senza problemi).
 
 ## L'impronta
@@ -50,6 +51,7 @@ Una riga che descrive l'ossatura, da confrontare con i video prima:
 
 - La serranda: `prima e dopo · 5 scene · APERTO / serranda / sportello / prenotazioni · la serranda cade · la serranda risale e dietro c'è il telefono`
 - Il pesce: `metafora · 6 scene · pesce rupestre / mosaico / manifesto / VHS / telefono · occhio vicinissimo · telefono con il sito`
+- Il punto: `un oggetto solo · 4 scene · punto / linea / quattro disegni · un punto enorme che cade · il punto si ferma dentro il logo`
 
 **Da rifiutare sempre:** `gancio, funzione, funzione, promessa, logo, bottone`.
 
