@@ -50,7 +50,7 @@ pochi colori) oppure **dipinto**. Se non la dici sceglie lui.
 | 1. Tre idee | tre righe, con quella consigliata | un paio di minuti |
 | 2. Provini | un foglio con 4-6 fotogrammi | pochi minuti |
 | 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
-| 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti |
+| 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti; un'ora o poco più se c'è da costruire qualcosa da zero, come un oggetto in 3D |
 | 5. **Le tue note** | clicchi sul video dove vuoi cambiare e scrivi che cosa | |
 | 6. Musica | la scegli tu e gliela dai: «metti questa sotto». I video puliti vanno a **120 battiti al minuto**: cerca un brano così e cade tutto a tempo | |
 
