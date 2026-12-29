@@ -27,6 +27,8 @@ servizio, dove esce, a chi parla. Se manca una cosa sola e senza non si può par
 
 ### 2. L'idea
 Leggi [`regia/idee.md`](regia/idee.md); per un annuncio anche [`regia/annunci.md`](regia/annunci.md).
+Per Officina apri anche [`riferimenti/INDICE.md`](riferimenti/INDICE.md): formati veri già scelti, con la tabella che dice quale usare per quale contenuto.
+Se ne prendi uno, leggi la sua scheda intera e resta fedele: cambiano solo colori, parole e oggetti.
 
 - `ciak.py nuovo CARTELLA --titolo "…" --secondi 14`
 - Vieta le tre idee ovvie, scrivine tre vere, scegline una. Compila `idea.json`.
@@ -111,6 +113,7 @@ Al posto della cartella va bene anche un MP4 qualsiasi.
 
 ```
 officina/     marchio, caratteri, logo: che cosa si dice e che cosa no
+riferimenti/  formati di video veri da rifare con i colori di Officina: quale, quando, secondo per secondo
 regia/        idee, scelte, aspetto, pulito, annunci, errori da presentazione (originali/ = testi completi)
 stili/        indice italiano, anteprime e una scheda per stile: apri solo quella che serve
 motori/       pulito, disegno, quadri-vivi, serranda

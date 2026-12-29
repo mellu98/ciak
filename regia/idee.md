@@ -40,6 +40,8 @@ funziona. «Un video dinamico che mostra i vantaggi del sito» non è un'idea.
 | **Visita guidata** | lo schermo vero, con soste su una frase | l'interfaccia si abbassa e la scheda sale | demo di prodotto |
 | **Un oggetto solo che fa tutto** | una cosa piccola scrive, apre, sposta, e alla fine si ferma nel marchio | ogni passaggio lo porta lei: vedi [`pulito.md`](pulito.md) | presentare Officina, un servizio, una frase |
 
+**Formati già scelti da Officina**, studiati secondo per secondo: [`../riferimenti/INDICE.md`](../riferimenti/INDICE.md). Valgono come ossature in più.
+
 I primi 19 concetti vengono da Bang Motion, riscritti sui servizi di Officina. Il testo completo, con esempi e varianti, è in
 [`originali/opener-konsep.md`](originali/opener-konsep.md) (in indonesiano: Claude lo legge senza problemi).
 
