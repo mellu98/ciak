@@ -66,4 +66,5 @@ risponde nello stesso ordine mentre qualcuno compra. Nomi, prezzi e numeri sullo
 - Un solo messaggio e una sola azione.
 - Volti, voci o scene realistiche fatte con l'AI vanno dichiarati con l'etichetta della piattaforma. I video disegnati come
   questi di solito no, ma le regole cambiano: controlla quelle in vigore quando pubblichi.
-- La musica la sceglie una persona, con i diritti giusti: per un annuncio serve la libreria commerciale, non la canzone del momento.
+- La musica la sceglie una persona, con i diritti giusti: per un annuncio serve la libreria commerciale, non la canzone del momento. Se l'ha
+  fatta Suno, leggi prima «I diritti» in [`musica.md`](musica.md).

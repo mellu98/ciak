@@ -54,7 +54,7 @@ Nel secondo taglio non bastano le icone: qualcuno tocca un bottone, il bottone r
 ## Il tempo: una griglia sola
 
 Decidi il passo **prima** di scrivere i tempi. Il più comodo è **120 battiti al minuto: un colpo ogni 0,5 secondi**. Parole, clic, cambi di
-fondo e atterraggi cadono tutti sulla griglia (0,5 · 1 · 1,5 …) o a metà (0,25). Così la musica la sceglie una persona dopo, e
+fondo e atterraggi cadono tutti sulla griglia (0,5 · 1 · 1,5 …) o a metà (0,25). Così la musica arriva dopo ([`musica.md`](musica.md)), e
 qualsiasi brano a 120 ci sta sotto senza rifare niente. Per un ritmo più nervoso: 150, un colpo ogni 0,4.
 
 **Attento ai lampeggi.** Il limite è 3 al secondo, per chi soffre di epilessia. Il fondo che si ribalta ogni mezzo secondo ne fa 1, ogni

@@ -16,7 +16,7 @@ La prima volta su un computer: `ciak.py controllo`. Se chiedono di aggiornare Ci
 1. **Mai due video uguali.** L'ossatura e l'aspetto cambiano ogni volta. Il registro confronta e blocca: se dice «troppo simile» si
    cambia idea, non colore.
 2. **Mai consegnare senza aver guardato.** «Il codice gira» non vuol dire niente: guarda i fotogrammi, anche quelli dentro ai passaggi.
-3. **Mai spendere senza dirlo.** Qui è tutto gratis. Se serve una cosa a pagamento (voce, immagini, clip AI), prima si dice la cifra in
+3. **Mai spendere senza dirlo.** Qui è tutto gratis, tranne la musica di Suno. Se serve una cosa a pagamento (musica, voce, immagini, clip AI), prima si dice la cifra in
    euro e il tempo, poi si aspetta il sì.
 
 ## Il giro
@@ -72,7 +72,9 @@ Ogni azione che si vede ha il suo rumore, sullo stesso fotogramma, e basta. Scri
 - `t` è il secondo in cui l'azione **si vede**: il punto giusto del suono lo trova lui. `db` volume, `tono` semitoni, `volte` e `ogni` per le
   raffiche, `lato` da -1 a 1, `da` e `dura` per usarne un pezzo, `verso`, `eco`, `file` per un suono tuo.
 - `lufs` è il volume finale: -16 senza musica, -14 con. `silenzi` svuota la pista prima di un cambio grande.
-- **La musica non si genera dal codice:** la sceglie una persona. Consegna senza e dillo.
+- **La musica:** scrivi `musica.json`, poi `ciak.py musica CARTELLA` dice quanto costa farla con Suno (kie.ai). Dopo il sì, `--si` genera due
+  brani e `--usa 1` ne mette uno sotto, più basso della voce e allineato al meglio ai tagli. Con `--usa brano.mp3` vale per un brano già pronto, gratis.
+  Leggi [`regia/musica.md`](regia/musica.md), anche per **i diritti**: prima di un annuncio dillo alla persona. Senza musica, consegna e dillo.
 
 ### 6. I controlli
 `ciak.py controlla CARTELLA` guarda idea, registro, testi, montaggio e movimento. Correggi tutte le ✗. Poi guarda tu i provini a metà di
@@ -80,7 +82,7 @@ ogni passaggio e fai le quattro domande di `non-e-una-presentazione.md`. Al terz
 
 ### 7. La consegna
 `ciak.py esporta CARTELLA` crea MP4 a 60 fotogrammi al secondo, copertina e impronta nel registro. Manda **il file**, con tre righe: l'idea, che cosa manca
-(musica), quanto è costato. Per un annuncio proponi altre due aperture (`--varianti`). Chiudi dicendo che per le correzioni basta
+(la musica, o i suoi diritti), quanto è costato. Per un annuncio proponi altre due aperture (`--varianti`). Chiudi dicendo che per le correzioni basta
 scrivere «apri la revisione».
 
 ### 8. Le note
@@ -111,7 +113,7 @@ Al posto della cartella va bene anche un MP4 qualsiasi.
 
 ```
 officina/     marchio, caratteri, logo: che cosa si dice e che cosa no
-regia/        idee, scelte, aspetto, pulito, annunci, errori da presentazione (originali/ = testi completi)
+regia/        idee, scelte, aspetto, pulito, musica, annunci, errori da presentazione (originali/ = testi completi)
 stili/        indice italiano, anteprime e una scheda per stile: apri solo quella che serve
 motori/       pulito, spazio (3D), disegno, quadri-vivi, serranda
 strumenti/    ciak.py

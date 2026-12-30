@@ -7,6 +7,8 @@
   stile MODULO CARTELLA          copia nel progetto un quadro da modificare, con la sua libreria
   motore pulito|spazio|quadri-vivi|serranda CARTELLA    copia nel progetto uno dei motori di movimento (spazio = oggetti in tre dimensioni)
   suoni CARTELLA | suoni --elenco    crea assets/suoni.wav da suoni.json
+  musica CARTELLA [--si]         sottofondo fatto da Suno, da musica.json: senza --si dice solo quanto costa, con --si lo genera
+  musica CARTELLA --usa 1|BRANO.mp3    mette sotto un brano generato, o uno tuo: crea assets/musica.wav, gratis
   provini CARTELLA --secondi 0,1.2,3 [--zona]    un foglio con i fotogrammi, da guardare; --zona scurisce dove le app mettono i loro bottoni
   foglio USCITA IMMAGINI...      affianca immagini qualsiasi
   controlla CARTELLA [--veloce]  tutti i controlli prima di consegnare
@@ -15,7 +17,7 @@
   registro [CARTELLA]            i video già fatti, o il confronto di uno nuovo
   aggiorna                       scarica l'ultima versione di Ciak da GitHub e dice che cosa c'è di nuovo
 
-Funziona su Mac, Windows e Linux. Usa internet solo per aggiornarsi e per Hyperframes, se non è già installato.
+Funziona su Mac, Windows e Linux. Usa internet solo per aggiornarsi, per Hyperframes se non è già installato e per la musica di kie.ai, l'unica cosa a pagamento.
 """
 import argparse
 import glob
@@ -153,7 +155,7 @@ def nuovo(a):
     for f in ('geist', 'geist-mono', 'bricolage'):
         shutil.copy(CIAK / 'officina' / 'fonts' / f'{f}.woff2', p / 'assets' / 'fonts')
     metti = {'{{TITOLO}}': titolo.replace('&', '&amp;').replace('<', '&lt;'), '{{L}}': str(w), '{{A}}': str(h), '{{SECONDI}}': f'{a.secondi:g}', '{{NOME}}': nome}
-    for f in ('index.html', 'idea.json', 'suoni.json', 'package.json', 'hyperframes.json', 'meta.json'):
+    for f in ('index.html', 'idea.json', 'suoni.json', 'musica.json', 'package.json', 'hyperframes.json', 'meta.json'):
         t = (CIAK / 'strumenti' / 'modello' / f).read_text(encoding='utf-8')
         for k, v in metti.items():
             t = t.replace(k, json.dumps(v, ensure_ascii=False)[1:-1] if f.endswith('.json') and k == '{{TITOLO}}' else v)
@@ -250,6 +252,44 @@ def suoni(a):
     print(f'✓ {wav}: {len(righe)} righe in {j["durata"]:g} s' + (f', {_volume(wav, j["lufs"]):.1f} LUFS' if 'lufs' in j else ''))
     if mancano:
         print(f'  nota: su questo computer i suoni registrati non ci sono, ho usato quelli fatti dal codice per: {", ".join(sorted(mancano))}.')
+
+
+def musica(a):
+    import musica as m
+    p = progetto(a.cartella)
+    f, cart = p / 'musica.json', p / 'assets' / 'musica'
+    j = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    ignoti = [k for k in j if k not in ('stile', 'senza', 'bpm', 'voce', 'sotto', 'risale', 'colpi', 'modello')]
+    if ignoti:
+        muori(f'musica.json: non conosco {", ".join(ignoti)}. Voci valide: stile, senza, bpm, voce, sotto, risale, colpi, modello')
+    durata = float(re.search(r'data-duration="([\d.]+)"', (p / 'index.html').read_text(encoding='utf-8'))[1])
+    try:
+        if a.usa:
+            brano = cart / f'{a.usa}.mp3' if a.usa.isdigit() else Path(a.usa).expanduser()
+            voce = p / j['voce'] if j.get('voce') else None
+            for x in filter(None, (brano, voce)):
+                if not x.exists():
+                    muori(f'Non trovo {x}.')
+            e = m.prepara(brano, p / 'assets' / 'musica.wav', durata, voce, j.get('sotto', 15), j.get('risale', 6), j.get('colpi') or [])
+            print(f"✓ {p / 'assets' / 'musica.wav'}: dal secondo {e['da']:.2f} del brano, circa {e['bpm']:.0f} battiti al minuto"
+                  + (f", {e['sotto']:.0f} dB sotto la voce" if 'sotto' in e else '') + (f", {e['centrati']} tagli su {len(j['colpi'])} a tempo" if 'centrati' in e else ''))
+            print(f'  Nella pagina: <audio id="musica" class="clip" src="assets/musica.wav" data-start="0" data-duration="{durata:g}" data-track-index="10" data-volume="1"></audio>')
+            return
+        if not str(j.get('stile', '')).strip():
+            muori('Scrivi prima «stile» in musica.json, in inglese: genere, strumenti, atmosfera. Come si fa: regia/musica.md')
+        bpm, corpo = m.richiesta(j, p.name, durata)
+        sospesa = (cart / 'in-attesa.json').exists()
+        if not a.si and not sospesa:
+            print(f'Suno, modello {corpo["input"]["model"]}, {bpm} battiti al minuto, {corpo["input"]["duration"]} secondi, due brani a richiesta.\n'
+                  f'Costa {m.CREDITI} crediti di kie.ai, circa {m.DOLLARI:.2f} dollari (può cambiare: kie.ai/music-api). Di solito un minuto o due.\n'
+                  f'Non ho speso niente. Per farlo davvero: ciak.py musica "{p}" --si')
+            return
+        fatti = m.genera(cart, corpo)
+        print('\n'.join(f'✓ {x}' for x in fatti) + '\n'
+              f'  Ascoltali e scegli: ciak.py musica "{p}" --usa {fatti[0].stem}\n'
+              '  Prima di usarli in un annuncio leggi «I diritti» in regia/musica.md.')
+    except m.Guaio as e:
+        muori(str(e))
 
 
 def _volume(wav, lufs):
@@ -545,6 +585,7 @@ def main():
     c('stile', stile, ('modulo', {}), cart)
     c('motore', motore, ('nome', dict(choices=('pulito', 'spazio', 'quadri-vivi', 'serranda'))), cart)
     c('suoni', suoni, ('cartella', dict(nargs='?')), ('--elenco', dict(action='store_true')))
+    c('musica', musica, cart, ('--si', dict(action='store_true', help='genera davvero: spende crediti di kie.ai')), ('--usa', dict(help='il numero di un brano generato, oppure un file tuo')))
     c('provini', provini, cart, ('--secondi', dict(default='0,0.5,1,2,3,5,7,9')), ('--zona', dict(action='store_true', help='mette in rosso dove TikTok, Reels e Shorts coprono il video')))
     c('foglio', foglio, ('uscita', {}), ('immagini', dict(nargs='+')), ('--colonne', dict(type=int, default=0)), ('--largo', dict(type=int, default=300)))
     c('controlla', controlla, cart, ('--veloce', dict(action='store_true')))

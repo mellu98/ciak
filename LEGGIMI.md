@@ -1,7 +1,8 @@
 # Ciak: come si usa
 
 Ciak insegna a Claude a fare video **che non sembrano fatti con l'AI**. Tu racconti che cosa ti serve, lui propone tre idee, ti fa vedere
-i fotogrammi, e quando scegli monta il video e ti dà l'MP4. Non ci sono crediti da pagare.
+i fotogrammi, e quando scegli monta il video e ti dà l'MP4. Non ci sono crediti da pagare, tranne se gli chiedi di
+comporre la musica: pochi centesimi, e prima te lo dice.
 
 ## Installarlo (una volta sola)
 
@@ -40,6 +41,8 @@ Copia, incolla, cambia le parole:
 
 > Usa ciak. Fammi vedere gli stili che vanno bene per un ristorante.
 
+> Usa ciak. Fai una musica di sottofondo per questo video, che stia bassa sotto la voce.
+
 > Usa ciak. Apri la revisione: voglio lasciarti le note sul video.
 
 Il trucco è dirgli **a chi parla** e **che cosa deve pensare chi guarda**. Sullo stile basta una parola: **pulito** (fondo pieno, un oggetto,
@@ -54,7 +57,7 @@ pochi colori) oppure **dipinto**. Se non la dici sceglie lui.
 | 3. **Scegli tu** | dici quale ti piace e che cosa cambieresti | |
 | 4. Video | l'MP4 con gli effetti sonori | di solito da 10 a 30 minuti; un'ora o poco più se c'è da costruire qualcosa da zero, come un prodotto in 3D |
 | 5. **Le tue note** | clicchi sul video dove vuoi cambiare e scrivi che cosa | |
-| 6. Musica | la scegli tu e gliela dai: «metti questa sotto». I video puliti vanno a **120 battiti al minuto**: cerca un brano così e cade tutto a tempo | |
+| 6. Musica | gliela fai comporre («fai una musica di sottofondo») e scegli fra due brani, oppure gli dai la tua: «metti questa sotto». I video puliti vanno a **120 battiti al minuto** | un paio di minuti |
 
 ## Correggere un video cliccandoci sopra
 
@@ -69,6 +72,18 @@ Scrivi **«Usa ciak. Apri la revisione»**. Si apre una pagina nel browser, che 
 Quando ha corretto riapre la pagina: le note sistemate sono barrate, e con «Confronta con» vedi la versione nuova accanto a quella di prima.
 Se il video ti piace già, premi «Va bene così».
 
+## La musica fatta da Suno
+
+Serve un conto su [kie.ai](https://kie.ai) con qualche credito: due brani costano circa 6 centesimi di dollaro. Una volta sola:
+
+1. Crea la chiave su kie.ai/api-key.
+2. Nella tua cartella utente apri la cartella `Ciak` (se non c'è, creala) e dentro crea il file `chiavi.env` con questa riga:
+   `KIE_API_KEY=la-tua-chiave`. Non incollarla in chat e non mandarla a nessuno.
+3. Scrivi: **«Usa ciak. Fai una musica di sottofondo per questo video»**. Ti dice quanto costa e aspetta il tuo sì.
+
+**Se il video è un annuncio a pagamento**, prima leggi «I diritti» in [`regia/musica.md`](regia/musica.md): non è garantito che un brano fatto
+così si possa usare in pubblicità.
+
 ## Due cose che fa da solo
 
 - **Il registro.** Si ricorda ogni video finito e blocca quelli troppo simili. Così il quinto non è il primo con un altro colore. Sta in
@@ -79,7 +94,7 @@ Se il video ti piace già, premi «Va bene così».
 ## Prima di pubblicare
 
 - Guardalo **sul telefono e senza audio**. Se non si capisce, torna indietro.
-- Per un annuncio usa musica con licenza commerciale.
+- Per un annuncio usa musica con licenza commerciale. Quella fatta da Suno va verificata: [`regia/musica.md`](regia/musica.md).
 - Leggi [`officina/marchio.md`](officina/marchio.md): c'è scritto che cosa Officina non promette mai.
 
 ## Gli esempi
@@ -95,6 +110,8 @@ ti ferma.
 | Non trova la skill | la cartella deve chiamarsi `ciak` e dentro ci deve essere `SKILL.md`; poi riapri Claude Code |
 | «Manca numpy» o «manca ffmpeg» | «Usa ciak, fai il controllo e installa quello che manca» |
 | Il video è bello ma uguale a uno vecchio | «Lancia il registro e cambia idea, non i colori» |
+| «Manca la chiave di kie.ai» | segui «La musica fatta da Suno» qui sopra |
+| La musica copre la voce | «Abbassa la musica sotto la voce» |
 | Troppe parole sullo schermo | «Togli metà delle parole e falle vedere» |
 | Hai paura che i bottoni di Instagram coprano le scritte | «Fammi vedere i provini con la zona» |
 | Sembra a scatti, o finto quando si muove | «Controlla che la scia sia accesa e che le cose rallentino in cima al salto» |
